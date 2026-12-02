@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructivo de armado · Carcasa tótem TRIAGE</title>
+<style>
+  :root{
+    --bg:#f4f1ec; --card:#ffffff; --ink:#22262b; --mut:#5d6570; --line:#ddd6cb;
+    --acc:#b4581b; --acc2:#1f6f8b; --nuevo:#f28c28; --ok:#2f855a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  header{padding:22px 16px 6px;max-width:1120px;margin:0 auto}
+  header h1{margin:0 0 4px;font-size:25px;letter-spacing:-.01em}
+  header p{margin:0;color:var(--mut)}
+  main{max-width:1120px;margin:0 auto;padding:0 16px 70px}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+  nav a{font-size:13px;text-decoration:none;color:var(--acc2);background:#fff;border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+  nav a:hover{border-color:var(--acc2)}
+  h2{font-size:20px;margin:38px 0 4px;padding-top:6px}
+  h2 + p.sub{margin:0 0 12px;color:var(--mut)}
+  h3{font-size:17px;margin:2px 0 8px}
+  h4{font-size:14px;margin:0 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  table{border-collapse:collapse;width:100%;font-size:13.5px}
+  th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tabla{overflow-x:auto}
+  code{background:#efe9df;padding:1px 5px;border-radius:4px;font-size:.9em;white-space:nowrap}
+  ul,ol{padding-left:22px;margin:6px 0}
+  li{margin:0 0 5px}
+  .aviso{border-left:4px solid var(--acc);background:#fff7ef;padding:9px 13px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px}
+  .aviso.ok{border-left-color:var(--ok);background:#f1faf4}
+  .aviso.rojo{border-left-color:#c0392b;background:#fdf1ef}
+
+  .paso{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);
+        border-radius:12px;padding:14px;margin:0 0 14px;scroll-margin-top:10px}
+  .paso .fig{margin:0}
+  .paso .fig img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid var(--line);background:#f3efe8;cursor:pointer;aspect-ratio:88/62}
+  .paso .fig figcaption{font-size:12px;color:var(--mut);margin-top:5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+  .ley i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--nuevo);margin-right:4px;vertical-align:-1px}
+  .ley i.fl{background:var(--acc2)}
+  .num{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--acc);
+       padding:2px 9px;border-radius:999px;margin-bottom:6px}
+  .paso.listo .num{background:var(--ok)}
+  .usa{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px;padding:0;list-style:none}
+  .usa li{font-size:12.5px;background:#f3efe8;border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin:0}
+  .usa li.h{background:#eef5f8;border-color:#c9dde6}
+  .hecho{display:inline-flex;align-items:center;gap:7px;margin-top:8px;font-size:13.5px;color:var(--mut);cursor:pointer}
+  .hecho input{width:17px;height:17px;accent-color:var(--ok)}
+  button{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  button:hover{border-color:var(--acc)}
+  .lista-chk{list-style:none;padding-left:0}
+  .lista-chk li{padding-left:24px;position:relative}
+  .lista-chk li::before{content:"☐";position:absolute;left:2px;top:-1px;color:var(--mut)}
+
+  #ov{position:fixed;inset:0;z-index:20;background:rgba(30,26,20,.55);display:none;padding:14px}
+  #ov.abierto{display:flex;align-items:center;justify-content:center}
+  #caja{background:var(--bg);border-radius:14px;width:min(1100px,100%);height:min(820px,100%);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+  #barra{display:flex;gap:8px;align-items:center;padding:9px 10px;background:#fff;border-bottom:1px solid var(--line)}
+  #ovt{flex:1;min-width:0;font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #wrap{position:relative;flex:1;min-height:0;background:#f3efe8}
+  #c{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+  #c.drag{cursor:grabbing}
+  #ayuda{position:absolute;left:10px;bottom:8px;font-size:12px;color:#5d6570;background:rgba(255,255,255,.75);padding:3px 8px;border-radius:6px;pointer-events:none}
+  #err{display:none}
+
+  @media (max-width:820px){
+    .paso{grid-template-columns:minmax(0,1fr)}
+    .cols{grid-template-columns:minmax(0,1fr)}
+    #ov{padding:0} #caja{border-radius:0;height:100%}
+    #barra button{padding:6px 8px}
+  }
+  @media print{
+    body{background:#fff} nav,#ov,.hecho,.fig button{display:none !important}
+    .paso,.card{break-inside:avoid;border-color:#bbb}
+    h2{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Instructivo de armado · Carcasa del tótem TRIAGE</h1>
+  <p>17 pasos, de las piezas sueltas a la carcasa cerrada. Cada paso tiene una imagen 3D; al tocarla se abre la animación, que se puede girar.</p>
+</header>
+<main>
+<nav>
+  <a href="#antes">Antes de empezar</a><a href="#piezas">Reconocer las piezas</a><a href="#etapaA">A · Preparación</a>
+  <a href="#etapaB">B · Cuerpo</a><a href="#etapaC">C · Electrónica</a><a href="#etapaD">D · Pantalla y cierre</a><a href="#final">Revisión final</a>
+</nav>
+<div class="aviso" id="err"></div>
+
+<h2 id="antes">Antes de empezar</h2>
+<p class="sub">Izquierda y derecha se entienden siempre mirando la pantalla (lado del operador). El lado del paciente es el del nicho para el dedo.</p>
+<div class="cols">
+  <div class="card">
+    <h4>Qué necesitas</h4>
+    <ul>
+      <li>Cola fría para madera y un pincel chico o palito para repartirla.</li>
+      <li>Cianoacrilato (solo unas gotas, para las tuercas).</li>
+      <li>Cinta de enmascarar y elásticos o prensas chicas.</li>
+      <li>Escuadra, lija fina (grano 180–240) y un paño húmedo.</li>
+      <li>Destornillador para tus tornillos M3 y un alicate de punta.</li>
+      <li>Goma EVA de 7–8 mm, unas 15 amarras plásticas y conectores WAGO.</li>
+    </ul>
+    <h4 style="margin-top:12px">Tornillería (todo M3)</h4>
+    <div class="tabla"><table>
+      <thead><tr><th>Elemento</th><th>Cant.</th><th>Pasos</th></tr></thead>
+      <tbody>
+        <tr><td>Tornillo M3 × 16</td><td class="n">14</td><td>3, 13, 16, 17</td></tr>
+        <tr><td>Tornillo M3 × 12</td><td class="n">2</td><td>14</td></tr>
+        <tr><td>Tornillo M3 × 10</td><td class="n">7</td><td>12, 16</td></tr>
+        <tr><td>Tornillo M3 × 6</td><td class="n">7</td><td>12, 16</td></tr>
+        <tr><td>Tuerca M3</td><td class="n">18</td><td>2, 3, 13, 14</td></tr>
+        <tr><td>Golilla M3</td><td class="n">8</td><td>12, 16</td></tr>
+        <tr><td>Separador 20 mm hembra-hembra</td><td class="n">4</td><td>12</td></tr>
+        <tr><td>Separador 10 mm macho-hembra</td><td class="n">4</td><td>12</td></tr>
+        <tr><td>Separador 10 mm hembra-hembra</td><td class="n">3</td><td>16</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h4>Reglas para pegar</h4>
+    <ul>
+      <li><b>Primero en seco.</b> Presenta cada unión sin cola antes de pegarla. Si una lengüeta entra muy apretada, lija su canto; no la fuerces, porque el MDF se abre en capas.</li>
+      <li><b>Poca cola.</b> Un cordón fino en los cantos de los dientes y lengüetas, no en las caras. Limpia de inmediato lo que rebalse con el paño húmedo.</li>
+      <li><b>Limpia el hollín.</b> Pasa un paño seco por los cantos quemados antes de pegar: mancha y la cola agarra peor.</li>
+      <li><b>Zonas sin cola:</b> el vano donde entra la puerta, la cara del marco donde apoya la puerta, los hexágonos de las tuercas y las roscas.</li>
+      <li><b>Tiempos de la cola fría:</b> unos 10 minutos para acomodar, 30 a 60 minutos prensada antes de manipular y 24 horas para la resistencia total.</li>
+    </ul>
+    <div class="aviso ok"><b>Orden de trabajo:</b> las etapas A y B son de pegado. Los pasos 2, 3 y 4 son piezas chicas que pueden secar mientras avanzas con el resto. La electrónica (etapas C y D) va con la carcasa ya seca.</div>
+  </div>
+</div>
+
+<h2 id="piezas">Reconocer las piezas</h2>
+<p class="sub">Son 46 piezas; 3 son repuestos (2 tacos y 1 pata).</p>
+<div class="card tabla"><table id="tpz"><thead><tr><th>Pieza</th><th>Cant.</th><th>Tamaño (mm)</th><th>Cómo reconocerla</th></tr></thead><tbody></tbody></table></div>
+
+<!-- ============================ ETAPA A ============================ -->
+<h2 id="etapaA">Etapa A · Preparación</h2>
+<p class="sub">Revisión en seco y dos trabajos chicos de pegado que conviene dejar secando.</p>
+
+<article class="paso" data-cfg="seco">
+  <div class="txt">
+    <h3>Revisa las piezas y arma en seco</h3>
+    <ul class="usa"><li>Todas las piezas</li><li class="h">Cinta de enmascarar</li></ul>
+    <ol>
+      <li>Cuenta las piezas con la tabla de arriba y limpia el hollín de los cantos.</li>
+      <li>Arma el cuerpo completo <b>sin cola</b>, siguiendo los pasos 4 al 10 y sujetando con cinta.</li>
+      <li>Comprueba que la PUERTA entra en su vano y queda a ras, apoyada en el MARCO.</li>
+      <li>Si ya tienes la Orange Pi con el shield, preséntala bajo el nicho: el sensor MAX30102 debe verse por la ventana ovalada.</li>
+      <li>Desarma todo.</li>
+    </ol>
+    <div class="aviso">Este ensayo es el momento de descubrir una pieza al revés. Después de encolar ya no se puede corregir.</div>
+  </div>
+</article>
+
+<article class="paso" data-cfg="tacos">
+  <div class="txt">
+    <h3>Tacos con tuerca en el marco</h3>
+    <ul class="usa"><li>MARCO</li><li>8 × TACO</li><li class="h">8 tuercas M3</li><li class="h">8 tornillos M3 × 16 (solo para alinear)</li><li class="h">Cola fría y cianoacrilato</li></ul>
+    <ol>
+      <li>Apoya el MARCO en la mesa. Sirve cualquiera de sus caras: la que quede hacia arriba será la interior.</li>
+      <li>Pon cola en una cara de cada taco, lejos del hexágono, y colócalo sobre un agujero. Los 6 de arriba y abajo van acostados a lo largo del travesaño; los 2 de los costados van en vertical.</li>
+      <li>Mete una tuerca en el hexágono y pasa un tornillo desde la otra cara del marco. Apriétalo suave: eso centra el taco.</li>
+      <li>Revisa que ningún taco sobresalga del borde exterior del marco, sobre todo los 2 de los costados, que quedan a ras del lateral.</li>
+      <li>Tras 30 minutos saca los tornillos y pon una gota mínima de cianoacrilato en el borde de cada tuerca, sin tocar la rosca.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="paso" data-cfg="bloques">
+  <div class="txt">
+    <h3>Bloques y topes de la puerta</h3>
+    <ul class="usa"><li>PUERTA</li><li>4 × BLOQUE_A</li><li>4 × BLOQUE_B</li><li>2 × TOPE</li><li>PLACA_TRASERA (como plantilla)</li><li>Pantalla LCD (como guía)</li><li class="h">4 tuercas M3</li><li class="h">4 tornillos M3 × 16</li></ul>
+    <ol>
+      <li>Pon la PUERTA en la mesa con la cara interior hacia arriba (la de las marcas, si las grabaste). Las 2 medias lunas indican el borde superior.</li>
+      <li>Apoya el LCD boca abajo sobre la ventana, con su conector hacia el borde inferior, y céntralo: la imagen debe coincidir con la ventana, con el mismo margen a ambos lados.</li>
+      <li>Arma 4 bloques dobles: tuerca en el hexágono del BLOQUE_A, un poco de cola y el BLOQUE_B encima.</li>
+      <li>Cuelga los 4 bloques de la PLACA_TRASERA: tornillo por cada ranura, pasando por el bloque B hasta la tuerca, sin apretar. La placa hace de plantilla y deja los bloques a la distancia exacta.</li>
+      <li>Pon cola en la cara libre de los bloques A y baja el conjunto sobre la puerta. Desliza los 2 bloques de arriba y los 2 de abajo hasta que toquen el borde del LCD, dejando medio milímetro de juego (sirve una tira de cartulina).</li>
+      <li>Pega los 2 TOPES a los costados del LCD, a media altura, con el mismo juego.</li>
+      <li>Pon un peso encima. A los 30 minutos saca los tornillos, la placa trasera y el LCD.</li>
+    </ol>
+    <div class="aviso"><b>No pegues el LCD</b> ni dejes que le llegue cola. Los bloques van entre las orejas metálicas del panel; si uno topa con una oreja, córrelo unos milímetros.</div>
+  </div>
+</article>
+
+<!-- ============================ ETAPA B ============================ -->
+<h2 id="etapaB">Etapa B · Cuerpo de la carcasa</h2>
+<p class="sub">El paso 4 se pega primero y se deja 30 minutos. Los pasos 5 al 10 se hacen seguidos, en una sola sesión.</p>
+
+<article class="paso" data-cfg="nucleo">
+  <div class="txt">
+    <h3>Núcleo: frente del paciente y nicho</h3>
+    <ul class="usa"><li>FRENTE_PACIENTE</li><li>2 × PARED_NICHO</li><li>PISO_NICHO</li><li class="h">Cola fría</li></ul>
+    <ol>
+      <li>Apoya el FRENTE en la mesa. Los 3 agujeros del sensor de temperatura quedan en la parte alta y las 2 ranuras, abajo.</li>
+      <li>Inserta las 2 PAREDES en las ranuras del frente. El ángulo recto va abajo, junto al frente, y el canto dentado queda inclinado hacia afuera.</li>
+      <li>Calza el PISO en las lengüetas inferiores del frente y de las paredes. El borde con las 2 ranuras juntas va hacia el frente y la lengüeta única apunta hacia afuera; el óvalo queda más cerca del frente.</li>
+      <li>Revisa con la escuadra que las paredes estén a 90°, sujeta con cinta y deja secar 30 minutos.</li>
+    </ol>
+    <div class="aviso ok">Es normal que el piso sobresalga 5,5 mm por detrás del frente.</div>
+  </div>
+</article>
+
+<article class="paso" data-cfg="base">
+  <div class="txt">
+    <h3>Base y cunas de las fuentes</h3>
+    <ul class="usa"><li>BASE</li><li>2 × CUNA_55</li><li>2 × CUNA_50</li><li class="h">Cola fría</li></ul>
+    <ol>
+      <li>Pon la BASE en la mesa con el borde liso hacia ti (lado del operador; tiene 2 ranuras cerca del canto). El borde con dientes va hacia el paciente.</li>
+      <li>Comprueba la cara: los 4 agujeros de la Orange Pi deben quedar al fondo y a la derecha del centro. Si quedan a la izquierda, da vuelta la base.</li>
+      <li>Pega las 4 cunas en sus ranuras, con los brazos hacia arriba: las 2 <code>CUNA_55</code> (79 mm de ancho) a la izquierda y las 2 <code>CUNA_50</code> (74 mm) a la derecha. Cada par solo calza en sus ranuras.</li>
+      <li>Revisa con la escuadra que queden verticales.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="paso" data-cfg="caja">
+  <div class="txt">
+    <h3>Marco y laterales</h3>
+    <ul class="usa"><li>MARCO con tacos</li><li>LATERAL_IZQ</li><li>LATERAL_DER</li><li class="h">Cola fría y cinta</li></ul>
+    <ol>
+      <li>Baja el MARCO sobre las 2 ranuras de la base, con los tacos mirando hacia las cunas (interior).</li>
+      <li>Arrima el <code>LATERAL_IZQ</code> (calado del conector C8) por la izquierda y el <code>LATERAL_DER</code> (ranura USB) por la derecha. Cada uno calza en los dientes de la base y en 2 lengüetas del marco.</li>
+      <li>Las rejillas de 5 ranuras quedan arriba y la parte inclinada, abajo hacia el paciente. Sujeta con cinta.</li>
+    </ol>
+    <div class="aviso">Las lengüetas laterales del marco no son simétricas: difieren en 2 mm. Si un lateral no calza por muy poco, el marco está de cabeza; gíralo. El extremo de abajo es el que queda a 94,5 mm de la lengüeta más cercana (el de arriba, a 92,5 mm).</div>
+  </div>
+</article>
+
+<article class="paso" data-cfg="frente">
+  <div class="txt">
+    <h3>Núcleo dentro de la caja</h3>
+    <ul class="usa"><li>Núcleo del paso 4</li><li class="h">Cola fría</li></ul>
+    <ol>
+      <li>Pon cola en los dientes verticales de ambos laterales, por el lado del paciente.</li>
+      <li>Empuja el núcleo de frente, desde el lado del paciente, hasta que el FRENTE quede a ras del canto de los laterales.</li>
+    </ol>
+    <div class="aviso ok">El frente no toca la base: queda sostenido por los laterales. Se afirma al poner el frontal bajo y la tapa.</div>
+  </div>
+</article>
+
+<article class="paso" data-cfg="frontal">
+  <div class="txt">
+    <h3>Frontal bajo de la repisa</h3>
+    <ul class="usa"><li>FRONTAL_BAJO</li><li class="h">Cola fría</li></ul>
+    <ol>
+      <li>Presenta el FRONTAL_BAJO desde el lado del paciente, con el rebaje del borde superior hacia arriba.</li>
+      <li>Empújalo hasta que calce en tres lugares: los dientes de la base, la lengüeta del piso del nicho en el rebaje y una lengüeta en cada lateral.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="paso" data-cfg="tapa">
+  <div class="txt">
+    <h3>Tapa superior</h3>
+    <ul class="usa"><li>TAPA</li><li class="h">Cola fría</li></ul>
+    <ol>
+      <li>Orienta la TAPA con sus 2 ranuras hacia el lado del operador.</li>
+      <li>Bájala desde arriba: las ranuras entran en las lengüetas del marco y los dientes calzan con el frente y con los laterales.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="paso" data-cfg="rampas">
+  <div class="txt">
+    <h3>Rampas de la repisa</h3>
+    <ul class="usa"><li>2 × RAMPA</li><li class="h">Cola fría</li></ul>
+    <ol>
+      <li>Las 2 rampas son iguales. Apoya cada una desde afuera, a un lado del nicho.</li>
+      <li>Sus lengüetas entran en los rebajes de la pared del nicho y del lateral. El borde de abajo descansa sobre el frontal bajo y el de arriba topa con el frente.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="paso" data-cfg="patas">
+  <div class="txt">
+    <h3>Prensar, secar y pegar las patas</h3>
+    <ul class="usa"><li>7 × PATA</li><li class="h">Cinta, elásticos, escuadra</li></ul>
+    <ol>
+      <li>Rodea la carcasa con cinta o elásticos y limpia la cola que rebalsó, sobre todo en el vano de la puerta.</li>
+      <li>Mide las dos diagonales del vano de la puerta: deben ser iguales. Presenta la PUERTA sin tornillos para confirmar que entra.</li>
+      <li>Deja secar al menos 2 horas; mejor toda la noche.</li>
+      <li>Da vuelta la carcasa y pega las 7 patas bajo la base: 4 en las esquinas (centro a 25 mm de cada borde), 1 al medio del borde del operador y 2 en el borde del paciente, a 110 mm del centro.</li>
+    </ol>
+    <div class="aviso">No tapes los 4 agujeros de la Orange Pi ni las ranuras de ventilación de la base.</div>
+  </div>
+</article>
+
+<!-- ============================ ETAPA C ============================ -->
+<h2 id="etapaC">Etapa C · Electrónica interior</h2>
+<p class="sub">Con la carcasa seca. Todo entra por el vano de la puerta. En las imágenes se ocultan la tapa y un lateral para ver el interior.</p>
+
+<article class="paso" data-cfg="pi">
+  <div class="txt">
+    <h3>Orange Pi con el shield</h3>
+    <ul class="usa"><li>Orange Pi 5 Max</li><li>Placa shield</li><li class="h">4 separadores 20 mm H-H</li><li class="h">4 separadores 10 mm M-H</li><li class="h">4 golillas</li><li class="h">4 × M3 × 6</li><li class="h">4 × M3 × 10</li></ul>
+    <ol>
+      <li>Arma la pila en la mesa. Pasa el macho de cada separador de 10 mm por un agujero de la Pi, desde arriba, y enróscalo en un separador de 20 mm que queda debajo.</li>
+      <li>Pon una golilla sobre cada separador de 10 mm, calza el shield en el conector de 40 pines y fíjalo con los 4 tornillos M3 × 6.</li>
+      <li>Mete la pila por el vano de la puerta, pásala sobre el travesaño del marco y deslízala por la base hasta quedar bajo el nicho. El conector de 40 pines va hacia el paciente y los puertos USB y Ethernet, hacia la derecha.</li>
+      <li>Acuesta la carcasa sobre un lateral y pon los 4 tornillos M3 × 10 desde abajo de la base.</li>
+      <li>Mira por la ventana ovalada: el MAX30102 debe verse centrado, a unos 11 mm del extremo del fondo.</li>
+    </ol>
+    <div class="aviso">Las cabezas de los tornillos del shield deben medir menos de 3 mm de alto. Si los agujeros de la Pi son de 2,7 mm, usa M2,5 con los mismos largos. Si el sensor queda muy hundido, agrega golillas bajo los separadores de 20 mm (hay 3 mm de holgura).</div>
+  </div>
+</article>
+
+<article class="paso" data-cfg="temp">
+  <div class="txt">
+    <h3>Sensor de temperatura</h3>
+    <ul class="usa"><li>Placa MLX90632</li><li class="h">2 × M3 × 16</li><li class="h">4 tuercas M3</li></ul>
+    <ol>
+      <li>Pasa los 2 tornillos desde afuera del frente, por los agujeros de arriba.</li>
+      <li>Por dentro, aprieta una tuerca en cada tornillo contra el MDF: hace de separador.</li>
+      <li>Pon la placa con el sensor mirando hacia la ventana de 12 mm y el conector JST hacia arriba, y fíjala con las otras 2 tuercas.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="paso" data-cfg="usb">
+  <div class="txt">
+    <h3>Placa USB y conector C8</h3>
+    <ul class="usa"><li>Placa USB con sus 2 acoples en L</li><li>Conector C8</li><li class="h">2 × M3 × 12</li><li class="h">2 tuercas M3</li><li class="h">Epóxico o silicona caliente</li></ul>
+    <ol>
+      <li><b>Placa USB (lateral derecho):</b> por dentro, asoma los 2 conectores USB por la ranura. Fija cada acople en L con un tornillo M3 × 12 desde afuera y su tuerca por dentro, en los 2 agujeros bajo la ranura.</li>
+      <li><b>Conector C8 (lateral izquierdo):</b> suelda o crimpa sus cables antes de montarlo. Insértalo desde afuera en el calado y fíjalo con sus tornillos, o con epóxico o silicona caliente si es de clip.</li>
+    </ol>
+    <div class="aviso">Los conectores de clip están hechos para chapa de 1 a 3 mm y no enganchan en 5,5 mm de MDF: por eso van pegados. Si tus acoples en L son más gruesos que 3 mm, usa M3 × 16.</div>
+  </div>
+</article>
+
+<article class="paso" data-cfg="fuentes">
+  <div class="txt">
+    <h3>Fuentes y cableado de 220 V</h3>
+    <ul class="usa"><li>Fuente de 55 mm</li><li>Fuente de 50 mm</li><li class="h">Amarras plásticas</li><li class="h">Conectores WAGO</li></ul>
+    <ol>
+      <li>Apoya la fuente de 55 mm en las cunas de la izquierda y la de 50 mm en las de la derecha.</li>
+      <li>En cada cuna, pasa una amarra por las ranuras de los 2 brazos, por encima de la fuente, y aprieta.</li>
+      <li>Une la entrada de 220 V de ambas fuentes con los cables del C8 usando conectores WAGO cerrados, cerca del lateral izquierdo.</li>
+      <li>Ordena los cables y sujétalos con amarras a los pares de ranuras de la base. Las salidas de baja tensión quedan sueltas hasta el paso 17.</li>
+    </ol>
+    <div class="aviso rojo"><b>220 V:</b> trabaja siempre desenchufado. Usa cable con doble aislación hasta las fuentes, deja una amarra como descarga de tracción junto al C8 y no tapes las ranuras de ventilación: el MDF es combustible.</div>
+  </div>
+</article>
+
+<!-- ============================ ETAPA D ============================ -->
+<h2 id="etapaD">Etapa D · Pantalla y cierre</h2>
+<p class="sub">El módulo de la pantalla se arma sobre la mesa y entra completo en la carcasa.</p>
+
+<article class="paso" data-cfg="modulo">
+  <div class="txt">
+    <h3>Módulo de la pantalla</h3>
+    <ul class="usa"><li>PUERTA con bloques</li><li>PLACA_TRASERA</li><li>Pantalla LCD</li><li>Driver HDMI y botonera</li><li class="h">3 separadores 10 mm H-H</li><li class="h">3 × M3 × 10</li><li class="h">3 × M3 × 6</li><li class="h">4 × M3 × 16 con golilla</li><li class="h">Goma EVA</li></ul>
+    <ol>
+      <li><b>Driver en la placa trasera.</b> La ventana rectangular larga de la placa queda en la mitad de abajo. Fija 3 separadores con tornillos M3 × 10 puestos desde la cara que mirará al LCD: uno en el agujero redondo y uno en cada ranura. Monta el driver con 3 tornillos M3 × 6, con el conector del cable de pantalla hacia arriba y HDMI y alimentación hacia abajo. La cuarta esquina queda libre.</li>
+      <li>Pega trozos de goma EVA en la cara que mira al LCD, sin tapar la ventana ni las ranuras de los bloques.</li>
+      <li>Con la puerta boca abajo, coloca el LCD entre los bloques y conecta su cable plano.</li>
+      <li>Pasa el cable por la ventana de la placa trasera, apoya la placa sobre los bloques y fíjala con los 4 tornillos M3 × 16 con golilla. Aprieta solo hasta que el LCD no se mueva.</li>
+      <li>Conecta el cable al driver y sujeta la botonera con amarras en las 4 ranuras chicas de la esquina inferior.</li>
+    </ol>
+    <div class="aviso">La goma EVA debe apoyar en la parte metálica del respaldo del panel, no sobre la tira de electrónica de su borde inferior.</div>
+  </div>
+</article>
+
+<article class="paso" data-cfg="cierre">
+  <div class="txt">
+    <h3>Conexiones y cierre</h3>
+    <ul class="usa"><li>Módulo de la pantalla</li><li class="h">8 × M3 × 16</li></ul>
+    <ol>
+      <li>Antes de conectar, mide con el multímetro la tensión y la polaridad de cada fuente.</li>
+      <li>Conecta la alimentación de la Orange Pi y la del driver, el cable HDMI entre ambos, el cable de la placa USB y el JST del sensor de temperatura al shield.</li>
+      <li>Deja unos 25 cm de holgura en los cables que van al driver, para poder sacar la puerta sin tironearlos.</li>
+      <li>Presenta la puerta en el vano y pon los 8 tornillos M3 × 16, sin apretar de más: la tuerca tira contra el MDF.</li>
+    </ol>
+    <div class="aviso ok">Para abrir: saca los 8 tornillos y tira de las 2 medias lunas del borde superior.</div>
+  </div>
+</article>
+
+<h2 id="final">Revisión final antes de enchufar</h2>
+<div class="card">
+  <ul class="lista-chk">
+    <li>No hay cables de 220 V sueltos ni cobre a la vista; los WAGO están cerrados.</li>
+    <li>Las fuentes no se mueven dentro de sus cunas.</li>
+    <li>Las ranuras de ventilación de los laterales y de la base están despejadas.</li>
+    <li>El sensor MAX30102 se ve por la ventana del nicho y el MLX90632, por la ventana del frente.</li>
+    <li>La puerta cierra a ras y ningún cable queda apretado contra el marco.</li>
+    <li>Primer encendido con la puerta puesta y la mano lejos del interior.</li>
+  </ul>
+</div>
+<p style="color:var(--mut);font-size:13px;margin-top:22px">Generado con <code>generar_carcasa.py</code> a partir del mismo modelo que los DXF. El modelo completo, con cortes y transparencia, está en <code>visor_3D_carcasa.html</code>.</p>
+</main>
+
+<div id="ov" role="dialog" aria-modal="true" aria-label="Animación 3D del paso">
+  <div id="caja">
+    <div id="barra">
+      <button id="bPrev" aria-label="Paso anterior">◀</button>
+      <div id="ovt"></div>
+      <button id="bAnim">Pausar</button>
+      <button id="bNext" aria-label="Paso siguiente">▶</button>
+      <button id="bCerrar" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="wrap">
+      <canvas id="c"></canvas>
+      <div id="ayuda">Arrastrar: girar · Rueda o pellizco: zoom · Shift + arrastrar: mover</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const D = {"partes":[{"id":"LATERAL_IZQ","nombre":"Lateral izquierdo (entrada C8)","grupo":"carcasa","color":14267266,"pts":[[0,0],[25.556,0.0],[25.556,5.5],[51.111,5.5],[51.111,0.0],[76.667,0.0],[76.667,5.5],[102.222,5.5],[102.222,0.0],[127.778,0.0],[127.778,5.5],[153.333,5.5],[153.333,0.0],[178.889,0.0],[178.889,5.5],[204.444,5.5],[204.444,0.0],[230.0,0],[230.0,16.067],[224.5,16.067],[224.5,32.133],[230.0,32.133],[230.0,52.089],[216.778,65.311],[212.889,61.422],[199.667,74.644],[203.556,78.533],[190.333,91.756],[186.444,87.867],[173.222,101.089],[177.111,104.978],[160.0,122.089],[160.0,155.273],[154.5,155.273],[154.5,180.545],[160.0,180.545],[160.0,205.818],[154.5,205.818],[154.5,231.091],[160.0,231.091],[160.0,256.364],[154.5,256.364],[154.5,281.636],[160.0,281.636],[160.0,306.909],[154.5,306.909],[154.5,332.182],[160.0,332.182],[160.0,357.455],[154.5,357.455],[154.5,382.727],[160.0,382.727],[160.0,408.0],[137.143,408.0],[137.143,402.5],[114.286,402.5],[114.286,408.0],[91.429,408.0],[91.429,402.5],[68.571,402.5],[68.571,408.0],[45.714,408.0],[45.714,402.5],[22.857,402.5],[22.857,408.0],[0,408.0]],"holes":[[[5.5,100.0],[11.0,100.0],[11.0,130.0],[5.5,130.0]],[[5.5,280.0],[11.0,280.0],[11.0,310.0],[5.5,310.0]],[[103.5,338.5],[103.964,338.573],[104.382,338.786],[104.714,339.118],[104.927,339.536],[105.0,340.0],[104.927,340.464],[104.714,340.882],[104.382,341.214],[103.964,341.427],[103.5,341.5],[56.5,341.5],[56.036,341.427],[55.618,341.214],[55.286,340.882],[55.073,340.464],[55.0,340.0],[55.073,339.536],[55.286,339.118],[55.618,338.786],[56.036,338.573],[56.5,338.5]],[[103.5,348.5],[103.964,348.573],[104.382,348.786],[104.714,349.118],[104.927,349.536],[105.0,350.0],[104.927,350.464],[104.714,350.882],[104.382,351.214],[103.964,351.427],[103.5,351.5],[56.5,351.5],[56.036,351.427],[55.618,351.214],[55.286,350.882],[55.073,350.464],[55.0,350.0],[55.073,349.536],[55.286,349.118],[55.618,348.786],[56.036,348.573],[56.5,348.5]],[[103.5,358.5],[103.964,358.573],[104.382,358.786],[104.714,359.118],[104.927,359.536],[105.0,360.0],[104.927,360.464],[104.714,360.882],[104.382,361.214],[103.964,361.427],[103.5,361.5],[56.5,361.5],[56.036,361.427],[55.618,361.214],[55.286,360.882],[55.073,360.464],[55.0,360.0],[55.073,359.536],[55.286,359.118],[55.618,358.786],[56.036,358.573],[56.5,358.5]],[[103.5,368.5],[103.964,368.573],[104.382,368.786],[104.714,369.118],[104.927,369.536],[105.0,370.0],[104.927,370.464],[104.714,370.882],[104.382,371.214],[103.964,371.427],[103.5,371.5],[56.5,371.5],[56.036,371.427],[55.618,371.214],[55.286,370.882],[55.073,370.464],[55.0,370.0],[55.073,369.536],[55.286,369.118],[55.618,368.786],[56.036,368.573],[56.5,368.5]],[[103.5,378.5],[103.964,378.573],[104.382,378.786],[104.714,379.118],[104.927,379.536],[105.0,380.0],[104.927,380.464],[104.714,380.882],[104.382,381.214],[103.964,381.427],[103.5,381.5],[56.5,381.5],[56.036,381.427],[55.618,381.214],[55.286,380.882],[55.073,380.464],[55.0,380.0],[55.073,379.536],[55.286,379.118],[55.618,378.786],[56.036,378.573],[56.5,378.5]],[[206.5,13.5],[206.964,13.573],[207.382,13.786],[207.714,14.118],[207.927,14.536],[208.0,15.0],[207.927,15.464],[207.714,15.882],[207.382,16.214],[206.964,16.427],[206.5,16.5],[173.5,16.5],[173.036,16.427],[172.618,16.214],[172.286,15.882],[172.073,15.464],[172.0,15.0],[172.073,14.536],[172.286,14.118],[172.618,13.786],[173.036,13.573],[173.5,13.5]],[[206.5,23.5],[206.964,23.573],[207.382,23.786],[207.714,24.118],[207.927,24.536],[208.0,25.0],[207.927,25.464],[207.714,25.882],[207.382,26.214],[206.964,26.427],[206.5,26.5],[173.5,26.5],[173.036,26.427],[172.618,26.214],[172.286,25.882],[172.073,25.464],[172.0,25.0],[172.073,24.536],[172.286,24.118],[172.618,23.786],[173.036,23.573],[173.5,23.5]],[[206.5,33.5],[206.964,33.573],[207.382,33.786],[207.714,34.118],[207.927,34.536],[208.0,35.0],[207.927,35.464],[207.714,35.882],[207.382,36.214],[206.964,36.427],[206.5,36.5],[173.5,36.5],[173.036,36.427],[172.618,36.214],[172.286,35.882],[172.073,35.464],[172.0,35.0],[172.073,34.536],[172.286,34.118],[172.618,33.786],[173.036,33.573],[173.5,33.5]],[[50.0,40.0],[72.0,40.0],[72.0,56.5],[50.0,56.5]]],"o":[-210.0,0,0],"ax":[[0,1,0],[0,0,1],[1,0,0]],"ex":[-1,0,0],"t":5.5},{"id":"LATERAL_DER","nombre":"Lateral derecho (placa USB)","grupo":"carcasa","color":14267266,"pts":[[0,0],[25.556,0.0],[25.556,5.5],[51.111,5.5],[51.111,0.0],[76.667,0.0],[76.667,5.5],[102.222,5.5],[102.222,0.0],[127.778,0.0],[127.778,5.5],[153.333,5.5],[153.333,0.0],[178.889,0.0],[178.889,5.5],[204.444,5.5],[204.444,0.0],[230.0,0],[230.0,16.067],[224.5,16.067],[224.5,32.133],[230.0,32.133],[230.0,52.089],[216.778,65.311],[212.889,61.422],[199.667,74.644],[203.556,78.533],[190.333,91.756],[186.444,87.867],[173.222,101.089],[177.111,104.978],[160.0,122.089],[160.0,155.273],[154.5,155.273],[154.5,180.545],[160.0,180.545],[160.0,205.818],[154.5,205.818],[154.5,231.091],[160.0,231.091],[160.0,256.364],[154.5,256.364],[154.5,281.636],[160.0,281.636],[160.0,306.909],[154.5,306.909],[154.5,332.182],[160.0,332.182],[160.0,357.455],[154.5,357.455],[154.5,382.727],[160.0,382.727],[160.0,408.0],[137.143,408.0],[137.143,402.5],[114.286,402.5],[114.286,408.0],[91.429,408.0],[91.429,402.5],[68.571,402.5],[68.571,408.0],[45.714,408.0],[45.714,402.5],[22.857,402.5],[22.857,408.0],[0,408.0]],"holes":[[[5.5,100.0],[11.0,100.0],[11.0,130.0],[5.5,130.0]],[[5.5,280.0],[11.0,280.0],[11.0,310.0],[5.5,310.0]],[[103.5,338.5],[103.964,338.573],[104.382,338.786],[104.714,339.118],[104.927,339.536],[105.0,340.0],[104.927,340.464],[104.714,340.882],[104.382,341.214],[103.964,341.427],[103.5,341.5],[56.5,341.5],[56.036,341.427],[55.618,341.214],[55.286,340.882],[55.073,340.464],[55.0,340.0],[55.073,339.536],[55.286,339.118],[55.618,338.786],[56.036,338.573],[56.5,338.5]],[[103.5,348.5],[103.964,348.573],[104.382,348.786],[104.714,349.118],[104.927,349.536],[105.0,350.0],[104.927,350.464],[104.714,350.882],[104.382,351.214],[103.964,351.427],[103.5,351.5],[56.5,351.5],[56.036,351.427],[55.618,351.214],[55.286,350.882],[55.073,350.464],[55.0,350.0],[55.073,349.536],[55.286,349.118],[55.618,348.786],[56.036,348.573],[56.5,348.5]],[[103.5,358.5],[103.964,358.573],[104.382,358.786],[104.714,359.118],[104.927,359.536],[105.0,360.0],[104.927,360.464],[104.714,360.882],[104.382,361.214],[103.964,361.427],[103.5,361.5],[56.5,361.5],[56.036,361.427],[55.618,361.214],[55.286,360.882],[55.073,360.464],[55.0,360.0],[55.073,359.536],[55.286,359.118],[55.618,358.786],[56.036,358.573],[56.5,358.5]],[[103.5,368.5],[103.964,368.573],[104.382,368.786],[104.714,369.118],[104.927,369.536],[105.0,370.0],[104.927,370.464],[104.714,370.882],[104.382,371.214],[103.964,371.427],[103.5,371.5],[56.5,371.5],[56.036,371.427],[55.618,371.214],[55.286,370.882],[55.073,370.464],[55.0,370.0],[55.073,369.536],[55.286,369.118],[55.618,368.786],[56.036,368.573],[56.5,368.5]],[[103.5,378.5],[103.964,378.573],[104.382,378.786],[104.714,379.118],[104.927,379.536],[105.0,380.0],[104.927,380.464],[104.714,380.882],[104.382,381.214],[103.964,381.427],[103.5,381.5],[56.5,381.5],[56.036,381.427],[55.618,381.214],[55.286,380.882],[55.073,380.464],[55.0,380.0],[55.073,379.536],[55.286,379.118],[55.618,378.786],[56.036,378.573],[56.5,378.5]],[[206.5,13.5],[206.964,13.573],[207.382,13.786],[207.714,14.118],[207.927,14.536],[208.0,15.0],[207.927,15.464],[207.714,15.882],[207.382,16.214],[206.964,16.427],[206.5,16.5],[173.5,16.5],[173.036,16.427],[172.618,16.214],[172.286,15.882],[172.073,15.464],[172.0,15.0],[172.073,14.536],[172.286,14.118],[172.618,13.786],[173.036,13.573],[173.5,13.5]],[[206.5,23.5],[206.964,23.573],[207.382,23.786],[207.714,24.118],[207.927,24.536],[208.0,25.0],[207.927,25.464],[207.714,25.882],[207.382,26.214],[206.964,26.427],[206.5,26.5],[173.5,26.5],[173.036,26.427],[172.618,26.214],[172.286,25.882],[172.073,25.464],[172.0,25.0],[172.073,24.536],[172.286,24.118],[172.618,23.786],[173.036,23.573],[173.5,23.5]],[[206.5,33.5],[206.964,33.573],[207.382,33.786],[207.714,34.118],[207.927,34.536],[208.0,35.0],[207.927,35.464],[207.714,35.882],[207.382,36.214],[206.964,36.427],[206.5,36.5],[173.5,36.5],[173.036,36.427],[172.618,36.214],[172.286,35.882],[172.073,35.464],[172.0,35.0],[172.073,34.536],[172.286,34.118],[172.618,33.786],[173.036,33.573],[173.5,33.5]],[[58.5,30.5],[99.5,30.5],[99.5,39.5],[58.5,39.5]],[[58.1,23.0],[58.06,23.356],[57.942,23.694],[57.751,23.998],[57.498,24.251],[57.194,24.442],[56.856,24.56],[56.5,24.6],[56.144,24.56],[55.806,24.442],[55.502,24.251],[55.249,23.998],[55.058,23.694],[54.94,23.356],[54.9,23.0],[54.94,22.644],[55.058,22.306],[55.249,22.002],[55.502,21.749],[55.806,21.558],[56.144,21.44],[56.5,21.4],[56.856,21.44],[57.194,21.558],[57.498,21.749],[57.751,22.002],[57.942,22.306],[58.06,22.644]],[[103.1,23.0],[103.06,23.356],[102.942,23.694],[102.751,23.998],[102.498,24.251],[102.194,24.442],[101.856,24.56],[101.5,24.6],[101.144,24.56],[100.806,24.442],[100.502,24.251],[100.249,23.998],[100.058,23.694],[99.94,23.356],[99.9,23.0],[99.94,22.644],[100.058,22.306],[100.249,22.002],[100.502,21.749],[100.806,21.558],[101.144,21.44],[101.5,21.4],[101.856,21.44],[102.194,21.558],[102.498,21.749],[102.751,22.002],[102.942,22.306],[103.06,22.644]]],"o":[204.5,0,0],"ax":[[0,1,0],[0,0,1],[1,0,0]],"ex":[1,0,0],"t":5.5},{"id":"BASE","nombre":"Base","grupo":"carcasa","color":14267266,"pts":[[-204.5,0],[204.5,0],[204.5,25.556],[210.0,25.556],[210.0,51.111],[204.5,51.111],[204.5,76.667],[210.0,76.667],[210.0,102.222],[204.5,102.222],[204.5,127.778],[210.0,127.778],[210.0,153.333],[204.5,153.333],[204.5,178.889],[210.0,178.889],[210.0,204.444],[204.5,204.444],[204.5,224.5],[204.5,230.0],[167.318,230.0],[167.318,224.5],[130.136,224.5],[130.136,230.0],[92.955,230.0],[92.955,224.5],[55.773,224.5],[55.773,230.0],[18.591,230.0],[18.591,224.5],[-18.591,224.5],[-18.591,230.0],[-55.773,230.0],[-55.773,224.5],[-92.955,224.5],[-92.955,230.0],[-130.136,230.0],[-130.136,224.5],[-167.318,224.5],[-167.318,230.0],[-204.5,230.0],[-204.5,224.5],[-204.5,204.444],[-210.0,204.444],[-210.0,178.889],[-204.5,178.889],[-204.5,153.333],[-210.0,153.333],[-210.0,127.778],[-204.5,127.778],[-204.5,102.222],[-210.0,102.222],[-210.0,76.667],[-204.5,76.667],[-204.5,51.111],[-210.0,51.111],[-210.0,25.556],[-204.5,25.556]],"holes":[[[-100.0,5.5],[-70.0,5.5],[-70.0,11.0],[-100.0,11.0]],[[70.0,5.5],[100.0,5.5],[100.0,11.0],[70.0,11.0]],[[49.33,158.45],[49.29,158.806],[49.172,159.144],[48.981,159.448],[48.728,159.701],[48.424,159.892],[48.086,160.01],[47.73,160.05],[47.374,160.01],[47.036,159.892],[46.732,159.701],[46.479,159.448],[46.288,159.144],[46.17,158.806],[46.13,158.45],[46.17,158.094],[46.288,157.756],[46.479,157.452],[46.732,157.199],[47.036,157.008],[47.374,156.89],[47.73,156.85],[48.086,156.89],[48.424,157.008],[48.728,157.199],[48.981,157.452],[49.172,157.756],[49.29,158.094]],[[-8.67,158.45],[-8.71,158.806],[-8.828,159.144],[-9.019,159.448],[-9.272,159.701],[-9.576,159.892],[-9.914,160.01],[-10.27,160.05],[-10.626,160.01],[-10.964,159.892],[-11.268,159.701],[-11.521,159.448],[-11.712,159.144],[-11.83,158.806],[-11.87,158.45],[-11.83,158.094],[-11.712,157.756],[-11.521,157.452],[-11.268,157.199],[-10.964,157.008],[-10.626,156.89],[-10.27,156.85],[-9.914,156.89],[-9.576,157.008],[-9.272,157.199],[-9.019,157.452],[-8.828,157.756],[-8.71,158.094]],[[49.33,207.45],[49.29,207.806],[49.172,208.144],[48.981,208.448],[48.728,208.701],[48.424,208.892],[48.086,209.01],[47.73,209.05],[47.374,209.01],[47.036,208.892],[46.732,208.701],[46.479,208.448],[46.288,208.144],[46.17,207.806],[46.13,207.45],[46.17,207.094],[46.288,206.756],[46.479,206.452],[46.732,206.199],[47.036,206.008],[47.374,205.89],[47.73,205.85],[48.086,205.89],[48.424,206.008],[48.728,206.199],[48.981,206.452],[49.172,206.756],[49.29,207.094]],[[-8.67,207.45],[-8.71,207.806],[-8.828,208.144],[-9.019,208.448],[-9.272,208.701],[-9.576,208.892],[-9.914,209.01],[-10.27,209.05],[-10.626,209.01],[-10.964,208.892],[-11.268,208.701],[-11.521,208.448],[-11.712,208.144],[-11.83,207.806],[-11.87,207.45],[-11.83,207.094],[-11.712,206.756],[-11.521,206.452],[-11.268,206.199],[-10.964,206.008],[-10.626,205.89],[-10.27,205.85],[-9.914,205.89],[-9.576,206.008],[-9.272,206.199],[-9.019,206.452],[-8.828,206.756],[-8.71,207.094]],[[0.23,195.95],[0.157,196.414],[-0.056,196.832],[-0.388,197.164],[-0.806,197.377],[-1.27,197.45],[-1.734,197.377],[-2.152,197.164],[-2.484,196.832],[-2.697,196.414],[-2.77,195.95],[-2.77,169.95],[-2.697,169.486],[-2.484,169.068],[-2.152,168.736],[-1.734,168.523],[-1.27,168.45],[-0.806,168.523],[-0.388,168.736],[-0.056,169.068],[0.157,169.486],[0.23,169.95]],[[8.23,195.95],[8.157,196.414],[7.944,196.832],[7.612,197.164],[7.194,197.377],[6.73,197.45],[6.266,197.377],[5.848,197.164],[5.516,196.832],[5.303,196.414],[5.23,195.95],[5.23,169.95],[5.303,169.486],[5.516,169.068],[5.848,168.736],[6.266,168.523],[6.73,168.45],[7.194,168.523],[7.612,168.736],[7.944,169.068],[8.157,169.486],[8.23,169.95]],[[16.23,195.95],[16.157,196.414],[15.944,196.832],[15.612,197.164],[15.194,197.377],[14.73,197.45],[14.266,197.377],[13.848,197.164],[13.516,196.832],[13.303,196.414],[13.23,195.95],[13.23,169.95],[13.303,169.486],[13.516,169.068],[13.848,168.736],[14.266,168.523],[14.73,168.45],[15.194,168.523],[15.612,168.736],[15.944,169.068],[16.157,169.486],[16.23,169.95]],[[24.23,195.95],[24.157,196.414],[23.944,196.832],[23.612,197.164],[23.194,197.377],[22.73,197.45],[22.266,197.377],[21.848,197.164],[21.516,196.832],[21.303,196.414],[21.23,195.95],[21.23,169.95],[21.303,169.486],[21.516,169.068],[21.848,168.736],[22.266,168.523],[22.73,168.45],[23.194,168.523],[23.612,168.736],[23.944,169.068],[24.157,169.486],[24.23,169.95]],[[32.23,195.95],[32.157,196.414],[31.944,196.832],[31.612,197.164],[31.194,197.377],[30.73,197.45],[30.266,197.377],[29.848,197.164],[29.516,196.832],[29.303,196.414],[29.23,195.95],[29.23,169.95],[29.303,169.486],[29.516,169.068],[29.848,168.736],[30.266,168.523],[30.73,168.45],[31.194,168.523],[31.612,168.736],[31.944,169.068],[32.157,169.486],[32.23,169.95]],[[40.23,195.95],[40.157,196.414],[39.944,196.832],[39.612,197.164],[39.194,197.377],[38.73,197.45],[38.266,197.377],[37.848,197.164],[37.516,196.832],[37.303,196.414],[37.23,195.95],[37.23,169.95],[37.303,169.486],[37.516,169.068],[37.848,168.736],[38.266,168.523],[38.73,168.45],[39.194,168.523],[39.612,168.736],[39.944,169.068],[40.157,169.486],[40.23,169.95]],[[-159.5,45.0],[-144.5,45.0],[-144.5,50.5],[-159.5,50.5]],[[-105.5,45.0],[-90.5,45.0],[-90.5,50.5],[-105.5,50.5]],[[-159.5,110.0],[-144.5,110.0],[-144.5,115.5],[-159.5,115.5]],[[-105.5,110.0],[-90.5,110.0],[-90.5,115.5],[-105.5,115.5]],[[93.0,45.0],[108.0,45.0],[108.0,50.5],[93.0,50.5]],[[142.0,45.0],[157.0,45.0],[157.0,50.5],[142.0,50.5]],[[93.0,110.0],[108.0,110.0],[108.0,115.5],[93.0,115.5]],[[142.0,110.0],[157.0,110.0],[157.0,115.5],[142.0,115.5]],[[-184.5,106.5],[-184.573,106.964],[-184.786,107.382],[-185.118,107.714],[-185.536,107.927],[-186.0,108.0],[-186.464,107.927],[-186.882,107.714],[-187.214,107.382],[-187.427,106.964],[-187.5,106.5],[-187.5,101.5],[-187.427,101.036],[-187.214,100.618],[-186.882,100.286],[-186.464,100.073],[-186.0,100.0],[-185.536,100.073],[-185.118,100.286],[-184.786,100.618],[-184.573,101.036],[-184.5,101.5]],[[-172.5,106.5],[-172.573,106.964],[-172.786,107.382],[-173.118,107.714],[-173.536,107.927],[-174.0,108.0],[-174.464,107.927],[-174.882,107.714],[-175.214,107.382],[-175.427,106.964],[-175.5,106.5],[-175.5,101.5],[-175.427,101.036],[-175.214,100.618],[-174.882,100.286],[-174.464,100.073],[-174.0,100.0],[-173.536,100.073],[-173.118,100.286],[-172.786,100.618],[-172.573,101.036],[-172.5,101.5]],[[-4.5,62.5],[-4.573,62.964],[-4.786,63.382],[-5.118,63.714],[-5.536,63.927],[-6.0,64.0],[-6.464,63.927],[-6.882,63.714],[-7.214,63.382],[-7.427,62.964],[-7.5,62.5],[-7.5,57.5],[-7.427,57.036],[-7.214,56.618],[-6.882,56.286],[-6.464,56.073],[-6.0,56.0],[-5.536,56.073],[-5.118,56.286],[-4.786,56.618],[-4.573,57.036],[-4.5,57.5]],[[7.5,62.5],[7.427,62.964],[7.214,63.382],[6.882,63.714],[6.464,63.927],[6.0,64.0],[5.536,63.927],[5.118,63.714],[4.786,63.382],[4.573,62.964],[4.5,62.5],[4.5,57.5],[4.573,57.036],[4.786,56.618],[5.118,56.286],[5.536,56.073],[6.0,56.0],[6.464,56.073],[6.882,56.286],[7.214,56.618],[7.427,57.036],[7.5,57.5]],[[-4.5,127.5],[-4.573,127.964],[-4.786,128.382],[-5.118,128.714],[-5.536,128.927],[-6.0,129.0],[-6.464,128.927],[-6.882,128.714],[-7.214,128.382],[-7.427,127.964],[-7.5,127.5],[-7.5,122.5],[-7.427,122.036],[-7.214,121.618],[-6.882,121.286],[-6.464,121.073],[-6.0,121.0],[-5.536,121.073],[-5.118,121.286],[-4.786,121.618],[-4.573,122.036],[-4.5,122.5]],[[7.5,127.5],[7.427,127.964],[7.214,128.382],[6.882,128.714],[6.464,128.927],[6.0,129.0],[5.536,128.927],[5.118,128.714],[4.786,128.382],[4.573,127.964],[4.5,127.5],[4.5,122.5],[4.573,122.036],[4.786,121.618],[5.118,121.286],[5.536,121.073],[6.0,121.0],[6.464,121.073],[6.882,121.286],[7.214,121.618],[7.427,122.036],[7.5,122.5]],[[175.5,137.5],[175.427,137.964],[175.214,138.382],[174.882,138.714],[174.464,138.927],[174.0,139.0],[173.536,138.927],[173.118,138.714],[172.786,138.382],[172.573,137.964],[172.5,137.5],[172.5,132.5],[172.573,132.036],[172.786,131.618],[173.118,131.286],[173.536,131.073],[174.0,131.0],[174.464,131.073],[174.882,131.286],[175.214,131.618],[175.427,132.036],[175.5,132.5]],[[187.5,137.5],[187.427,137.964],[187.214,138.382],[186.882,138.714],[186.464,138.927],[186.0,139.0],[185.536,138.927],[185.118,138.714],[184.786,138.382],[184.573,137.964],[184.5,137.5],[184.5,132.5],[184.573,132.036],[184.786,131.618],[185.118,131.286],[185.536,131.073],[186.0,131.0],[186.464,131.073],[186.882,131.286],[187.214,131.618],[187.427,132.036],[187.5,132.5]],[[-64.5,127.5],[-64.573,127.964],[-64.786,128.382],[-65.118,128.714],[-65.536,128.927],[-66.0,129.0],[-66.464,128.927],[-66.882,128.714],[-67.214,128.382],[-67.427,127.964],[-67.5,127.5],[-67.5,122.5],[-67.427,122.036],[-67.214,121.618],[-66.882,121.286],[-66.464,121.073],[-66.0,121.0],[-65.536,121.073],[-65.118,121.286],[-64.786,121.618],[-64.573,122.036],[-64.5,122.5]],[[-52.5,127.5],[-52.573,127.964],[-52.786,128.382],[-53.118,128.714],[-53.536,128.927],[-54.0,129.0],[-54.464,128.927],[-54.882,128.714],[-55.214,128.382],[-55.427,127.964],[-55.5,127.5],[-55.5,122.5],[-55.427,122.036],[-55.214,121.618],[-54.882,121.286],[-54.464,121.073],[-54.0,121.0],[-53.536,121.073],[-53.118,121.286],[-52.786,121.618],[-52.573,122.036],[-52.5,122.5]]],"o":[0,0,0],"ax":[[1,0,0],[0,1,0],[0,0,1]],"ex":[0,0,-1],"t":5.5},{"id":"TAPA","nombre":"Tapa superior","grupo":"carcasa","color":14267266,"pts":[[-204.5,0],[204.5,0],[204.5,22.857],[210.0,22.857],[210.0,45.714],[204.5,45.714],[204.5,68.571],[210.0,68.571],[210.0,91.429],[204.5,91.429],[204.5,114.286],[210.0,114.286],[210.0,137.143],[204.5,137.143],[204.5,154.5],[204.5,160.0],[167.318,160.0],[167.318,154.5],[130.136,154.5],[130.136,160.0],[92.955,160.0],[92.955,154.5],[55.773,154.5],[55.773,160.0],[18.591,160.0],[18.591,154.5],[-18.591,154.5],[-18.591,160.0],[-55.773,160.0],[-55.773,154.5],[-92.955,154.5],[-92.955,160.0],[-130.136,160.0],[-130.136,154.5],[-167.318,154.5],[-167.318,160.0],[-204.5,160.0],[-204.5,154.5],[-204.5,137.143],[-210.0,137.143],[-210.0,114.286],[-204.5,114.286],[-204.5,91.429],[-210.0,91.429],[-210.0,68.571],[-204.5,68.571],[-204.5,45.714],[-210.0,45.714],[-210.0,22.857],[-204.5,22.857]],"holes":[[[-100.0,5.5],[-70.0,5.5],[-70.0,11.0],[-100.0,11.0]],[[70.0,5.5],[100.0,5.5],[100.0,11.0],[70.0,11.0]]],"o":[0,0,402.5],"ax":[[1,0,0],[0,1,0],[0,0,1]],"ex":[0,0,1],"t":5.5},{"id":"FRENTE_PACIENTE","nombre":"Frente del paciente (sensor de temperatura)","grupo":"carcasa","color":14267266,"pts":[[-204.5,48.2],[-28.0,48.2],[-28.0,42.7],[-14.0,42.7],[-14.0,48.2],[14.0,48.2],[14.0,42.7],[28.0,42.7],[28.0,48.2],[204.5,48.2],[204.5,155.273],[210.0,155.273],[210.0,180.545],[204.5,180.545],[204.5,205.818],[210.0,205.818],[210.0,231.091],[204.5,231.091],[204.5,256.364],[210.0,256.364],[210.0,281.636],[204.5,281.636],[204.5,306.909],[210.0,306.909],[210.0,332.182],[204.5,332.182],[204.5,357.455],[210.0,357.455],[210.0,382.727],[204.5,382.727],[204.5,402.5],[167.318,402.5],[167.318,408.0],[130.136,408.0],[130.136,402.5],[92.955,402.5],[92.955,408.0],[55.773,408.0],[55.773,402.5],[18.591,402.5],[18.591,408.0],[-18.591,408.0],[-18.591,402.5],[-55.773,402.5],[-55.773,408.0],[-92.955,408.0],[-92.955,402.5],[-130.136,402.5],[-130.136,408.0],[-167.318,408.0],[-167.318,402.5],[-204.5,402.5],[-204.5,382.727],[-210.0,382.727],[-210.0,357.455],[-204.5,357.455],[-204.5,332.182],[-210.0,332.182],[-210.0,306.909],[-204.5,306.909],[-204.5,281.636],[-210.0,281.636],[-210.0,256.364],[-204.5,256.364],[-204.5,231.091],[-210.0,231.091],[-210.0,205.818],[-204.5,205.818],[-204.5,180.545],[-210.0,180.545],[-210.0,155.273],[-204.5,155.273]],"holes":[[[30.0,70.0],[35.5,70.0],[35.5,95.0],[30.0,95.0]],[[-35.5,70.0],[-30.0,70.0],[-30.0,95.0],[-35.5,95.0]],[[-18.4,363.0],[-18.44,363.356],[-18.558,363.694],[-18.749,363.998],[-19.002,364.251],[-19.306,364.442],[-19.644,364.56],[-20.0,364.6],[-20.356,364.56],[-20.694,364.442],[-20.998,364.251],[-21.251,363.998],[-21.442,363.694],[-21.56,363.356],[-21.6,363.0],[-21.56,362.644],[-21.442,362.306],[-21.251,362.002],[-20.998,361.749],[-20.694,361.558],[-20.356,361.44],[-20.0,361.4],[-19.644,361.44],[-19.306,361.558],[-19.002,361.749],[-18.749,362.002],[-18.558,362.306],[-18.44,362.644]],[[21.6,363.0],[21.56,363.356],[21.442,363.694],[21.251,363.998],[20.998,364.251],[20.694,364.442],[20.356,364.56],[20.0,364.6],[19.644,364.56],[19.306,364.442],[19.002,364.251],[18.749,363.998],[18.558,363.694],[18.44,363.356],[18.4,363.0],[18.44,362.644],[18.558,362.306],[18.749,362.002],[19.002,361.749],[19.306,361.558],[19.644,361.44],[20.0,361.4],[20.356,361.44],[20.694,361.558],[20.998,361.749],[21.251,362.002],[21.442,362.306],[21.56,362.644]],[[6.0,342.0],[5.85,343.335],[5.406,344.603],[4.691,345.741],[3.741,346.691],[2.603,347.406],[1.335,347.85],[0.0,348.0],[-1.335,347.85],[-2.603,347.406],[-3.741,346.691],[-4.691,345.741],[-5.406,344.603],[-5.85,343.335],[-6.0,342.0],[-5.85,340.665],[-5.406,339.397],[-4.691,338.259],[-3.741,337.309],[-2.603,336.594],[-1.335,336.15],[-0.0,336.0],[1.335,336.15],[2.603,336.594],[3.741,337.309],[4.691,338.259],[5.406,339.397],[5.85,340.665]]],"o":[0,160.0,0],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,1,0],"t":5.5},{"id":"FRONTAL_BAJO","nombre":"Frontal bajo de la repisa","grupo":"carcasa","color":14267266,"pts":[[-204.5,5.5],[-167.318,5.5],[-167.318,0.0],[-130.136,0.0],[-130.136,5.5],[-92.955,5.5],[-92.955,0.0],[-55.773,0.0],[-55.773,5.5],[-18.591,5.5],[-18.591,0.0],[18.591,0.0],[18.591,5.5],[55.773,5.5],[55.773,0.0],[92.955,0.0],[92.955,5.5],[130.136,5.5],[130.136,0.0],[167.318,0.0],[167.318,5.5],[204.5,5.5],[204.5,16.067],[210.0,16.067],[210.0,32.133],[204.5,32.133],[204.5,48.2],[10.0,48.2],[10.0,42.7],[-10.0,42.7],[-10.0,48.2],[-204.5,48.2],[-204.5,32.133],[-210.0,32.133],[-210.0,16.067],[-204.5,16.067]],"holes":[],"o":[0,230.0,0],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,1.6,0],"t":5.5},{"id":"PISO_NICHO","nombre":"Piso del nicho (ventana del dedo)","grupo":"carcasa","color":14267266,"pts":[[-40.5,149.0],[40.5,149.0],[40.5,224.5],[10.0,224.5],[10.0,230.0],[-10.0,230.0],[-10.0,224.5],[-40.5,224.5]],"holes":[[[-28.0,154.5],[-14.0,154.5],[-14.0,160.0],[-28.0,160.0]],[[14.0,154.5],[28.0,154.5],[28.0,160.0],[14.0,160.0]],[[30.0,178.0],[35.5,178.0],[35.5,198.0],[30.0,198.0]],[[-35.5,178.0],[-30.0,178.0],[-30.0,198.0],[-35.5,198.0]],[[11.0,188.0],[10.724,190.448],[9.911,192.773],[8.6,194.858],[6.858,196.6],[4.773,197.911],[2.448,198.724],[0.0,199.0],[-2.448,198.724],[-4.773,197.911],[-6.858,196.6],[-8.6,194.858],[-9.911,192.773],[-10.724,190.448],[-11.0,188.0],[-11.0,176.0],[-10.724,173.552],[-9.911,171.227],[-8.6,169.142],[-6.858,167.4],[-4.773,166.089],[-2.448,165.276],[-0.0,165.0],[2.448,165.276],[4.773,166.089],[6.858,167.4],[8.6,169.142],[9.911,171.227],[10.724,173.552],[11.0,176.0]]],"o":[0,0,42.7],"ax":[[1,0,0],[0,1,0],[0,0,1]],"ex":[0,1.2,0.9],"t":5.5},{"id":"PARED_NICHO_1","nombre":"Pared del nicho","grupo":"carcasa","color":14267266,"pts":[[160.0,48.2],[178.0,48.2],[178.0,42.7],[198.0,42.7],[198.0,48.2],[230.0,48.2],[230.0,52.089],[216.778,65.311],[212.889,61.422],[199.667,74.644],[203.556,78.533],[190.333,91.756],[186.444,87.867],[173.222,101.089],[177.111,104.978],[160.0,122.089],[160.0,95.0],[154.5,95.0],[154.5,70.0],[160.0,70.0]],"holes":[],"o":[-35.5,0,0],"ax":[[0,1,0],[0,0,1],[1,0,0]],"ex":[-0.3,1.2,0.9],"t":5.5},{"id":"PARED_NICHO_2","nombre":"Pared del nicho","grupo":"carcasa","color":14267266,"pts":[[160.0,48.2],[178.0,48.2],[178.0,42.7],[198.0,42.7],[198.0,48.2],[230.0,48.2],[230.0,52.089],[216.778,65.311],[212.889,61.422],[199.667,74.644],[203.556,78.533],[190.333,91.756],[186.444,87.867],[173.222,101.089],[177.111,104.978],[160.0,122.089],[160.0,95.0],[154.5,95.0],[154.5,70.0],[160.0,70.0]],"holes":[],"o":[30.0,0,0],"ax":[[0,1,0],[0,0,1],[1,0,0]],"ex":[0.3,1.2,0.9],"t":5.5},{"id":"RAMPA_1","nombre":"Rampa de la repisa","grupo":"carcasa","color":14267266,"pts":[[-35.5,18.699],[-30.0,18.699],[-30.0,37.398],[-35.5,37.398],[-35.5,56.097],[-30.0,56.097],[-30.0,74.796],[-35.5,74.796],[-35.5,93.495],[-204.5,93.495],[-204.5,74.796],[-210.0,74.796],[-210.0,56.097],[-204.5,56.097],[-204.5,37.398],[-210.0,37.398],[-210.0,18.699],[-204.5,18.699],[-204.5,0],[-35.5,0]],"holes":[],"o":[0,230.0,52.08908729652602],"ax":[[1,0,0],[0,-0.7071067811865475,0.7071067811865475],[0,-0.7071067811865475,-0.7071067811865475]],"ex":[0,1.0,1.0],"t":5.5},{"id":"RAMPA_2","nombre":"Rampa de la repisa","grupo":"carcasa","color":14267266,"pts":[[35.5,0],[204.5,0],[204.5,18.699],[210.0,18.699],[210.0,37.398],[204.5,37.398],[204.5,56.097],[210.0,56.097],[210.0,74.796],[204.5,74.796],[204.5,93.495],[35.5,93.495],[35.5,74.796],[30.0,74.796],[30.0,56.097],[35.5,56.097],[35.5,37.398],[30.0,37.398],[30.0,18.699],[35.5,18.699]],"holes":[],"o":[0,230.0,52.08908729652602],"ax":[[1,0,0],[0,-0.7071067811865475,0.7071067811865475],[0,-0.7071067811865475,-0.7071067811865475]],"ex":[0,1.0,1.0],"t":5.5},{"id":"MARCO","nombre":"Marco interior (apoyo de la puerta)","grupo":"carcasa","color":14267266,"pts":[[-204.5,5.5],[-100.0,5.5],[-100.0,0.0],[-70.0,0.0],[-70.0,5.5],[70.0,5.5],[70.0,0.0],[100.0,0.0],[100.0,5.5],[204.5,5.5],[204.5,100.0],[210.0,100.0],[210.0,130.0],[204.5,130.0],[204.5,280.0],[210.0,280.0],[210.0,310.0],[204.5,310.0],[204.5,402.5],[100.0,402.5],[100.0,408.0],[70.0,408.0],[70.0,402.5],[-70.0,402.5],[-70.0,408.0],[-100.0,408.0],[-100.0,402.5],[-204.5,402.5],[-204.5,310.0],[-210.0,310.0],[-210.0,280.0],[-204.5,280.0],[-204.5,130.0],[-210.0,130.0],[-210.0,100.0],[-204.5,100.0]],"holes":[[[-192.5,23.5],[192.5,23.5],[192.5,384.5],[-192.5,384.5]],[[-168.3,393.5],[-168.343,393.878],[-168.468,394.238],[-168.671,394.56],[-168.94,394.829],[-169.262,395.032],[-169.622,395.157],[-170.0,395.2],[-170.378,395.157],[-170.738,395.032],[-171.06,394.829],[-171.329,394.56],[-171.532,394.238],[-171.657,393.878],[-171.7,393.5],[-171.657,393.122],[-171.532,392.762],[-171.329,392.44],[-171.06,392.171],[-170.738,391.968],[-170.378,391.843],[-170.0,391.8],[-169.622,391.843],[-169.262,391.968],[-168.94,392.171],[-168.671,392.44],[-168.468,392.762],[-168.343,393.122]],[[1.7,393.5],[1.657,393.878],[1.532,394.238],[1.329,394.56],[1.06,394.829],[0.738,395.032],[0.378,395.157],[0.0,395.2],[-0.378,395.157],[-0.738,395.032],[-1.06,394.829],[-1.329,394.56],[-1.532,394.238],[-1.657,393.878],[-1.7,393.5],[-1.657,393.122],[-1.532,392.762],[-1.329,392.44],[-1.06,392.171],[-0.738,391.968],[-0.378,391.843],[-0.0,391.8],[0.378,391.843],[0.738,391.968],[1.06,392.171],[1.329,392.44],[1.532,392.762],[1.657,393.122]],[[171.7,393.5],[171.657,393.878],[171.532,394.238],[171.329,394.56],[171.06,394.829],[170.738,395.032],[170.378,395.157],[170.0,395.2],[169.622,395.157],[169.262,395.032],[168.94,394.829],[168.671,394.56],[168.468,394.238],[168.343,393.878],[168.3,393.5],[168.343,393.122],[168.468,392.762],[168.671,392.44],[168.94,392.171],[169.262,391.968],[169.622,391.843],[170.0,391.8],[170.378,391.843],[170.738,391.968],[171.06,392.171],[171.329,392.44],[171.532,392.762],[171.657,393.122]],[[-168.3,14.5],[-168.343,14.878],[-168.468,15.238],[-168.671,15.56],[-168.94,15.829],[-169.262,16.032],[-169.622,16.157],[-170.0,16.2],[-170.378,16.157],[-170.738,16.032],[-171.06,15.829],[-171.329,15.56],[-171.532,15.238],[-171.657,14.878],[-171.7,14.5],[-171.657,14.122],[-171.532,13.762],[-171.329,13.44],[-171.06,13.171],[-170.738,12.968],[-170.378,12.843],[-170.0,12.8],[-169.622,12.843],[-169.262,12.968],[-168.94,13.171],[-168.671,13.44],[-168.468,13.762],[-168.343,14.122]],[[1.7,14.5],[1.657,14.878],[1.532,15.238],[1.329,15.56],[1.06,15.829],[0.738,16.032],[0.378,16.157],[0.0,16.2],[-0.378,16.157],[-0.738,16.032],[-1.06,15.829],[-1.329,15.56],[-1.532,15.238],[-1.657,14.878],[-1.7,14.5],[-1.657,14.122],[-1.532,13.762],[-1.329,13.44],[-1.06,13.171],[-0.738,12.968],[-0.378,12.843],[-0.0,12.8],[0.378,12.843],[0.738,12.968],[1.06,13.171],[1.329,13.44],[1.532,13.762],[1.657,14.122]],[[171.7,14.5],[171.657,14.878],[171.532,15.238],[171.329,15.56],[171.06,15.829],[170.738,16.032],[170.378,16.157],[170.0,16.2],[169.622,16.157],[169.262,16.032],[168.94,15.829],[168.671,15.56],[168.468,15.238],[168.343,14.878],[168.3,14.5],[168.343,14.122],[168.468,13.762],[168.671,13.44],[168.94,13.171],[169.262,12.968],[169.622,12.843],[170.0,12.8],[170.378,12.843],[170.738,12.968],[171.06,13.171],[171.329,13.44],[171.532,13.762],[171.657,14.122]],[[-196.8,204.0],[-196.843,204.378],[-196.968,204.738],[-197.171,205.06],[-197.44,205.329],[-197.762,205.532],[-198.122,205.657],[-198.5,205.7],[-198.878,205.657],[-199.238,205.532],[-199.56,205.329],[-199.829,205.06],[-200.032,204.738],[-200.157,204.378],[-200.2,204.0],[-200.157,203.622],[-200.032,203.262],[-199.829,202.94],[-199.56,202.671],[-199.238,202.468],[-198.878,202.343],[-198.5,202.3],[-198.122,202.343],[-197.762,202.468],[-197.44,202.671],[-197.171,202.94],[-196.968,203.262],[-196.843,203.622]],[[200.2,204.0],[200.157,204.378],[200.032,204.738],[199.829,205.06],[199.56,205.329],[199.238,205.532],[198.878,205.657],[198.5,205.7],[198.122,205.657],[197.762,205.532],[197.44,205.329],[197.171,205.06],[196.968,204.738],[196.843,204.378],[196.8,204.0],[196.843,203.622],[196.968,203.262],[197.171,202.94],[197.44,202.671],[197.762,202.468],[198.122,202.343],[198.5,202.3],[198.878,202.343],[199.238,202.468],[199.56,202.671],[199.829,202.94],[200.032,203.262],[200.157,203.622]]],"o":[0,11.0,0],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-0.6,0],"t":5.5},{"id":"TACO_1","nombre":"Taco con tuerca M3 (pegado tras el marco)","grupo":"carcasa","color":14267266,"pts":[[-11.0,-6.0],[11.0,-6.0],[11.0,6.0],[-11.0,6.0]],"holes":[[[3.233,0.0],[1.617,2.8],[-1.617,2.8],[-3.233,0.0],[-1.617,-2.8],[1.617,-2.8]]],"o":[-170.0,16.5,393.5],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-0.3,0],"t":5.5},{"id":"TACO_2","nombre":"Taco con tuerca M3 (pegado tras el marco)","grupo":"carcasa","color":14267266,"pts":[[-11.0,-6.0],[11.0,-6.0],[11.0,6.0],[-11.0,6.0]],"holes":[[[3.233,0.0],[1.617,2.8],[-1.617,2.8],[-3.233,0.0],[-1.617,-2.8],[1.617,-2.8]]],"o":[0.0,16.5,393.5],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-0.3,0],"t":5.5},{"id":"TACO_3","nombre":"Taco con tuerca M3 (pegado tras el marco)","grupo":"carcasa","color":14267266,"pts":[[-11.0,-6.0],[11.0,-6.0],[11.0,6.0],[-11.0,6.0]],"holes":[[[3.233,0.0],[1.617,2.8],[-1.617,2.8],[-3.233,0.0],[-1.617,-2.8],[1.617,-2.8]]],"o":[170.0,16.5,393.5],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-0.3,0],"t":5.5},{"id":"TACO_4","nombre":"Taco con tuerca M3 (pegado tras el marco)","grupo":"carcasa","color":14267266,"pts":[[-11.0,-6.0],[11.0,-6.0],[11.0,6.0],[-11.0,6.0]],"holes":[[[3.233,0.0],[1.617,2.8],[-1.617,2.8],[-3.233,0.0],[-1.617,-2.8],[1.617,-2.8]]],"o":[-170.0,16.5,14.5],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-0.3,0],"t":5.5},{"id":"TACO_5","nombre":"Taco con tuerca M3 (pegado tras el marco)","grupo":"carcasa","color":14267266,"pts":[[-11.0,-6.0],[11.0,-6.0],[11.0,6.0],[-11.0,6.0]],"holes":[[[3.233,0.0],[1.617,2.8],[-1.617,2.8],[-3.233,0.0],[-1.617,-2.8],[1.617,-2.8]]],"o":[0.0,16.5,14.5],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-0.3,0],"t":5.5},{"id":"TACO_6","nombre":"Taco con tuerca M3 (pegado tras el marco)","grupo":"carcasa","color":14267266,"pts":[[-11.0,-6.0],[11.0,-6.0],[11.0,6.0],[-11.0,6.0]],"holes":[[[3.233,0.0],[1.617,2.8],[-1.617,2.8],[-3.233,0.0],[-1.617,-2.8],[1.617,-2.8]]],"o":[170.0,16.5,14.5],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-0.3,0],"t":5.5},{"id":"TACO_7","nombre":"Taco con tuerca M3 (pegado tras el marco)","grupo":"carcasa","color":14267266,"pts":[[6.0,-11.0],[6.0,11.0],[-6.0,11.0],[-6.0,-11.0]],"holes":[[[3.233,0.0],[1.617,2.8],[-1.617,2.8],[-3.233,0.0],[-1.617,-2.8],[1.617,-2.8]]],"o":[-198.5,16.5,204.0],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-0.3,0],"t":5.5},{"id":"TACO_8","nombre":"Taco con tuerca M3 (pegado tras el marco)","grupo":"carcasa","color":14267266,"pts":[[6.0,-11.0],[6.0,11.0],[-6.0,11.0],[-6.0,-11.0]],"holes":[[[3.233,0.0],[1.617,2.8],[-1.617,2.8],[-3.233,0.0],[-1.617,-2.8],[1.617,-2.8]]],"o":[198.5,16.5,204.0],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-0.3,0],"t":5.5},{"id":"PUERTA","nombre":"Puerta: panel de la pantalla (desmontable)","grupo":"puerta","color":13608046,"pts":[[-204.2,5.8],[204.2,5.8],[204.2,402.2],[94.0,402.2],[93.693,399.871],[92.794,397.7],[91.364,395.836],[89.5,394.406],[87.329,393.507],[85.0,393.2],[82.671,393.507],[80.5,394.406],[78.636,395.836],[77.206,397.7],[76.307,399.871],[76.0,402.2],[-76.0,402.2],[-76.307,399.871],[-77.206,397.7],[-78.636,395.836],[-80.5,394.406],[-82.671,393.507],[-85.0,393.2],[-87.329,393.507],[-89.5,394.406],[-91.364,395.836],[-92.794,397.7],[-93.693,399.871],[-94.0,402.2],[-204.2,402.2]],"holes":[[[-172.5,163.0],[172.5,163.0],[172.5,358.0],[-172.5,358.0]],[[-168.3,393.5],[-168.343,393.878],[-168.468,394.238],[-168.671,394.56],[-168.94,394.829],[-169.262,395.032],[-169.622,395.157],[-170.0,395.2],[-170.378,395.157],[-170.738,395.032],[-171.06,394.829],[-171.329,394.56],[-171.532,394.238],[-171.657,393.878],[-171.7,393.5],[-171.657,393.122],[-171.532,392.762],[-171.329,392.44],[-171.06,392.171],[-170.738,391.968],[-170.378,391.843],[-170.0,391.8],[-169.622,391.843],[-169.262,391.968],[-168.94,392.171],[-168.671,392.44],[-168.468,392.762],[-168.343,393.122]],[[1.7,393.5],[1.657,393.878],[1.532,394.238],[1.329,394.56],[1.06,394.829],[0.738,395.032],[0.378,395.157],[0.0,395.2],[-0.378,395.157],[-0.738,395.032],[-1.06,394.829],[-1.329,394.56],[-1.532,394.238],[-1.657,393.878],[-1.7,393.5],[-1.657,393.122],[-1.532,392.762],[-1.329,392.44],[-1.06,392.171],[-0.738,391.968],[-0.378,391.843],[-0.0,391.8],[0.378,391.843],[0.738,391.968],[1.06,392.171],[1.329,392.44],[1.532,392.762],[1.657,393.122]],[[171.7,393.5],[171.657,393.878],[171.532,394.238],[171.329,394.56],[171.06,394.829],[170.738,395.032],[170.378,395.157],[170.0,395.2],[169.622,395.157],[169.262,395.032],[168.94,394.829],[168.671,394.56],[168.468,394.238],[168.343,393.878],[168.3,393.5],[168.343,393.122],[168.468,392.762],[168.671,392.44],[168.94,392.171],[169.262,391.968],[169.622,391.843],[170.0,391.8],[170.378,391.843],[170.738,391.968],[171.06,392.171],[171.329,392.44],[171.532,392.762],[171.657,393.122]],[[-168.3,14.5],[-168.343,14.878],[-168.468,15.238],[-168.671,15.56],[-168.94,15.829],[-169.262,16.032],[-169.622,16.157],[-170.0,16.2],[-170.378,16.157],[-170.738,16.032],[-171.06,15.829],[-171.329,15.56],[-171.532,15.238],[-171.657,14.878],[-171.7,14.5],[-171.657,14.122],[-171.532,13.762],[-171.329,13.44],[-171.06,13.171],[-170.738,12.968],[-170.378,12.843],[-170.0,12.8],[-169.622,12.843],[-169.262,12.968],[-168.94,13.171],[-168.671,13.44],[-168.468,13.762],[-168.343,14.122]],[[1.7,14.5],[1.657,14.878],[1.532,15.238],[1.329,15.56],[1.06,15.829],[0.738,16.032],[0.378,16.157],[0.0,16.2],[-0.378,16.157],[-0.738,16.032],[-1.06,15.829],[-1.329,15.56],[-1.532,15.238],[-1.657,14.878],[-1.7,14.5],[-1.657,14.122],[-1.532,13.762],[-1.329,13.44],[-1.06,13.171],[-0.738,12.968],[-0.378,12.843],[-0.0,12.8],[0.378,12.843],[0.738,12.968],[1.06,13.171],[1.329,13.44],[1.532,13.762],[1.657,14.122]],[[171.7,14.5],[171.657,14.878],[171.532,15.238],[171.329,15.56],[171.06,15.829],[170.738,16.032],[170.378,16.157],[170.0,16.2],[169.622,16.157],[169.262,16.032],[168.94,15.829],[168.671,15.56],[168.468,15.238],[168.343,14.878],[168.3,14.5],[168.343,14.122],[168.468,13.762],[168.671,13.44],[168.94,13.171],[169.262,12.968],[169.622,12.843],[170.0,12.8],[170.378,12.843],[170.738,12.968],[171.06,13.171],[171.329,13.44],[171.532,13.762],[171.657,14.122]],[[-196.8,204.0],[-196.843,204.378],[-196.968,204.738],[-197.171,205.06],[-197.44,205.329],[-197.762,205.532],[-198.122,205.657],[-198.5,205.7],[-198.878,205.657],[-199.238,205.532],[-199.56,205.329],[-199.829,205.06],[-200.032,204.738],[-200.157,204.378],[-200.2,204.0],[-200.157,203.622],[-200.032,203.262],[-199.829,202.94],[-199.56,202.671],[-199.238,202.468],[-198.878,202.343],[-198.5,202.3],[-198.122,202.343],[-197.762,202.468],[-197.44,202.671],[-197.171,202.94],[-196.968,203.262],[-196.843,203.622]],[[200.2,204.0],[200.157,204.378],[200.032,204.738],[199.829,205.06],[199.56,205.329],[199.238,205.532],[198.878,205.657],[198.5,205.7],[198.122,205.657],[197.762,205.532],[197.44,205.329],[197.171,205.06],[196.968,204.738],[196.843,204.378],[196.8,204.0],[196.843,203.622],[196.968,203.262],[197.171,202.94],[197.44,202.671],[197.762,202.468],[198.122,202.343],[198.5,202.3],[198.878,202.343],[199.238,202.468],[199.56,202.671],[199.829,202.94],[200.032,203.262],[200.157,203.622]]],"o":[0,5.5,0],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-1,0],"t":5.5},{"id":"BLOQUE_A1","nombre":"Bloque A (aloja tuerca M3) - pegado a la puerta","grupo":"puerta","color":13608046,"pts":[[-30.0,-8.0],[30.0,-8.0],[30.0,8.0],[-30.0,8.0]],"holes":[[[3.233,0.0],[1.617,2.8],[-1.617,2.8],[-3.233,0.0],[-1.617,-2.8],[1.617,-2.8]]],"o":[-90.0,11.0,371.75],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-1,0],"t":5.5},{"id":"BLOQUE_B1","nombre":"Bloque B (agujero M3) - pegado sobre el bloque A","grupo":"puerta","color":13608046,"pts":[[-30.0,-8.0],[30.0,-8.0],[30.0,8.0],[-30.0,8.0]],"holes":[[[1.7,0.0],[1.657,0.378],[1.532,0.738],[1.329,1.06],[1.06,1.329],[0.738,1.532],[0.378,1.657],[0.0,1.7],[-0.378,1.657],[-0.738,1.532],[-1.06,1.329],[-1.329,1.06],[-1.532,0.738],[-1.657,0.378],[-1.7,0.0],[-1.657,-0.378],[-1.532,-0.738],[-1.329,-1.06],[-1.06,-1.329],[-0.738,-1.532],[-0.378,-1.657],[-0.0,-1.7],[0.378,-1.657],[0.738,-1.532],[1.06,-1.329],[1.329,-1.06],[1.532,-0.738],[1.657,-0.378]]],"o":[-90.0,16.5,371.75],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-1,0],"t":5.5},{"id":"BLOQUE_A2","nombre":"Bloque A (aloja tuerca M3) - pegado a la puerta","grupo":"puerta","color":13608046,"pts":[[-30.0,-8.0],[30.0,-8.0],[30.0,8.0],[-30.0,8.0]],"holes":[[[3.233,0.0],[1.617,2.8],[-1.617,2.8],[-3.233,0.0],[-1.617,-2.8],[1.617,-2.8]]],"o":[90.0,11.0,371.75],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-1,0],"t":5.5},{"id":"BLOQUE_B2","nombre":"Bloque B (agujero M3) - pegado sobre el bloque A","grupo":"puerta","color":13608046,"pts":[[-30.0,-8.0],[30.0,-8.0],[30.0,8.0],[-30.0,8.0]],"holes":[[[1.7,0.0],[1.657,0.378],[1.532,0.738],[1.329,1.06],[1.06,1.329],[0.738,1.532],[0.378,1.657],[0.0,1.7],[-0.378,1.657],[-0.738,1.532],[-1.06,1.329],[-1.329,1.06],[-1.532,0.738],[-1.657,0.378],[-1.7,0.0],[-1.657,-0.378],[-1.532,-0.738],[-1.329,-1.06],[-1.06,-1.329],[-0.738,-1.532],[-0.378,-1.657],[-0.0,-1.7],[0.378,-1.657],[0.738,-1.532],[1.06,-1.329],[1.329,-1.06],[1.532,-0.738],[1.657,-0.378]]],"o":[90.0,16.5,371.75],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-1,0],"t":5.5},{"id":"BLOQUE_A3","nombre":"Bloque A (aloja tuerca M3) - pegado a la puerta","grupo":"puerta","color":13608046,"pts":[[-30.0,-8.0],[30.0,-8.0],[30.0,8.0],[-30.0,8.0]],"holes":[[[3.233,0.0],[1.617,2.8],[-1.617,2.8],[-3.233,0.0],[-1.617,-2.8],[1.617,-2.8]]],"o":[-90.0,11.0,144.75],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-1,0],"t":5.5},{"id":"BLOQUE_B3","nombre":"Bloque B (agujero M3) - pegado sobre el bloque A","grupo":"puerta","color":13608046,"pts":[[-30.0,-8.0],[30.0,-8.0],[30.0,8.0],[-30.0,8.0]],"holes":[[[1.7,0.0],[1.657,0.378],[1.532,0.738],[1.329,1.06],[1.06,1.329],[0.738,1.532],[0.378,1.657],[0.0,1.7],[-0.378,1.657],[-0.738,1.532],[-1.06,1.329],[-1.329,1.06],[-1.532,0.738],[-1.657,0.378],[-1.7,0.0],[-1.657,-0.378],[-1.532,-0.738],[-1.329,-1.06],[-1.06,-1.329],[-0.738,-1.532],[-0.378,-1.657],[-0.0,-1.7],[0.378,-1.657],[0.738,-1.532],[1.06,-1.329],[1.329,-1.06],[1.532,-0.738],[1.657,-0.378]]],"o":[-90.0,16.5,144.75],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-1,0],"t":5.5},{"id":"BLOQUE_A4","nombre":"Bloque A (aloja tuerca M3) - pegado a la puerta","grupo":"puerta","color":13608046,"pts":[[-30.0,-8.0],[30.0,-8.0],[30.0,8.0],[-30.0,8.0]],"holes":[[[3.233,0.0],[1.617,2.8],[-1.617,2.8],[-3.233,0.0],[-1.617,-2.8],[1.617,-2.8]]],"o":[90.0,11.0,144.75],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-1,0],"t":5.5},{"id":"BLOQUE_B4","nombre":"Bloque B (agujero M3) - pegado sobre el bloque A","grupo":"puerta","color":13608046,"pts":[[-30.0,-8.0],[30.0,-8.0],[30.0,8.0],[-30.0,8.0]],"holes":[[[1.7,0.0],[1.657,0.378],[1.532,0.738],[1.329,1.06],[1.06,1.329],[0.738,1.532],[0.378,1.657],[0.0,1.7],[-0.378,1.657],[-0.738,1.532],[-1.06,1.329],[-1.329,1.06],[-1.532,0.738],[-1.657,0.378],[-1.7,0.0],[-1.657,-0.378],[-1.532,-0.738],[-1.329,-1.06],[-1.06,-1.329],[-0.738,-1.532],[-0.378,-1.657],[-0.0,-1.7],[0.378,-1.657],[0.738,-1.532],[1.06,-1.329],[1.329,-1.06],[1.532,-0.738],[1.657,-0.378]]],"o":[90.0,16.5,144.75],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-1,0],"t":5.5},{"id":"TOPE_1","nombre":"Tope lateral de la pantalla - pegado a la puerta","grupo":"puerta","color":13608046,"pts":[[-5.0,-30.0],[5.0,-30.0],[5.0,30.0],[-5.0,30.0]],"holes":[],"o":[-185.5,11.0,258.25],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-1,0],"t":5.5},{"id":"TOPE_2","nombre":"Tope lateral de la pantalla - pegado a la puerta","grupo":"puerta","color":13608046,"pts":[[-5.0,-30.0],[5.0,-30.0],[5.0,30.0],[-5.0,30.0]],"holes":[],"o":[185.5,11.0,258.25],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-1,0],"t":5.5},{"id":"PLACA_TRASERA","nombre":"Placa trasera de la pantalla (sujeta el LCD y lleva el driver)","grupo":"puerta","color":13608046,"pts":[[-150.0,40.0],[150.0,40.0],[150.0,384.0],[-150.0,384.0]],"holes":[[[-88.3,376.75],[-88.383,377.275],[-88.625,377.749],[-89.001,378.125],[-89.475,378.367],[-90.0,378.45],[-90.525,378.367],[-90.999,378.125],[-91.375,377.749],[-91.617,377.275],[-91.7,376.75],[-91.7,366.75],[-91.617,366.225],[-91.375,365.751],[-90.999,365.375],[-90.525,365.133],[-90.0,365.05],[-89.475,365.133],[-89.001,365.375],[-88.625,365.751],[-88.383,366.225],[-88.3,366.75]],[[91.7,376.75],[91.617,377.275],[91.375,377.749],[90.999,378.125],[90.525,378.367],[90.0,378.45],[89.475,378.367],[89.001,378.125],[88.625,377.749],[88.383,377.275],[88.3,376.75],[88.3,366.75],[88.383,366.225],[88.625,365.751],[89.001,365.375],[89.475,365.133],[90.0,365.05],[90.525,365.133],[90.999,365.375],[91.375,365.751],[91.617,366.225],[91.7,366.75]],[[-88.3,149.75],[-88.383,150.275],[-88.625,150.749],[-89.001,151.125],[-89.475,151.367],[-90.0,151.45],[-90.525,151.367],[-90.999,151.125],[-91.375,150.749],[-91.617,150.275],[-91.7,149.75],[-91.7,139.75],[-91.617,139.225],[-91.375,138.751],[-90.999,138.375],[-90.525,138.133],[-90.0,138.05],[-89.475,138.133],[-89.001,138.375],[-88.625,138.751],[-88.383,139.225],[-88.3,139.75]],[[91.7,149.75],[91.617,150.275],[91.375,150.749],[90.999,151.125],[90.525,151.367],[90.0,151.45],[89.475,151.367],[89.001,151.125],[88.625,150.749],[88.383,150.275],[88.3,149.75],[88.3,139.75],[88.383,139.225],[88.625,138.751],[89.001,138.375],[89.475,138.133],[90.0,138.05],[90.525,138.133],[90.999,138.375],[91.375,138.751],[91.617,139.225],[91.7,139.75]],[[-110.0,158.25],[110.0,158.25],[110.0,186.25],[-110.0,186.25]],[[-48.4,132.0],[-48.44,132.356],[-48.558,132.694],[-48.749,132.998],[-49.002,133.251],[-49.306,133.442],[-49.644,133.56],[-50.0,133.6],[-50.356,133.56],[-50.694,133.442],[-50.998,133.251],[-51.251,132.998],[-51.442,132.694],[-51.56,132.356],[-51.6,132.0],[-51.56,131.644],[-51.442,131.306],[-51.251,131.002],[-50.998,130.749],[-50.694,130.558],[-50.356,130.44],[-50.0,130.4],[-49.644,130.44],[-49.306,130.558],[-49.002,130.749],[-48.749,131.002],[-48.558,131.306],[-48.44,131.644]],[[80.0,130.4],[80.494,130.478],[80.94,130.706],[81.294,131.06],[81.522,131.506],[81.6,132.0],[81.522,132.494],[81.294,132.94],[80.94,133.294],[80.494,133.522],[80.0,133.6],[30.0,133.6],[29.506,133.522],[29.06,133.294],[28.706,132.94],[28.478,132.494],[28.4,132.0],[28.478,131.506],[28.706,131.06],[29.06,130.706],[29.506,130.478],[30.0,130.4]],[[-48.4,97.0],[-48.478,97.494],[-48.706,97.94],[-49.06,98.294],[-49.506,98.522],[-50.0,98.6],[-50.494,98.522],[-50.94,98.294],[-51.294,97.94],[-51.522,97.494],[-51.6,97.0],[-51.6,70.0],[-51.522,69.506],[-51.294,69.06],[-50.94,68.706],[-50.494,68.478],[-50.0,68.4],[-49.506,68.478],[-49.06,68.706],[-48.706,69.06],[-48.478,69.506],[-48.4,70.0]],[[77.5,60.5],[77.964,60.573],[78.382,60.786],[78.714,61.118],[78.927,61.536],[79.0,62.0],[78.927,62.464],[78.714,62.882],[78.382,63.214],[77.964,63.427],[77.5,63.5],[72.5,63.5],[72.036,63.427],[71.618,63.214],[71.286,62.882],[71.073,62.464],[71.0,62.0],[71.073,61.536],[71.286,61.118],[71.618,60.786],[72.036,60.573],[72.5,60.5]],[[77.5,86.5],[77.964,86.573],[78.382,86.786],[78.714,87.118],[78.927,87.536],[79.0,88.0],[78.927,88.464],[78.714,88.882],[78.382,89.214],[77.964,89.427],[77.5,89.5],[72.5,89.5],[72.036,89.427],[71.618,89.214],[71.286,88.882],[71.073,88.464],[71.0,88.0],[71.073,87.536],[71.286,87.118],[71.618,86.786],[72.036,86.573],[72.5,86.5]],[[137.5,60.5],[137.964,60.573],[138.382,60.786],[138.714,61.118],[138.927,61.536],[139.0,62.0],[138.927,62.464],[138.714,62.882],[138.382,63.214],[137.964,63.427],[137.5,63.5],[132.5,63.5],[132.036,63.427],[131.618,63.214],[131.286,62.882],[131.073,62.464],[131.0,62.0],[131.073,61.536],[131.286,61.118],[131.618,60.786],[132.036,60.573],[132.5,60.5]],[[137.5,86.5],[137.964,86.573],[138.382,86.786],[138.714,87.118],[138.927,87.536],[139.0,88.0],[138.927,88.464],[138.714,88.882],[138.382,89.214],[137.964,89.427],[137.5,89.5],[132.5,89.5],[132.036,89.427],[131.618,89.214],[131.286,88.882],[131.073,88.464],[131.0,88.0],[131.073,87.536],[131.286,87.118],[131.618,86.786],[132.036,86.573],[132.5,86.5]]],"o":[0,22.0,0],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,-0.45,0],"t":5.5},{"id":"CUNA_55_1","nombre":"Cuna para la fuente de 55 mm de ancho","grupo":"carcasa","color":14267266,"pts":[[-164.5,5.5],[-159.5,5.5],[-159.5,0.0],[-144.5,0.0],[-144.5,5.5],[-105.5,5.5],[-105.5,0.0],[-90.5,0.0],[-90.5,5.5],[-85.5,5.5],[-85.5,61.5],[-95.5,61.5],[-95.5,13.5],[-154.5,13.5],[-154.5,61.5],[-164.5,61.5]],"holes":[[[-158.0,55.0],[-158.073,55.464],[-158.286,55.882],[-158.618,56.214],[-159.036,56.427],[-159.5,56.5],[-159.964,56.427],[-160.382,56.214],[-160.714,55.882],[-160.927,55.464],[-161.0,55.0],[-161.0,46.0],[-160.927,45.536],[-160.714,45.118],[-160.382,44.786],[-159.964,44.573],[-159.5,44.5],[-159.036,44.573],[-158.618,44.786],[-158.286,45.118],[-158.073,45.536],[-158.0,46.0]],[[-89.0,55.0],[-89.073,55.464],[-89.286,55.882],[-89.618,56.214],[-90.036,56.427],[-90.5,56.5],[-90.964,56.427],[-91.382,56.214],[-91.714,55.882],[-91.927,55.464],[-92.0,55.0],[-92.0,46.0],[-91.927,45.536],[-91.714,45.118],[-91.382,44.786],[-90.964,44.573],[-90.5,44.5],[-90.036,44.573],[-89.618,44.786],[-89.286,45.118],[-89.073,45.536],[-89.0,46.0]]],"o":[0,50.5,0],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,0,0],"t":5.5},{"id":"CUNA_55_2","nombre":"Cuna para la fuente de 55 mm de ancho","grupo":"carcasa","color":14267266,"pts":[[-164.5,5.5],[-159.5,5.5],[-159.5,0.0],[-144.5,0.0],[-144.5,5.5],[-105.5,5.5],[-105.5,0.0],[-90.5,0.0],[-90.5,5.5],[-85.5,5.5],[-85.5,61.5],[-95.5,61.5],[-95.5,13.5],[-154.5,13.5],[-154.5,61.5],[-164.5,61.5]],"holes":[[[-158.0,55.0],[-158.073,55.464],[-158.286,55.882],[-158.618,56.214],[-159.036,56.427],[-159.5,56.5],[-159.964,56.427],[-160.382,56.214],[-160.714,55.882],[-160.927,55.464],[-161.0,55.0],[-161.0,46.0],[-160.927,45.536],[-160.714,45.118],[-160.382,44.786],[-159.964,44.573],[-159.5,44.5],[-159.036,44.573],[-158.618,44.786],[-158.286,45.118],[-158.073,45.536],[-158.0,46.0]],[[-89.0,55.0],[-89.073,55.464],[-89.286,55.882],[-89.618,56.214],[-90.036,56.427],[-90.5,56.5],[-90.964,56.427],[-91.382,56.214],[-91.714,55.882],[-91.927,55.464],[-92.0,55.0],[-92.0,46.0],[-91.927,45.536],[-91.714,45.118],[-91.382,44.786],[-90.964,44.573],[-90.5,44.5],[-90.036,44.573],[-89.618,44.786],[-89.286,45.118],[-89.073,45.536],[-89.0,46.0]]],"o":[0,115.5,0],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,0,0],"t":5.5},{"id":"CUNA_50_1","nombre":"Cuna para la fuente de 50 mm de ancho","grupo":"carcasa","color":14267266,"pts":[[88.0,5.5],[93.0,5.5],[93.0,0.0],[108.0,0.0],[108.0,5.5],[142.0,5.5],[142.0,0.0],[157.0,0.0],[157.0,5.5],[162.0,5.5],[162.0,61.5],[152.0,61.5],[152.0,13.5],[98.0,13.5],[98.0,61.5],[88.0,61.5]],"holes":[[[94.5,55.0],[94.427,55.464],[94.214,55.882],[93.882,56.214],[93.464,56.427],[93.0,56.5],[92.536,56.427],[92.118,56.214],[91.786,55.882],[91.573,55.464],[91.5,55.0],[91.5,46.0],[91.573,45.536],[91.786,45.118],[92.118,44.786],[92.536,44.573],[93.0,44.5],[93.464,44.573],[93.882,44.786],[94.214,45.118],[94.427,45.536],[94.5,46.0]],[[158.5,55.0],[158.427,55.464],[158.214,55.882],[157.882,56.214],[157.464,56.427],[157.0,56.5],[156.536,56.427],[156.118,56.214],[155.786,55.882],[155.573,55.464],[155.5,55.0],[155.5,46.0],[155.573,45.536],[155.786,45.118],[156.118,44.786],[156.536,44.573],[157.0,44.5],[157.464,44.573],[157.882,44.786],[158.214,45.118],[158.427,45.536],[158.5,46.0]]],"o":[0,50.5,0],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,0,0],"t":5.5},{"id":"CUNA_50_2","nombre":"Cuna para la fuente de 50 mm de ancho","grupo":"carcasa","color":14267266,"pts":[[88.0,5.5],[93.0,5.5],[93.0,0.0],[108.0,0.0],[108.0,5.5],[142.0,5.5],[142.0,0.0],[157.0,0.0],[157.0,5.5],[162.0,5.5],[162.0,61.5],[152.0,61.5],[152.0,13.5],[98.0,13.5],[98.0,61.5],[88.0,61.5]],"holes":[[[94.5,55.0],[94.427,55.464],[94.214,55.882],[93.882,56.214],[93.464,56.427],[93.0,56.5],[92.536,56.427],[92.118,56.214],[91.786,55.882],[91.573,55.464],[91.5,55.0],[91.5,46.0],[91.573,45.536],[91.786,45.118],[92.118,44.786],[92.536,44.573],[93.0,44.5],[93.464,44.573],[93.882,44.786],[94.214,45.118],[94.427,45.536],[94.5,46.0]],[[158.5,55.0],[158.427,55.464],[158.214,55.882],[157.882,56.214],[157.464,56.427],[157.0,56.5],[156.536,56.427],[156.118,56.214],[155.786,55.882],[155.573,55.464],[155.5,55.0],[155.5,46.0],[155.573,45.536],[155.786,45.118],[156.118,44.786],[156.536,44.573],[157.0,44.5],[157.464,44.573],[157.882,44.786],[158.214,45.118],[158.427,45.536],[158.5,46.0]]],"o":[0,115.5,0],"ax":[[1,0,0],[0,0,1],[0,-1,0]],"ex":[0,0,0],"t":5.5},{"id":"PATA_1","nombre":"Pata (disco pegado bajo la base)","grupo":"carcasa","color":14267266,"pts":[[-170.0,25.0],[-170.185,27.347],[-170.734,29.635],[-171.635,31.81],[-172.865,33.817],[-174.393,35.607],[-176.183,37.135],[-178.19,38.365],[-180.365,39.266],[-182.653,39.815],[-185.0,40.0],[-187.347,39.815],[-189.635,39.266],[-191.81,38.365],[-193.817,37.135],[-195.607,35.607],[-197.135,33.817],[-198.365,31.81],[-199.266,29.635],[-199.815,27.347],[-200.0,25.0],[-199.815,22.653],[-199.266,20.365],[-198.365,18.19],[-197.135,16.183],[-195.607,14.393],[-193.817,12.865],[-191.81,11.635],[-189.635,10.734],[-187.347,10.185],[-185.0,10.0],[-182.653,10.185],[-180.365,10.734],[-178.19,11.635],[-176.183,12.865],[-174.393,14.393],[-172.865,16.183],[-171.635,18.19],[-170.734,20.365],[-170.185,22.653]],"holes":[],"o":[0,0,-5.5],"ax":[[1,0,0],[0,1,0],[0,0,1]],"ex":[0,0,-1.4],"t":5.5},{"id":"PATA_2","nombre":"Pata (disco pegado bajo la base)","grupo":"carcasa","color":14267266,"pts":[[200.0,25.0],[199.815,27.347],[199.266,29.635],[198.365,31.81],[197.135,33.817],[195.607,35.607],[193.817,37.135],[191.81,38.365],[189.635,39.266],[187.347,39.815],[185.0,40.0],[182.653,39.815],[180.365,39.266],[178.19,38.365],[176.183,37.135],[174.393,35.607],[172.865,33.817],[171.635,31.81],[170.734,29.635],[170.185,27.347],[170.0,25.0],[170.185,22.653],[170.734,20.365],[171.635,18.19],[172.865,16.183],[174.393,14.393],[176.183,12.865],[178.19,11.635],[180.365,10.734],[182.653,10.185],[185.0,10.0],[187.347,10.185],[189.635,10.734],[191.81,11.635],[193.817,12.865],[195.607,14.393],[197.135,16.183],[198.365,18.19],[199.266,20.365],[199.815,22.653]],"holes":[],"o":[0,0,-5.5],"ax":[[1,0,0],[0,1,0],[0,0,1]],"ex":[0,0,-1.4],"t":5.5},{"id":"PATA_3","nombre":"Pata (disco pegado bajo la base)","grupo":"carcasa","color":14267266,"pts":[[-170.0,205.0],[-170.185,207.347],[-170.734,209.635],[-171.635,211.81],[-172.865,213.817],[-174.393,215.607],[-176.183,217.135],[-178.19,218.365],[-180.365,219.266],[-182.653,219.815],[-185.0,220.0],[-187.347,219.815],[-189.635,219.266],[-191.81,218.365],[-193.817,217.135],[-195.607,215.607],[-197.135,213.817],[-198.365,211.81],[-199.266,209.635],[-199.815,207.347],[-200.0,205.0],[-199.815,202.653],[-199.266,200.365],[-198.365,198.19],[-197.135,196.183],[-195.607,194.393],[-193.817,192.865],[-191.81,191.635],[-189.635,190.734],[-187.347,190.185],[-185.0,190.0],[-182.653,190.185],[-180.365,190.734],[-178.19,191.635],[-176.183,192.865],[-174.393,194.393],[-172.865,196.183],[-171.635,198.19],[-170.734,200.365],[-170.185,202.653]],"holes":[],"o":[0,0,-5.5],"ax":[[1,0,0],[0,1,0],[0,0,1]],"ex":[0,0,-1.4],"t":5.5},{"id":"PATA_4","nombre":"Pata (disco pegado bajo la base)","grupo":"carcasa","color":14267266,"pts":[[200.0,205.0],[199.815,207.347],[199.266,209.635],[198.365,211.81],[197.135,213.817],[195.607,215.607],[193.817,217.135],[191.81,218.365],[189.635,219.266],[187.347,219.815],[185.0,220.0],[182.653,219.815],[180.365,219.266],[178.19,218.365],[176.183,217.135],[174.393,215.607],[172.865,213.817],[171.635,211.81],[170.734,209.635],[170.185,207.347],[170.0,205.0],[170.185,202.653],[170.734,200.365],[171.635,198.19],[172.865,196.183],[174.393,194.393],[176.183,192.865],[178.19,191.635],[180.365,190.734],[182.653,190.185],[185.0,190.0],[187.347,190.185],[189.635,190.734],[191.81,191.635],[193.817,192.865],[195.607,194.393],[197.135,196.183],[198.365,198.19],[199.266,200.365],[199.815,202.653]],"holes":[],"o":[0,0,-5.5],"ax":[[1,0,0],[0,1,0],[0,0,1]],"ex":[0,0,-1.4],"t":5.5},{"id":"PATA_5","nombre":"Pata (disco pegado bajo la base)","grupo":"carcasa","color":14267266,"pts":[[15.0,25.0],[14.815,27.347],[14.266,29.635],[13.365,31.81],[12.135,33.817],[10.607,35.607],[8.817,37.135],[6.81,38.365],[4.635,39.266],[2.347,39.815],[0.0,40.0],[-2.347,39.815],[-4.635,39.266],[-6.81,38.365],[-8.817,37.135],[-10.607,35.607],[-12.135,33.817],[-13.365,31.81],[-14.266,29.635],[-14.815,27.347],[-15.0,25.0],[-14.815,22.653],[-14.266,20.365],[-13.365,18.19],[-12.135,16.183],[-10.607,14.393],[-8.817,12.865],[-6.81,11.635],[-4.635,10.734],[-2.347,10.185],[-0.0,10.0],[2.347,10.185],[4.635,10.734],[6.81,11.635],[8.817,12.865],[10.607,14.393],[12.135,16.183],[13.365,18.19],[14.266,20.365],[14.815,22.653]],"holes":[],"o":[0,0,-5.5],"ax":[[1,0,0],[0,1,0],[0,0,1]],"ex":[0,0,-1.4],"t":5.5},{"id":"PATA_6","nombre":"Pata (disco pegado bajo la base)","grupo":"carcasa","color":14267266,"pts":[[-95.0,205.0],[-95.185,207.347],[-95.734,209.635],[-96.635,211.81],[-97.865,213.817],[-99.393,215.607],[-101.183,217.135],[-103.19,218.365],[-105.365,219.266],[-107.653,219.815],[-110.0,220.0],[-112.347,219.815],[-114.635,219.266],[-116.81,218.365],[-118.817,217.135],[-120.607,215.607],[-122.135,213.817],[-123.365,211.81],[-124.266,209.635],[-124.815,207.347],[-125.0,205.0],[-124.815,202.653],[-124.266,200.365],[-123.365,198.19],[-122.135,196.183],[-120.607,194.393],[-118.817,192.865],[-116.81,191.635],[-114.635,190.734],[-112.347,190.185],[-110.0,190.0],[-107.653,190.185],[-105.365,190.734],[-103.19,191.635],[-101.183,192.865],[-99.393,194.393],[-97.865,196.183],[-96.635,198.19],[-95.734,200.365],[-95.185,202.653]],"holes":[],"o":[0,0,-5.5],"ax":[[1,0,0],[0,1,0],[0,0,1]],"ex":[0,0,-1.4],"t":5.5},{"id":"PATA_7","nombre":"Pata (disco pegado bajo la base)","grupo":"carcasa","color":14267266,"pts":[[125.0,205.0],[124.815,207.347],[124.266,209.635],[123.365,211.81],[122.135,213.817],[120.607,215.607],[118.817,217.135],[116.81,218.365],[114.635,219.266],[112.347,219.815],[110.0,220.0],[107.653,219.815],[105.365,219.266],[103.19,218.365],[101.183,217.135],[99.393,215.607],[97.865,213.817],[96.635,211.81],[95.734,209.635],[95.185,207.347],[95.0,205.0],[95.185,202.653],[95.734,200.365],[96.635,198.19],[97.865,196.183],[99.393,194.393],[101.183,192.865],[103.19,191.635],[105.365,190.734],[107.653,190.185],[110.0,190.0],[112.347,190.185],[114.635,190.734],[116.81,191.635],[118.817,192.865],[120.607,194.393],[122.135,196.183],[123.365,198.19],[124.266,200.365],[124.815,202.653]],"holes":[],"o":[0,0,-5.5],"ax":[[1,0,0],[0,1,0],[0,0,1]],"ex":[0,0,-1.4],"t":5.5}],"comp":[{"nombre":"Pantalla LCD 15,6\" (NT156WHM-N32)","c":[0.0,7.1,258.25],"s":[360.0,3.1999999999999993,210.0],"color":1844016,"grupo":"puerta_comp","ex":[0,-0.8,0]},{"nombre":"Driver HDMI M.RT2556 (sobre separadores)","c":[-1.0,32.8,108.5],"s":[108.0,1.6000000000000014,57.0],"color":2067020,"grupo":"puerta_comp","ex":[0,-0.3,0]},{"nombre":"Conectores del driver (HDMI / VGA / DC)","c":[2.5,39.8,87.0],"s":[95.0,12.399999999999999,14.0],"color":7041664,"grupo":"puerta_comp","ex":[0,-0.3,0]},{"nombre":"Orange Pi 5 Max","c":[30.729999999999993,183.45,26.3],"s":[89.0,57.0,1.6000000000000014],"color":14711578,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Puertos USB / Ethernet de la Orange Pi","c":[65.22999999999999,183.45,35.1],"s":[24.0,49.0,16.0],"color":10134445,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Placa shield (MAX30102 hacia arriba)","c":[16.229999999999997,183.45,38.900000000000006],"s":[75.0,60.0,1.6000000000000014],"color":2067020,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Sensor MAX30102 (dedo)","c":[0.0,176.0,40.475],"s":[3.4,5.600000000000023,1.5499999999999972],"color":14034984,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Separador hexagonal M3 x 20","c":[47.73,158.45,15.5],"s":[5.5,5.5,20.0],"color":13214247,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Separador M3 x 11","c":[47.73,158.45,32.6],"s":[5.5,5.5,11.0],"color":13214247,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Separador hexagonal M3 x 20","c":[-10.270000000000003,158.45,15.5],"s":[5.5,5.5,20.0],"color":13214247,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Separador M3 x 11","c":[-10.270000000000003,158.45,32.6],"s":[5.5,5.5,11.0],"color":13214247,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Separador hexagonal M3 x 20","c":[47.73,207.45,15.5],"s":[5.5,5.5,20.0],"color":13214247,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Separador M3 x 11","c":[47.73,207.45,32.6],"s":[5.5,5.5,11.0],"color":13214247,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Separador hexagonal M3 x 20","c":[-10.270000000000003,207.45,15.5],"s":[5.5,5.5,20.0],"color":13214247,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Separador M3 x 11","c":[-10.270000000000003,207.45,32.6],"s":[5.5,5.5,11.0],"color":13214247,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Placa sensor de temperatura","c":[0.0,151.3,363.0],"s":[50,1.5999999999999943,50.0],"color":2067020,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Sensor MLX90632","c":[0.0,152.6,342.0],"s":[3.0,1.0,3.0],"color":14034984,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Placa USB (2 x USB-A, horizontal)","c":[189.5,79.0,30.7],"s":[30.0,55.0,1.6000000000000014],"color":2067020,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Conectores USB","c":[200.25,68.75,35.0],"s":[19.5,13.199999999999996,7.0],"color":10134445,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Conectores USB","c":[200.25,89.25,35.0],"s":[19.5,13.199999999999989,7.0],"color":10134445,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Conector de entrada C8 (220 V)","c":[-198.0,61.0,48.25],"s":[28.0,22.0,16.5],"color":2829099,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Fuente brick de 55 mm de ancho","c":[-125.0,79.0,30.0],"s":[55.0,114.0,33.0],"color":3159099,"grupo":"componentes","ex":[0,0,0]},{"nombre":"Fuente brick de 50 mm de ancho","c":[125.0,79.0,30.0],"s":[50.0,114.0,33.0],"color":3159099,"grupo":"componentes","ex":[0,0,0]}],"lista":[{"id":"BASE","nombre":"Base","n":1,"dim":"420 x 230"},{"id":"BLOQUE_A","nombre":"Bloque A (aloja tuerca M3) - pegado a la puerta","n":4,"dim":"60 x 16"},{"id":"BLOQUE_B","nombre":"Bloque B (agujero M3) - pegado sobre el bloque A","n":4,"dim":"60 x 16"},{"id":"CUNA_50","nombre":"Cuna para la fuente de 50 mm de ancho","n":2,"dim":"74 x 62"},{"id":"CUNA_55","nombre":"Cuna para la fuente de 55 mm de ancho","n":2,"dim":"79 x 62"},{"id":"FRENTE_PACIENTE","nombre":"Frente del paciente (sensor de temperatura)","n":1,"dim":"420 x 365"},{"id":"FRONTAL_BAJO","nombre":"Frontal bajo de la repisa","n":1,"dim":"420 x 48"},{"id":"LATERAL_DER","nombre":"Lateral derecho (placa USB)","n":1,"dim":"408 x 230"},{"id":"LATERAL_IZQ","nombre":"Lateral izquierdo (entrada C8)","n":1,"dim":"408 x 230"},{"id":"MARCO","nombre":"Marco interior (apoyo de la puerta)","n":1,"dim":"420 x 408"},{"id":"PARED_NICHO","nombre":"Pared del nicho","n":2,"dim":"79 x 76"},{"id":"PATA","nombre":"Pata (disco pegado bajo la base)","n":8,"dim":"30 x 30"},{"id":"PISO_NICHO","nombre":"Piso del nicho (ventana del dedo)","n":1,"dim":"81 x 81"},{"id":"PLACA_TRASERA","nombre":"Placa trasera de la pantalla (sujeta el LCD y lleva el driver)","n":1,"dim":"344 x 300"},{"id":"PUERTA","nombre":"Puerta: panel de la pantalla (desmontable)","n":1,"dim":"408 x 396"},{"id":"RAMPA","nombre":"Rampa de la repisa","n":2,"dim":"180 x 93"},{"id":"TACO","nombre":"Taco con tuerca M3 (pegado tras el marco)","n":10,"dim":"22 x 12"},{"id":"TAPA","nombre":"Tapa superior","n":1,"dim":"420 x 160"},{"id":"TOPE","nombre":"Tope lateral de la pantalla - pegado a la puerta","n":2,"dim":"60 x 10"}],"dim":{"W":420.0,"H":408.0,"B":160.0,"SD":70.0,"YF":230.0,"T":5.5,"ZF":48.2,"WIN_W":345.0,"WIN_H":195.0,"LCD_W":360.0,"LCD_H":210.0,"PI_SEP":20.0,"PI_STACK":11.0,"PI_GAP":3.0,"S_WALL":16.0,"TEMP_Z":363.0,"TEMP_WIN":342.0}};
+(function(){
+  const $ = id => document.getElementById(id);
+  function aviso(t){ const e=$('err'); e.style.display='block'; e.textContent=t; }
+  if(!D){ aviso('Esta es la plantilla. Ejecuta generar_carcasa.py para crear instructivo_armado.html.'); return; }
+
+  // ---------- tabla de piezas ----------
+  const PZ = [
+    ['LATERAL_IZQ','Lateral con un calado rectangular chico (conector C8). Va a la izquierda.'],
+    ['LATERAL_DER','Lateral con una ranura de 41 × 9 mm y 2 agujeros debajo (placa USB). Va a la derecha.'],
+    ['BASE','La pieza con más ranuras: 4 agujeros de la Orange Pi, ventilación, ranuras de cunas y de amarras.'],
+    ['TAPA','Rectángulo con solo 2 ranuras cerca de un borde.'],
+    ['FRENTE_PACIENTE','Panel grande con 3 agujeros arriba (sensor de temperatura) y 2 ranuras abajo.'],
+    ['FRONTAL_BAJO','Tira larga y baja, con dientes abajo y un rebaje al centro del borde superior.'],
+    ['PISO_NICHO','Cuadrado chico con una ventana ovalada para el dedo.'],
+    ['PARED_NICHO','Triángulos chicos con un canto dentado.'],
+    ['RAMPA','Rectángulos con 2 lengüetas en cada lado corto.'],
+    ['MARCO','Anillo grande con 8 agujeros y lengüetas en los 4 lados.'],
+    ['TACO','Rectángulos chicos con un hexágono. Se usan 8; 2 son repuesto.'],
+    ['PUERTA','Panel con la ventana de la pantalla, 8 agujeros y 2 medias lunas en el borde superior.'],
+    ['BLOQUE_A','Bloque con hexágono (aloja la tuerca).'],
+    ['BLOQUE_B','Bloque con agujero redondo.'],
+    ['TOPE','Tira corta sin agujeros.'],
+    ['PLACA_TRASERA','Panel con una ventana rectangular larga y varias ranuras.'],
+    ['CUNA_55','Pieza en U de 79 mm de ancho, para la fuente de 55 mm.'],
+    ['CUNA_50','Pieza en U de 74 mm de ancho, para la fuente de 50 mm.'],
+    ['PATA','Discos de 30 mm. Se usan 7; 1 es repuesto.']
+  ];
+  const porId = {}; D.lista.forEach(p=>porId[p.id]=p);
+  $('tpz').querySelector('tbody').innerHTML = PZ.filter(z=>porId[z[0]]).map(z=>{
+    const p = porId[z[0]];
+    return '<tr><td><code>'+p.id+'</code></td><td class="n">'+p.n+'</td><td class="n">'+p.dim.replace('x','×')+'</td><td>'+z[1]+'</td></tr>';
+  }).join('');
+
+  // ---------- configuracion de cada paso ----------
+  const C1 = ['BASE','CUNA_'];
+  const C2 = C1.concat(['MARCO','TACO_','LATERAL_']);
+  const NUC = ['FRENTE_PACIENTE','PARED_NICHO_','PISO_NICHO'];
+  const C3 = C2.concat(NUC);
+  const C4 = C3.concat(['FRONTAL_BAJO']);
+  const C5 = C4.concat(['TAPA']);
+  const C6 = C5.concat(['RAMPA_']);
+  const C7 = C6.concat(['PATA_']);
+  const MOD = ['PUERTA','BLOQUE_','TOPE_','PLACA_TRASERA','Pantalla','Driver','Conectores del driver'];
+  const PI = ['Orange Pi','Puertos','Placa shield','Sensor MAX','Separador'];
+  const TEMP = ['Placa sensor','Sensor MLX'];
+  const USB = ['Placa USB','Conectores USB','Conector de entrada'];
+  const FUE = ['Fuente'];
+  // mov = desplazamiento inicial [x, y, z, etapa]; la pieza viaja desde ahi hasta su lugar
+  const CFG = {
+    seco:   {ver:C7.concat(['PUERTA','BLOQUE_','TOPE_','PLACA_TRASERA']), nuevas:[], explota:115, f:1,
+             cam:{th:-2.25, ph:1.12, r:1800, t:[0,110,200]}},
+    tacos:  {ver:['MARCO'], nuevas:['TACO_'], mov:{'TACO_':[0,70,0]},
+             cam:{th:2.2, ph:1.2, r:1250, t:[0,25,204]}},
+    bloques:{ver:['PUERTA','Pantalla'], nuevas:['BLOQUE_','TOPE_'], mov:{'BLOQUE_A':[0,45,0,0],'TOPE_':[0,45,0,0],'BLOQUE_B':[0,90,0,1]},
+             cam:{th:2.2, ph:1.2, r:1250, t:[0,25,204]}},
+    nucleo: {ver:[], nuevas:NUC, mov:{'PARED_NICHO_':[0,70,0,0],'PISO_NICHO':[0,0,-70,1]},
+             cam:{th:0.95, ph:1.3, r:1050, t:[0,185,160]}},
+    base:   {ver:[], nuevas:C1, mov:{'CUNA_':[0,0,70]},
+             cam:{th:-2.2, ph:0.95, r:1150, t:[0,115,20]}},
+    caja:   {ver:C1, nuevas:['MARCO','TACO_','LATERAL_'], mov:{'MARCO':[0,0,90,0],'TACO_':[0,0,90,0],'LATERAL_IZQ':[-110,0,0,1],'LATERAL_DER':[110,0,0,1]}, fl:['MARCO','LATERAL_'],
+             cam:{th:-2.25, ph:1.12, r:1750, t:[0,115,200]}},
+    frente: {ver:C2, nuevas:NUC, mov:{'*':[0,130,0]},
+             cam:{th:0.95, ph:1.15, r:1750, t:[0,140,200]}},
+    frontal:{ver:C3, nuevas:['FRONTAL_BAJO'], mov:{'*':[0,90,0]},
+             cam:{th:0.95, ph:1.2, r:1350, t:[0,190,90]}},
+    tapa:   {ver:C4, nuevas:['TAPA'], mov:{'*':[0,0,100]},
+             cam:{th:-2.25, ph:1.0, r:1750, t:[0,115,230]}},
+    rampas: {ver:C5, nuevas:['RAMPA_'], mov:{'*':[0,60,60]},
+             cam:{th:0.95, ph:1.05, r:1350, t:[0,190,100]}},
+    patas:  {ver:C6, nuevas:['PATA_'], mov:{'*':[0,0,-80]}, sinGrilla:true,
+             cam:{th:-2.25, ph:2.05, r:1500, t:[0,115,130]}},
+    pi:     {ver:C7, ocultar:['TAPA','LATERAL_DER','RAMPA_2'], nuevas:PI, mov:{'*':[0,-230,30]}, f:0.5, fl:['Orange Pi'],
+             cam:{th:-0.8, ph:1.0, r:1300, t:[20,90,70]}},
+    temp:   {ver:C7.concat(PI), ocultar:['TAPA','LATERAL_DER'], nuevas:TEMP, mov:{'*':[0,-90,0]}, fl:['Placa sensor'],
+             cam:{th:-0.9, ph:1.1, r:1200, t:[0,90,290]}},
+    usb:    {ver:C7.concat(PI,TEMP), ocultar:['TAPA'], nuevas:USB, mov:{'*':[-70,0,0]}, fl:['Placa USB','Conector de entrada'],
+             cam:{th:-1.57, ph:0.62, r:1300, t:[0,110,40]}},
+    fuentes:{ver:C7.concat(PI,TEMP,USB), ocultar:['TAPA'], nuevas:FUE, mov:{'*':[0,0,110]},
+             cam:{th:-1.9, ph:0.8, r:1350, t:[0,100,50]}},
+    modulo: {ver:['PUERTA','BLOQUE_','TOPE_'], nuevas:['Pantalla','PLACA_TRASERA','Driver','Conectores del driver'],
+             mov:{'Pantalla':[0,60,0,0],'PLACA_TRASERA':[0,120,0,1],'Driver':[0,150,0,1],'Conectores del driver':[0,150,0,1]}, fl:['Pantalla','PLACA_TRASERA'],
+             cam:{th:2.5, ph:1.15, r:1400, t:[0,55,204]}},
+    cierre: {ver:C7.concat(PI,TEMP,USB,FUE), nuevas:MOD, mov:{'*':[0,-200,0]}, fl:['PUERTA'],
+             cam:{th:-2.25, ph:1.15, r:1850, t:[0,40,200]}}
+  };
+
+  // ---------- estructura de cada paso (numero, figura, casilla) ----------
+  const arts = Array.prototype.slice.call(document.querySelectorAll('article.paso'));
+  const orden = arts.map(a=>a.dataset.cfg);
+  let hechos = {};
+  try{ hechos = JSON.parse(localStorage.getItem('triage-armado-hechos')||'{}') || {}; }catch(e){ hechos = {}; }
+  arts.forEach((a,i)=>{
+    const k = a.dataset.cfg; a.id = 'paso'+(i+1);
+    const txt = a.querySelector('.txt');
+    const num = document.createElement('div'); num.className='num'; num.textContent='Paso '+(i+1); txt.insertBefore(num, txt.firstChild);
+    const fig = document.createElement('figure'); fig.className='fig';
+    fig.innerHTML = '<img alt="Vista 3D del paso '+(i+1)+': '+a.querySelector('h3').textContent+'">'+
+      '<figcaption><span class="ley"><i></i>se coloca en este paso &nbsp; <i class="fl"></i>dirección</span><button type="button">▶ Animación 3D</button></figcaption>';
+    a.insertBefore(fig, txt);
+    const lab = document.createElement('label'); lab.className='hecho';
+    lab.innerHTML = '<input type="checkbox"> Paso terminado'; txt.appendChild(lab);
+    const chk = lab.querySelector('input'); chk.checked = !!hechos[k]; a.classList.toggle('listo', chk.checked);
+    chk.addEventListener('change', ()=>{ hechos[k]=chk.checked; a.classList.toggle('listo', chk.checked);
+      try{ localStorage.setItem('triage-armado-hechos', JSON.stringify(hechos)); }catch(e){} });
+    fig.querySelector('img').addEventListener('click', ()=>abrir(i));
+    fig.querySelector('button').addEventListener('click', ()=>abrir(i));
+  });
+
+  if(typeof THREE === 'undefined'){
+    aviso('No se pudo cargar la librería 3D (three.js): las imágenes de los pasos necesitan conexión a internet la primera vez. Las instrucciones escritas están completas.');
+    document.querySelectorAll('.fig').forEach(f=>f.style.display='none');
+    window.abrirPaso = function(){};
+    return;
+  }
+
+  // ---------- escena ----------
+  const canvas = $('c'), wrap = $('wrap');
+  let renderer;
+  try{ renderer = new THREE.WebGLRenderer({canvas, antialias:true}); }
+  catch(e){ aviso('Este navegador no pudo iniciar los gráficos 3D. Las instrucciones escritas están completas.');
+            document.querySelectorAll('.fig').forEach(f=>f.style.display='none'); return; }
+  renderer.setClearColor(0xf3efe8, 1);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(30, 88/62, 20, 14000);
+  cam.up.set(0,0,1);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x8d8477, 0.95); hemi.position.set(0,0,1); scene.add(hemi);
+  const dl = new THREE.DirectionalLight(0xffffff, 0.55); dl.position.set(-400,-700,900); scene.add(dl);
+  const dl2 = new THREE.DirectionalLight(0xffffff, 0.3); dl2.position.set(500,600,300); scene.add(dl2);
+  const grid = new THREE.GridHelper(1600, 32, 0xc9c1b4, 0xddd6ca); grid.rotation.x = Math.PI/2; grid.position.set(0, D.dim.YF/2, -6); scene.add(grid);
+
+  const V3 = a=>new THREE.Vector3(a[0],a[1],a[2]);
+  const MDF = 0xdcc49c, NUEVO = 0xf28c28;
+  const edgeOld = new THREE.LineBasicMaterial({color:0x8a6a3c});
+  const edgeNew = new THREE.LineBasicMaterial({color:0x7a3a05});
+  const edgeComp = new THREE.LineBasicMaterial({color:0x111111, transparent:true, opacity:.4});
+  const IDENT = [[1,0,0],[0,1,0],[0,0,1]];
+  const items = [];
+  D.partes.forEach(p=>{
+    const sh = new THREE.Shape(p.pts.map(q=>new THREE.Vector2(q[0],q[1])));
+    p.holes.forEach(h=>sh.holes.push(new THREE.Path(h.map(q=>new THREE.Vector2(q[0],q[1])))));
+    const g = new THREE.ExtrudeGeometry(sh, {depth:p.t, bevelEnabled:false, curveSegments:8});
+    g.computeBoundingBox(); const bc = g.boundingBox.getCenter(new THREE.Vector3());
+    const m = new THREE.MeshLambertMaterial({color:MDF, side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1});
+    const mesh = new THREE.Mesh(g, m); mesh.matrixAutoUpdate = false;
+    const ed = new THREE.LineSegments(new THREE.EdgesGeometry(g, 28), edgeOld); ed.matrixAutoUpdate = false;
+    scene.add(mesh); scene.add(ed);
+    const c = V3(p.o).addScaledVector(V3(p.ax[0]), bc.x).addScaledVector(V3(p.ax[1]), bc.y).addScaledVector(V3(p.ax[2]), bc.z);
+    items.push({id:p.id, mdf:true, mesh, edges:ed, o:p.o, ax:p.ax, ex:p.ex, c, mv:null, et:0, fr:0});
+  });
+  D.comp.forEach(cc=>{
+    const g = new THREE.BoxGeometry(cc.s[0], cc.s[1], cc.s[2]);
+    const mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({color:cc.color})); mesh.matrixAutoUpdate = false;
+    const ed = new THREE.LineSegments(new THREE.EdgesGeometry(g), edgeComp); ed.matrixAutoUpdate = false;
+    scene.add(mesh); scene.add(ed);
+    items.push({id:cc.nombre, mdf:false, mesh, edges:ed, o:cc.c, ax:IDENT, ex:cc.ex||[0,0,0], c:V3(cc.c), mv:null, et:0, fr:0});
+  });
+
+  const tiene = (id, lista)=>!!lista && lista.some(k=>k==='*' || id.indexOf(k)===0);
+  let nEt = 1, hayMov = false;
+  function aplicar(cfg){
+    nEt = 1; hayMov = false; grid.visible = !cfg.sinGrilla;
+    items.forEach(it=>{
+      const nuevo = tiene(it.id, cfg.nuevas);
+      let vis = nuevo || tiene(it.id, cfg.ver);
+      if(tiene(it.id, cfg.ocultar)) vis = false;
+      it.mesh.visible = vis; it.edges.visible = vis; it.nuevo = nuevo;
+      let mv = null;
+      if(cfg.explota) mv = [it.ex[0]*cfg.explota, it.ex[1]*cfg.explota, it.ex[2]*cfg.explota, 0];
+      else if(nuevo && cfg.mov){ for(const k in cfg.mov){ if(k==='*' || it.id.indexOf(k)===0){ mv = cfg.mov[k]; break; } } }
+      it.mv = mv ? new THREE.Vector3(mv[0],mv[1],mv[2]) : null; it.et = (mv && mv[3]) || 0;
+      if(vis && it.mv && it.mv.lengthSq()>0){ hayMov = true; nEt = Math.max(nEt, it.et+1); }
+      if(it.mdf){ it.mesh.material.color.setHex(nuevo ? NUEVO : MDF); it.edges.material = nuevo ? edgeNew : edgeOld; }
+    });
+  }
+  function colocar(){
+    items.forEach(it=>{
+      const m = new THREE.Matrix4().makeBasis(V3(it.ax[0]), V3(it.ax[1]), V3(it.ax[2]));
+      const f = it.mv ? it.fr : 0;
+      m.setPosition(it.o[0]+(it.mv?it.mv.x*f:0), it.o[1]+(it.mv?it.mv.y*f:0), it.o[2]+(it.mv?it.mv.z*f:0));
+      it.mesh.matrix.copy(m); it.edges.matrix.copy(m);
+    });
+  }
+  const suave = x=>{ x = Math.min(1, Math.max(0, x)); return x*x*(3-2*x); };
+  function fraccion(f){ items.forEach(it=>{ it.fr = f; }); colocar(); }          // todas las piezas a la misma separacion
+  function progreso(p){ items.forEach(it=>{ it.fr = 1 - suave(p*nEt - it.et); }); colocar(); }   // 0 = separadas, 1 = armado
+
+  const orb = {th:-2.25, ph:1.15, r:1500, t:new THREE.Vector3(0,115,200)};
+  function camara(){
+    const s = Math.sin(orb.ph);
+    cam.position.set(orb.t.x+orb.r*s*Math.cos(orb.th), orb.t.y+orb.r*s*Math.sin(orb.th), orb.t.z+orb.r*Math.cos(orb.ph));
+    cam.lookAt(orb.t); sucio = true;
+  }
+  function vista(cfg){   // en pantallas angostas (celular vertical) se aleja la camara para que el modelo quepa a lo ancho
+    orb.th=cfg.cam.th; orb.ph=cfg.cam.ph; orb.r=cfg.cam.r*Math.min(2.6, Math.max(1, (88/62)/cam.aspect)); orb.t.set(cfg.cam.t[0],cfg.cam.t[1],cfg.cam.t[2]); camara(); }
+
+  // ---------- flechas (solo en las imagenes fijas) ----------
+  const matFl = new THREE.MeshBasicMaterial({color:0x1f6f8b, depthTest:false});
+  const UP = new THREE.Vector3(0,1,0);
+  function flecha(a, b){
+    const dir = new THREE.Vector3().subVectors(b, a), L = dir.length(); if(L < 12) return null;
+    dir.normalize(); const g = new THREE.Group(), hc = Math.min(20, L*0.45);
+    const cil = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, L-hc, 10), matFl); cil.position.y = (L-hc)/2;
+    const con = new THREE.Mesh(new THREE.ConeGeometry(6.5, hc, 14), matFl); con.position.y = L-hc/2;
+    cil.renderOrder = con.renderOrder = 10; g.add(cil); g.add(con);
+    g.position.copy(a); g.quaternion.setFromUnitVectors(UP, dir); return g;
+  }
+  function flechas(cfg, f){
+    const out = [], vistos = {};
+    if(cfg.explota) return out;
+    items.forEach(it=>{
+      if(!it.mesh.visible || !it.mv || it.mv.lengthSq()===0) return;
+      if(cfg.fl && !tiene(it.id, cfg.fl)) return;
+      const a = it.c.clone().addScaledVector(it.mv, f+0.22), b = it.c.clone().addScaledVector(it.mv, f-0.38);
+      const k = [a.x,a.y,a.z].map(v=>Math.round(v/8)).join(',');
+      if(vistos[k]) return; vistos[k] = 1;
+      const fl = flecha(a, b); if(fl){ scene.add(fl); out.push(fl); }
+    });
+    return out;
+  }
+
+  // ---------- imagenes fijas de cada paso ----------
+  let sucio = true;
+  renderer.setPixelRatio(1); renderer.setSize(880, 620, false); cam.aspect = 880/620; cam.updateProjectionMatrix();
+  arts.forEach(a=>{
+    const cfg = CFG[a.dataset.cfg]; if(!cfg) return;
+    const f = cfg.f === undefined ? 0.62 : cfg.f;
+    aplicar(cfg); fraccion(f); vista(cfg);
+    const fl = flechas(cfg, f);
+    renderer.render(scene, cam);
+    try{ a.querySelector('.fig img').src = canvas.toDataURL('image/jpeg', 0.86); }catch(e){}
+    fl.forEach(x=>scene.remove(x));
+  });
+
+  // ---------- visor animado ----------
+  const ov = $('ov');
+  let act = 0, abierto = false, anim = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches), t0 = 0;
+  function medir(){
+    const w = wrap.clientWidth || 800, h = wrap.clientHeight || 560;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+    renderer.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix(); sucio = true;
+  }
+  function mostrar(i){
+    act = (i + orden.length) % orden.length;
+    const cfg = CFG[orden[act]];
+    $('ovt').textContent = 'Paso '+(act+1)+' · '+arts[act].querySelector('h3').textContent;
+    aplicar(cfg); vista(cfg); t0 = performance.now();
+    if(!anim || !hayMov) progreso(1);
+    $('bAnim').textContent = anim ? 'Pausar' : 'Animar';
+    $('bAnim').disabled = !hayMov;
+    sucio = true;
+  }
+  function abrir(i){
+    ov.classList.add('abierto'); document.body.style.overflow = 'hidden'; abierto = true;
+    medir(); mostrar(i); requestAnimationFrame(ciclo); $('bCerrar').focus();
+  }
+  function cerrar(){
+    ov.classList.remove('abierto'); document.body.style.overflow = ''; abierto = false;
+    const a = arts[act]; if(a) a.scrollIntoView({block:'nearest'});
+  }
+  function ciclo(now){
+    if(!abierto) return;
+    if(anim && hayMov){
+      const dur = 1.3*nEt, total = 0.7 + dur + 1.7, tt = ((now - t0)/1000) % total;
+      progreso(tt < 0.7 ? 0 : (tt < 0.7+dur ? (tt-0.7)/dur : 1)); sucio = true;
+    }
+    if(sucio){ renderer.render(scene, cam); sucio = false; }
+    requestAnimationFrame(ciclo);
+  }
+  $('bPrev').addEventListener('click', ()=>mostrar(act-1));
+  $('bNext').addEventListener('click', ()=>mostrar(act+1));
+  $('bCerrar').addEventListener('click', cerrar);
+  $('bAnim').addEventListener('click', ()=>{ anim = !anim; t0 = performance.now(); if(!anim) progreso(1); $('bAnim').textContent = anim ? 'Pausar' : 'Animar'; sucio = true; });
+  ov.addEventListener('click', e=>{ if(e.target === ov) cerrar(); });
+  window.addEventListener('keydown', e=>{
+    if(!abierto) return;
+    if(e.key === 'Escape') cerrar(); else if(e.key === 'ArrowLeft') mostrar(act-1); else if(e.key === 'ArrowRight') mostrar(act+1);
+  });
+  window.addEventListener('resize', ()=>{ if(abierto) medir(); });
+
+  // ---------- camara orbital ----------
+  let drag = null; const pts = new Map(); let pinch0 = 0;
+  canvas.addEventListener('contextmenu', e=>e.preventDefault());
+  canvas.addEventListener('pointerdown', e=>{
+    canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    drag = {x:e.clientX, y:e.clientY, pan:(e.button===2||e.shiftKey)}; canvas.classList.add('drag');
+    if(pts.size===2){ const a=[...pts.values()]; pinch0 = Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y); }
+  });
+  canvas.addEventListener('pointermove', e=>{
+    if(!pts.has(e.pointerId) || !drag) return;
+    pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if(pts.size===2){
+      const a=[...pts.values()]; const dd=Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y);
+      if(pinch0>0 && dd>0){ orb.r = Math.min(5000, Math.max(250, orb.r*pinch0/dd)); pinch0 = dd; camara(); }
+      return;
+    }
+    const dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag.x=e.clientX; drag.y=e.clientY;
+    if(drag.pan){
+      const k = orb.r*0.0011; const right = new THREE.Vector3(), up = new THREE.Vector3();
+      cam.matrixWorld.extractBasis(right, up, new THREE.Vector3());
+      orb.t.addScaledVector(right, -dx*k).addScaledVector(up, dy*k);
+    } else {
+      orb.th -= dx*0.006; orb.ph = Math.min(Math.PI-0.02, Math.max(0.02, orb.ph - dy*0.006));
+    }
+    camara();
+  });
+  function soltar(e){ pts.delete(e.pointerId); if(pts.size<2) pinch0=0; if(pts.size===0){ drag=null; canvas.classList.remove('drag'); } }
+  canvas.addEventListener('pointerup', soltar); canvas.addEventListener('pointercancel', soltar);
+  canvas.addEventListener('wheel', e=>{ e.preventDefault(); orb.r = Math.min(5000, Math.max(250, orb.r*Math.exp(e.deltaY*0.0011))); camara(); }, {passive:false});
+
+  window.__inst = {CFG, orden, abrir, mostrar, orb, camara, items};
+})();
+</script>
+</body>
+</html>

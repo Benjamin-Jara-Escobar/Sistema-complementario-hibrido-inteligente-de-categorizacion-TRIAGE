@@ -1,0 +1,28 @@
+SISTEMA TRIAGE - VERSIÓN FINAL (V2)
+===================================
+Versión final del prototipo: 30 de noviembre de 2026.
+Placa: Orange Pi 5 Max · Sensores: MAX30102 (dedo) y MLX90632 (frente) por I2C.
+
+CÓMO ABRIRLO
+  - Ícono "Sistema TRIAGE" del escritorio (o del dock), o en una terminal:
+      cd ~/triage/TRIAGE_V2 && ../.venv/bin/python interfaz.py
+  - Salir: botón ✕ de la esquina superior derecha, o Ctrl+Q.
+
+ARCHIVOS
+  interfaz.py    Interfaz gráfica: carga las pantallas y conecta los botones.
+  signos.py      Mide FC, SpO2, FR (dedo) y temperatura (frente).
+  triage.py      Inteligencia artificial: Random Forest + matriz de costos + lógica difusa.
+  max30102.py    Comunicación con el sensor de pulso (MAX30102).
+  mlx90632.py    Comunicación con el sensor de temperatura (MLX90632).
+  pantallas/     Las 4 pantallas (inicio, medicion, datos, resultado); se editan con Qt Designer.
+  modelos/       Modelo de IA entrenado (modelo_triage.pkl).
+  requirements.txt  Versiones exactas de las librerías de Python.
+
+FLUJO DE CADA PACIENTE
+  inicio -> medición (frente, luego dedo) -> datos del operador -> resultado -> nuevo paciente
+
+CAMBIOS RESPECTO DE LA PRIMERA V2 (30-11-2026)
+  - Medición en dos pasos (primero la frente, después el dedo) con barra de lecturas de temperatura.
+  - Botón para ingresar la temperatura a mano; se indica en pantalla lo que se ingresó a mano.
+  - Resultado: muestra la categoría más probable y la elegida por seguridad cuando no coinciden.
+  - Botón ✕ para salir con el mouse.

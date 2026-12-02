@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Medicion</class>
+ <widget class="QWidget" name="Medicion">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1366</width><height>768</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Medición</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#Medicion { background-color: #F3F4F6; }
+QLabel { color: #1F2937; font-size: 18px; }
+QLabel#lbl_titulo { font-size: 36px; font-weight: bold; color: #1E3A8A; }
+QLabel#lbl_instruccion { font-size: 24px; color: #1E3A8A; background-color: #DBEAFE; border-radius: 12px; padding: 18px; }
+QFrame#tarjeta_temp, QFrame#tarjeta_fc, QFrame#tarjeta_spo2, QFrame#tarjeta_fr { background-color: white; border: 1px solid #D1D5DB; border-radius: 16px; }
+QLabel#lbl_temp_titulo, QLabel#lbl_fc_titulo, QLabel#lbl_spo2_titulo, QLabel#lbl_fr_titulo { font-size: 20px; color: #4B5563; }
+QLabel#lbl_temp, QLabel#lbl_fc, QLabel#lbl_spo2, QLabel#lbl_fr { font-size: 48px; font-weight: bold; color: #111827; }
+QLabel#lbl_temp_detalle, QLabel#lbl_fc_detalle, QLabel#lbl_spo2_detalle, QLabel#lbl_fr_detalle { font-size: 16px; color: #B45309; }
+QLabel#lbl_calidad { font-size: 18px; color: #374151; }
+QLabel#lbl_aviso { font-size: 22px; font-weight: bold; color: #9A3412; background-color: #FFEDD5; border-radius: 12px; padding: 14px; }
+QProgressBar { min-height: 36px; font-size: 18px; color: #111827; background-color: white; border: 1px solid #9CA3AF; border-radius: 10px; text-align: center; }
+QProgressBar::chunk { background-color: #2563EB; border-radius: 9px; }
+QProgressBar#barra_temp { min-height: 22px; max-height: 22px; font-size: 14px; border-radius: 8px; margin: 0px 20px; }
+QProgressBar#barra_temp::chunk { background-color: #16A34A; border-radius: 7px; }
+QPushButton { font-size: 22px; font-weight: bold; color: #374151; background-color: white; border: 2px solid #9CA3AF; border-radius: 12px; padding: 14px 40px; }
+QPushButton:hover { background-color: #E5E7EB; }
+QPushButton:focus { border: 2px solid #F59E0B; }</string>
+  </property>
+  <layout class="QVBoxLayout" name="layout_medicion">
+   <property name="spacing"><number>20</number></property>
+   <property name="leftMargin"><number>50</number></property>
+   <property name="topMargin"><number>30</number></property>
+   <property name="rightMargin"><number>50</number></property>
+   <property name="bottomMargin"><number>30</number></property>
+   <item>
+    <widget class="QLabel" name="lbl_titulo">
+     <property name="text"><string>Midiendo signos vitales</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lbl_instruccion">
+     <property name="text"><string>Paso 1: pida al paciente que acerque la frente al sensor de temperatura (a 2-3 cm) hasta que se complete la barra de temperatura.
+Paso 2: después, que apoye la yema del dedo índice sobre el sensor de pulso y lo mantenga quieto.</string></property>
+     <property name="wordWrap"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="layout_tarjetas" stretch="1,1,1,1">
+     <property name="spacing"><number>20</number></property>
+     <item>
+      <widget class="QFrame" name="tarjeta_temp">
+       <layout class="QVBoxLayout" name="layout_tarjeta_temp">
+        <property name="topMargin"><number>18</number></property>
+        <property name="bottomMargin"><number>18</number></property>
+        <item>
+         <widget class="QLabel" name="lbl_temp_titulo">
+          <property name="text"><string>Temperatura</string></property>
+          <property name="alignment"><set>Qt::AlignCenter</set></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_temp">
+          <property name="text"><string>--</string></property>
+          <property name="alignment"><set>Qt::AlignCenter</set></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QProgressBar" name="barra_temp">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Ignored" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy>
+          </property>
+          <property name="maximum"><number>5</number></property>
+          <property name="value"><number>0</number></property>
+          <property name="format"><string>%v de %m lecturas</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_temp_detalle">
+          <property name="minimumSize"><size><width>0</width><height>26</height></size></property>
+          <property name="text"><string/></property>
+          <property name="alignment"><set>Qt::AlignCenter</set></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="tarjeta_fc">
+       <layout class="QVBoxLayout" name="layout_tarjeta_fc">
+        <property name="topMargin"><number>18</number></property>
+        <property name="bottomMargin"><number>18</number></property>
+        <item>
+         <widget class="QLabel" name="lbl_fc_titulo">
+          <property name="text"><string>Frecuencia cardíaca</string></property>
+          <property name="alignment"><set>Qt::AlignCenter</set></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_fc">
+          <property name="text"><string>--</string></property>
+          <property name="alignment"><set>Qt::AlignCenter</set></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_fc_detalle">
+          <property name="minimumSize"><size><width>0</width><height>26</height></size></property>
+          <property name="text"><string/></property>
+          <property name="alignment"><set>Qt::AlignCenter</set></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="tarjeta_spo2">
+       <layout class="QVBoxLayout" name="layout_tarjeta_spo2">
+        <property name="topMargin"><number>18</number></property>
+        <property name="bottomMargin"><number>18</number></property>
+        <item>
+         <widget class="QLabel" name="lbl_spo2_titulo">
+          <property name="text"><string>Saturación de oxígeno</string></property>
+          <property name="alignment"><set>Qt::AlignCenter</set></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_spo2">
+          <property name="text"><string>--</string></property>
+          <property name="alignment"><set>Qt::AlignCenter</set></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_spo2_detalle">
+          <property name="minimumSize"><size><width>0</width><height>26</height></size></property>
+          <property name="text"><string/></property>
+          <property name="alignment"><set>Qt::AlignCenter</set></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="tarjeta_fr">
+       <layout class="QVBoxLayout" name="layout_tarjeta_fr">
+        <property name="topMargin"><number>18</number></property>
+        <property name="bottomMargin"><number>18</number></property>
+        <item>
+         <widget class="QLabel" name="lbl_fr_titulo">
+          <property name="text"><string>Frecuencia respiratoria</string></property>
+          <property name="alignment"><set>Qt::AlignCenter</set></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_fr">
+          <property name="text"><string>--</string></property>
+          <property name="alignment"><set>Qt::AlignCenter</set></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_fr_detalle">
+          <property name="minimumSize"><size><width>0</width><height>26</height></size></property>
+          <property name="text"><string/></property>
+          <property name="alignment"><set>Qt::AlignCenter</set></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="layout_progreso">
+     <property name="spacing"><number>20</number></property>
+     <item>
+      <widget class="QProgressBar" name="barra_progreso">
+       <property name="value"><number>0</number></property>
+       <property name="format"><string>Avance de la medición: %p %</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="lbl_calidad">
+       <property name="text"><string/></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="lbl_aviso">
+     <property name="text"><string>La mano se está moviendo: pida al paciente que la relaje y no apriete el sensor.</string></property>
+     <property name="wordWrap"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <spacer name="espacio_abajo">
+     <property name="orientation"><enum>Qt::Vertical</enum></property>
+     <property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property>
+    </spacer>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="layout_botones">
+     <item>
+      <widget class="QPushButton" name="boton_cancelar">
+       <property name="text"><string>&amp;Cancelar medición</string></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="espacio_botones">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="boton_temp_manual">
+       <property name="text"><string>Ingresar &amp;temperatura a mano</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

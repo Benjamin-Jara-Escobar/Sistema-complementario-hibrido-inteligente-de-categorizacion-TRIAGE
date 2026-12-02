@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Inicio</class>
+ <widget class="QWidget" name="Inicio">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1366</width><height>768</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Inicio</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#Inicio { background-color: #F3F4F6; }
+QLabel { color: #1F2937; }
+QLabel#lbl_titulo { font-size: 64px; font-weight: bold; color: #1E3A8A; }
+QLabel#lbl_subtitulo { font-size: 26px; color: #4B5563; }
+QLabel#lbl_estado { font-size: 20px; color: #047857; }
+QLabel#lbl_pie { font-size: 16px; color: #6B7280; }
+QPushButton { font-size: 32px; font-weight: bold; color: white; background-color: #1D4ED8; border: 3px solid #1D4ED8; border-radius: 16px; padding: 26px 90px; }
+QPushButton:hover { background-color: #1E40AF; }
+QPushButton:focus { border: 3px solid #F59E0B; }</string>
+  </property>
+  <layout class="QVBoxLayout" name="layout_inicio">
+   <property name="spacing"><number>28</number></property>
+   <property name="leftMargin"><number>80</number></property>
+   <property name="topMargin"><number>40</number></property>
+   <property name="rightMargin"><number>80</number></property>
+   <property name="bottomMargin"><number>30</number></property>
+   <item>
+    <spacer name="espacio_arriba">
+     <property name="orientation"><enum>Qt::Vertical</enum></property>
+     <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+    </spacer>
+   </item>
+   <item>
+    <widget class="QLabel" name="lbl_titulo">
+     <property name="text"><string>Sistema TRIAGE</string></property>
+     <property name="alignment"><set>Qt::AlignCenter</set></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lbl_subtitulo">
+     <property name="text"><string>Apoyo a la categorización de pacientes en el servicio de urgencias</string></property>
+     <property name="alignment"><set>Qt::AlignCenter</set></property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="layout_boton">
+     <item>
+      <spacer name="espacio_boton_izq">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="boton_nuevo_paciente">
+       <property name="text"><string>&amp;Nuevo paciente</string></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="espacio_boton_der">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="lbl_estado">
+     <property name="text"><string>Sensores conectados</string></property>
+     <property name="alignment"><set>Qt::AlignCenter</set></property>
+    </widget>
+   </item>
+   <item>
+    <spacer name="espacio_abajo">
+     <property name="orientation"><enum>Qt::Vertical</enum></property>
+     <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+    </spacer>
+   </item>
+   <item>
+    <widget class="QLabel" name="lbl_pie">
+     <property name="text"><string>Prototipo de proyecto de título  ·  La categoría es una sugerencia: la decisión final corresponde al profesional de salud.</string></property>
+     <property name="alignment"><set>Qt::AlignCenter</set></property>
+     <property name="wordWrap"><bool>true</bool></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

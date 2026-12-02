@@ -1,0 +1,62 @@
+CARCASA DEL TOTEM TRIAGE  -  MDF 5,5 mm, corte laser
+=====================================================
+
+Medidas exteriores: 420 (ancho) x 230 (fondo) x 408 (alto) mm
+
+ARCHIVOS
+--------
+visor_3D_carcasa.html     Abrir con doble clic (Chrome/Edge/Firefox). Modelo 3D que se puede
+                          girar, explosionar, cortar y abrir, mas la lista de piezas, herrajes
+                          y la guia de armado. Necesita internet la primera vez (carga three.js).
+
+instructivo_armado.html   INSTRUCTIVO DE ARMADO paso a paso (17 pasos). Abrir con doble clic, en el PC o
+                          en el celular. Cada paso trae una imagen 3D, las piezas y tornillos que usa
+                          y una casilla para marcarlo como terminado. Al tocar la imagen se abre la
+                          animacion del paso. Se puede imprimir. Necesita internet (carga three.js).
+
+dxf\probeta_ajuste.dxf    CORTAR PRIMERO (120 x 40 mm, en una esquina del tercer panel). Dos piezas
+                          chicas para probar el ajuste de lenguetas, tuercas M3 y agujeros.
+dxf\plancha_1.dxf         Panel de 1250 x 800: 45 de las 46 piezas (ocupa 1242 x 789 mm).
+dxf\plancha_2.dxf         Panel de 1250 x 800: solo la tapa, de canto (ocupa 172 x 432 mm);
+                          el resto del panel (aprox. 1080 x 800) queda entero.
+dxf\piezas\*.dxf          Cada pieza por separado, por si hay que repetir alguna.
+
+generar_carcasa.py        Generador parametrico. Todas las medidas estan al inicio del archivo.
+fuente\                   Plantillas del visor y del instructivo (las usa el generador).
+
+COLOCACION EN LA LASER
+----------------------
+El dibujo deja 6 mm de margen al borde del panel y 4 mm entre piezas. El origen (0,0) es la
+esquina inferior izquierda del panel. La plancha 1 usa casi todo el panel: debe quedar bien a
+escuadra con la cama.
+
+CAPAS DE LOS DXF (RDWorks separa por color) - CORTAR EN ESTE ORDEN, de adentro hacia afuera
+-------------------------------------------------------------------------------------------
+1) VERDE    0_MARCAS            guia de la pantalla en la PUERTA -> solo marcar (opcional)
+2) AZUL     1_AGUJEROS          agujeros y ranuras de todas las piezas
+3) MAGENTA  2_PIEZAS_ANIDADAS   contorno de las piezas que van dentro del hueco del marco y de
+                                la ventana de la puerta
+4) CELESTE  3_VENTANAS          hueco del marco y ventana de la puerta
+5) ROJO     4_CONTORNOS         contorno exterior del resto de las piezas
+Unidades: milimetros, escala 1:1. Verificacion rapida: la PUERTA mide 408,4 x 396,4 mm.
+
+PARA CAMBIAR UNA MEDIDA
+-----------------------
+1. Abrir generar_carcasa.py y editar el parametro (por ejemplo T = espesor real del MDF,
+   PI_SEP = separador bajo la Orange Pi, LCD_W / LCD_H = panel, BRICKS = fuentes).
+2. En una terminal, dentro de esta carpeta:   python generar_carcasa.py
+3. Se regeneran todos los DXF, el visor 3D y el instructivo de armado.
+
+MEDIDAS ASUMIDAS (confirmar antes de cortar; detalle en el visor, seccion final)
+--------------------------------------------------------------------------------
+- Espesor del MDF: 5,5 mm (medir el tablero real con pie de metro).
+- Panel LCD 360 x 210 x 3,2 mm (BOE NT156WHM-N32).
+- Driver M.RT2556: fijacion ajustable en 3 puntos (agujero de referencia + ranura horizontal
+  para agujeros a 80-130 mm + ranura vertical para 35-62 mm).
+- Orange Pi sobre separadores de 20 mm; 11 mm entre la Pi y el shield.
+- Agujeros de la Orange Pi con el mismo patron del shield (58 x 49 mm).
+- Fuentes brick: 114 x 55 x 33 mm (cunas CUNA_55, a la izquierda del operador) y
+  114 x 50 x 33 mm (cunas CUNA_50, a la derecha).
+- Placa USB 55 x 30 horizontal (ranura 41 x 9, agujeros para acoples en L a 45 mm, 12 mm bajo
+  la ranura).
+- Calado del conector C8: 22 x 16,5 mm.

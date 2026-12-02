@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructivo de armado · Carcasa tótem TRIAGE</title>
+<style>
+  :root{
+    --bg:#f4f1ec; --card:#ffffff; --ink:#22262b; --mut:#5d6570; --line:#ddd6cb;
+    --acc:#b4581b; --acc2:#1f6f8b; --nuevo:#f28c28; --ok:#2f855a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  header{padding:22px 16px 6px;max-width:1120px;margin:0 auto}
+  header h1{margin:0 0 4px;font-size:25px;letter-spacing:-.01em}
+  header p{margin:0;color:var(--mut)}
+  main{max-width:1120px;margin:0 auto;padding:0 16px 70px}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+  nav a{font-size:13px;text-decoration:none;color:var(--acc2);background:#fff;border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+  nav a:hover{border-color:var(--acc2)}
+  h2{font-size:20px;margin:38px 0 4px;padding-top:6px}
+  h2 + p.sub{margin:0 0 12px;color:var(--mut)}
+  h3{font-size:17px;margin:2px 0 8px}
+  h4{font-size:14px;margin:0 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  table{border-collapse:collapse;width:100%;font-size:13.5px}
+  th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tabla{overflow-x:auto}
+  code{background:#efe9df;padding:1px 5px;border-radius:4px;font-size:.9em;white-space:nowrap}
+  ul,ol{padding-left:22px;margin:6px 0}
+  li{margin:0 0 5px}
+  .aviso{border-left:4px solid var(--acc);background:#fff7ef;padding:9px 13px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px}
+  .aviso.ok{border-left-color:var(--ok);background:#f1faf4}
+  .aviso.rojo{border-left-color:#c0392b;background:#fdf1ef}
+
+  .paso{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);
+        border-radius:12px;padding:14px;margin:0 0 14px;scroll-margin-top:10px}
+  .paso .fig{margin:0}
+  .paso .fig img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid var(--line);background:#f3efe8;cursor:pointer;aspect-ratio:88/62}
+  .paso .fig figcaption{font-size:12px;color:var(--mut);margin-top:5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+  .ley i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--nuevo);margin-right:4px;vertical-align:-1px}
+  .ley i.fl{background:var(--acc2)}
+  .num{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--acc);
+       padding:2px 9px;border-radius:999px;margin-bottom:6px}
+  .paso.listo .num{background:var(--ok)}
+  .usa{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px;padding:0;list-style:none}
+  .usa li{font-size:12.5px;background:#f3efe8;border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin:0}
+  .usa li.h{background:#eef5f8;border-color:#c9dde6}
+  .hecho{display:inline-flex;align-items:center;gap:7px;margin-top:8px;font-size:13.5px;color:var(--mut);cursor:pointer}
+  .hecho input{width:17px;height:17px;accent-color:var(--ok)}
+  button{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  button:hover{border-color:var(--acc)}
+  .lista-chk{list-style:none;padding-left:0}
+  .lista-chk li{padding-left:24px;position:relative}
+  .lista-chk li::before{content:"☐";position:absolute;left:2px;top:-1px;color:var(--mut)}
+
+  #ov{position:fixed;inset:0;z-index:20;background:rgba(30,26,20,.55);display:none;padding:14px}
+  #ov.abierto{display:flex;align-items:center;justify-content:center}
+  #caja{background:var(--bg);border-radius:14px;width:min(1100px,100%);height:min(820px,100%);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+  #barra{display:flex;gap:8px;align-items:center;padding:9px 10px;background:#fff;border-bottom:1px solid var(--line)}
+  #ovt{flex:1;min-width:0;font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #wrap{position:relative;flex:1;min-height:0;background:#f3efe8}
+  #c{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+  #c.drag{cursor:grabbing}
+  #ayuda{position:absolute;left:10px;bottom:8px;font-size:12px;color:#5d6570;background:rgba(255,255,255,.75);padding:3px 8px;border-radius:6px;pointer-events:none}
+  #err{display:none}
+
+  @media (max-width:820px){
+    .paso{grid-template-columns:minmax(0,1fr)}
+    .cols{grid-template-columns:minmax(0,1fr)}
+    #ov{padding:0} #caja{border-radius:0;height:100%}
+    #barra button{padding:6px 8px}
+  }
+  @media print{
+    body{background:#fff} nav,#ov,.hecho,.fig button{display:none !important}
+    .paso,.card{break-inside:avoid;border-color:#bbb}
+    h2{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Instructivo de armado · Carcasa del tótem TRIAGE</h1>
+  <p>17 pasos, de las piezas sueltas a la carcasa cerrada. Cada paso tiene una imagen 3D; al tocarla se abre la animación, que se puede girar.</p>
+</header>
+<main>
+<nav>
+  <a href="#antes">Antes de empezar</a><a href="#piezas">Reconocer las piezas</a><a href="#etapaA">A · Preparación</a>
+  <a href="#etapaB">B · Cuerpo</a><a href="#etapaC">C · Electrónica</a><a href="#etapaD">D · Pantalla y cierre</a><a href="#final">Revisión final</a>
+</nav>
+<div class="aviso" id="err"></div>
+
+<h2 id="antes">Antes de empezar</h2>
+<p class="sub">Izquierda y derecha se entienden siempre mirando la pantalla (lado del operador). El lado del paciente es el del nicho para el dedo.</p>
+<div class="cols">
+  <div class="card">
+    <h4>Qué necesitas</h4>
+    <ul>
+      <li>Cola fría para madera y un pincel chico o palito para repartirla.</li>
+      <li>Cianoacrilato (solo unas gotas, para las tuercas).</li>
+      <li>Cinta de enmascarar y elásticos o prensas chicas.</li>
+      <li>Escuadra, lija fina (grano 180–240) y un paño húmedo.</li>
+      <li>Destornillador para tus tornillos M3 y un alicate de punta.</li>
+      <li>Goma EVA de 7–8 mm, unas 15 amarras plásticas y conectores WAGO.</li>
+    </ul>
+    <h4 style="margin-top:12px">Tornillería (todo M3)</h4>
+    <div class="tabla"><table>
+      <thead><tr><th>Elemento</th><th>Cant.</th><th>Pasos</th></tr></thead>
+      <tbody>
+        <tr><td>Tornillo M3 × 16</td><td class="n">14</td><td>3, 13, 16, 17</td></tr>
+        <tr><td>Tornillo M3 × 12</td><td class="n">2</td><td>14</td></tr>
+        <tr><td>Tornillo M3 × 10</td><td class="n">7</td><td>12, 16</td></tr>
+        <tr><td>Tornillo M3 × 6</td><td class="n">7</td><td>12, 16</td></tr>
+        <tr><td>Tuerca M3</td><td class="n">18</td><td>2, 3, 13, 14</td></tr>
+        <tr><td>Golilla M3</td><td class="n">8</td><td>12, 16</td></tr>
+        <tr><td>Separador 20 mm hembra-hembra</td><td class="n">4</td><td>12</td></tr>
+        <tr><td>Separador 10 mm macho-hembra</td><td class="n">4</td><td>12</td></tr>
+        <tr><td>Separador 10 mm hembra-hembra</td><td class="n">3</td><td>16</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h4>Reglas para pegar</h4>
+    <ul>
+      <li><b>Primero en seco.</b> Presenta cada unión sin cola antes de pegarla. Si una lengüeta entra muy apretada, lija su canto; no la fuerces, porque el MDF se abre en capas.</li>
+      <li><b>Poca cola.</b> Un cordón fino en los cantos de los dientes y lengüetas, no en las caras. Limpia de inmediato lo que rebalse con el paño húmedo.</li>
+      <li><b>Limpia el hollín.</b> Pasa un paño seco por los cantos quemados antes de pegar: mancha y la cola agarra peor.</li>
+      <li><b>Zonas sin cola:</b> el vano donde entra la puerta, la cara del marco donde apoya la puerta, los hexágonos de las tuercas y las roscas.</li>
+      <li><b>Tiempos de la cola fría:</b> unos 10 minutos para acomodar, 30 a 60 minutos prensada antes de manipular y 24 horas para la resistencia total.</li>
+    </ul>
+    <div class="aviso ok"><b>Orden de trabajo:</b> las etapas A y B son de pegado. Los pasos 2, 3 y 4 son piezas chicas que pueden secar mientras avanzas con el resto. La electrónica (etapas C y D) va con la carcasa ya seca.</div>
+  </div>
+</div>
+
+<h2 id="piezas">Reconocer las piezas</h2>
+<p class="sub">Son 46 piezas; 3 son repuestos (2 tacos y 1 pata).</p>
+<div class="card tabla"><table id="tpz"><thead><tr><th>Pieza</th><th>Cant.</th><th>Tamaño (mm)</th><th>Cómo reconocerla</th></tr></thead><tbody></tbody></table></div>
+
+<!-- ============================ ETAPA A ============================ -->
+<h2 id="etapaA">Etapa A · Preparación</h2>
+<p class="sub">Revisión en seco y dos trabajos chicos de pegado que conviene dejar secando.</p>
+
+<article class="paso" data-cfg="seco">
+  <div class="txt">
+    <h3>Revisa las piezas y arma en seco</h3>
+    <ul class="usa"><li>Todas las piezas</li><li class="h">Cinta de enmascarar</li></ul>
+    <ol>
+      <li>Cuenta las piezas con la tabla de arriba y limpia el hollín de los cantos.</li>
+      <li>Arma el cuerpo completo <b>sin cola</b>, siguiendo los pasos 4 al 10 y sujetando con cinta.</li>
+      <li>Comprueba que la PUERTA entra en su vano y queda a ras, apoyada en el MARCO.</li>
+      <li>Si ya tienes la Orange Pi con el shield, preséntala bajo el nicho: el sensor MAX30102 debe verse por la ventana ovalada.</li>
+      <li>Desarma todo.</li>
+    </ol>
+    <div class="aviso">Este ensayo es el momento de descubrir una pieza al revés. Después de encolar ya no se puede corregir.</div>
+  </div>
+</article>
+
+<article class="paso" data-cfg="tacos">
+  <div class="txt">
+    <h3>Tacos con tuerca en el marco</h3>
+    <ul class="usa"><li>MARCO</li><li>8 × TACO</li><li class="h">8 tuercas M3</li><li class="h">8 tornillos M3 × 16 (solo para alinear)</li><li class="h">Cola fría y cianoacrilato</li></ul>
+    <ol>
+      <li>Apoya el MARCO en la mesa. Sirve cualquiera de sus caras: la que quede hacia arriba será la interior.</li>
+      <li>Pon cola en una cara de cada taco, lejos del hexágono, y colócalo sobre un agujero. Los 6 de arriba y abajo van acostados a lo largo del travesaño; los 2 de los costados van en vertical.</li>
+      <li>Mete una tuerca en el hexágono y pasa un tornillo desde la otra cara del marco. Apriétalo suave: eso centra el taco.</li>
+      <li>Revisa que ningún taco sobresalga del borde exterior del marco, sobre todo los 2 de los costados, que quedan a ras del lateral.</li>
+      <li>Tras 30 minutos saca los tornillos y pon una gota mínima de cianoacrilato en el borde de cada tuerca, sin tocar la rosca.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="paso" data-cfg="bloques">
+  <div class="txt">
+    <h3>Bloques y topes de la puerta</h3>
+    <ul class="usa"><li>PUERTA</li><li>4 × BLOQUE_A</li><li>4 × BLOQUE_B</li><li>2 × TOPE</li><li>PLACA_TRASERA (como plantilla)</li><li>Pantalla LCD (como guía)</li><li class="h">4 tuercas M3</li><li class="h">4 tornillos M3 × 16</li></ul>
+    <ol>
+      <li>Pon la PUERTA en la mesa con la cara interior hacia arriba (la de las marcas, si las grabaste). Las 2 medias lunas indican el borde superior.</li>
+      <li>Apoya el LCD boca abajo sobre la ventana, con su conector hacia el borde inferior, y céntralo: la imagen debe coincidir con la ventana, con el mismo margen a ambos lados.</li>
+      <li>Arma 4 bloques dobles: tuerca en el hexágono del BLOQUE_A, un poco de cola y el BLOQUE_B encima.</li>
+      <li>Cuelga los 4 bloques de la PLACA_TRASERA: tornillo por cada ranura, pasando por el bloque B hasta la tuerca, sin apretar. La placa hace de plantilla y deja los bloques a la distancia exacta.</li>
+      <li>Pon cola en la cara libre de los bloques A y baja el conjunto sobre la puerta. Desliza los 2 bloques de arriba y los 2 de abajo hasta que toquen el borde del LCD, dejando medio milímetro de juego (sirve una tira de cartulina).</li>
+      <li>Pega los 2 TOPES a los costados del LCD, a media altura, con el mismo juego.</li>
+      <li>Pon un peso encima. A los 30 minutos saca los tornillos, la placa trasera y el LCD.</li>
+    </ol>
+    <div class="aviso"><b>No pegues el LCD</b> ni dejes que le llegue cola. Los bloques van entre las orejas metálicas del panel; si uno topa con una oreja, córrelo unos milímetros.</div>
+  </div>
+</article>
+
+<!-- ============================ ETAPA B ============================ -->
+<h2 id="etapaB">Etapa B · Cuerpo de la carcasa</h2>
+<p class="sub">El paso 4 se pega primero y se deja 30 minutos. Los pasos 5 al 10 se hacen seguidos, en una sola sesión.</p>
+
+<article class="paso" data-cfg="nucleo">
+  <div class="txt">
+    <h3>Núcleo: frente del paciente y nicho</h3>
+    <ul class="usa"><li>FRENTE_PACIENTE</li><li>2 × PARED_NICHO</li><li>PISO_NICHO</li><li class="h">Cola fría</li></ul>
+    <ol>
+      <li>Apoya el FRENTE en la mesa. Los 3 agujeros del sensor de temperatura quedan en la parte alta y las 2 ranuras, abajo.</li>
+      <li>Inserta las 2 PAREDES en las ranuras del frente. El ángulo recto va abajo, junto al frente, y el canto dentado queda inclinado hacia afuera.</li>
+      <li>Calza el PISO en las lengüetas inferiores del frente y de las paredes. El borde con las 2 ranuras juntas va hacia el frente y la lengüeta única apunta hacia afuera; el óvalo queda más cerca del frente.</li>
+      <li>Revisa con la escuadra que las paredes estén a 90°, sujeta con cinta y deja secar 30 minutos.</li>
+    </ol>
+    <div class="aviso ok">Es normal que el piso sobresalga 5,5 mm por detrás del frente.</div>
+  </div>
+</article>
+
+<article class="paso" data-cfg="base">
+  <div class="txt">
+    <h3>Base y cunas de las fuentes</h3>
+    <ul class="usa"><li>BASE</li><li>2 × CUNA_55</li><li>2 × CUNA_50</li><li class="h">Cola fría</li></ul>
+    <ol>
+      <li>Pon la BASE en la mesa con el borde liso hacia ti (lado del operador; tiene 2 ranuras cerca del canto). El borde con dientes va hacia el paciente.</li>
+      <li>Comprueba la cara: los 4 agujeros de la Orange Pi deben quedar al fondo y a la derecha del centro. Si quedan a la izquierda, da vuelta la base.</li>
+      <li>Pega las 4 cunas en sus ranuras, con los brazos hacia arriba: las 2 <code>CUNA_55</code> (79 mm de ancho) a la izquierda y las 2 <code>CUNA_50</code> (74 mm) a la derecha. Cada par solo calza en sus ranuras.</li>
+      <li>Revisa con la escuadra que queden verticales.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="paso" data-cfg="caja">
+  <div class="txt">
+    <h3>Marco y laterales</h3>
+    <ul class="usa"><li>MARCO con tacos</li><li>LATERAL_IZQ</li><li>LATERAL_DER</li><li class="h">Cola fría y cinta</li></ul>
+    <ol>
+      <li>Baja el MARCO sobre las 2 ranuras de la base, con los tacos mirando hacia las cunas (interior).</li>
+      <li>Arrima el <code>LATERAL_IZQ</code> (calado del conector C8) por la izquierda y el <code>LATERAL_DER</code> (ranura USB) por la derecha. Cada uno calza en los dientes de la base y en 2 lengüetas del marco.</li>
+      <li>Las rejillas de 5 ranuras quedan arriba y la parte inclinada, abajo hacia el paciente. Sujeta con cinta.</li>
+    </ol>
+    <div class="aviso">Las lengüetas laterales del marco no son simétricas: difieren en 2 mm. Si un lateral no calza por muy poco, el marco está de cabeza; gíralo. El extremo de abajo es el que queda a 94,5 mm de la lengüeta más cercana (el de arriba, a 92,5 mm).</div>
+  </div>
+</article>
+
+<article class="paso" data-cfg="frente">
+  <div class="txt">
+    <h3>Núcleo dentro de la caja</h3>
+    <ul class="usa"><li>Núcleo del paso 4</li><li class="h">Cola fría</li></ul>
+    <ol>
+      <li>Pon cola en los dientes verticales de ambos laterales, por el lado del paciente.</li>
+      <li>Empuja el núcleo de frente, desde el lado del paciente, hasta que el FRENTE quede a ras del canto de los laterales.</li>
+    </ol>
+    <div class="aviso ok">El frente no toca la base: queda sostenido por los laterales. Se afirma al poner el frontal bajo y la tapa.</div>
+  </div>
+</article>
+
+<article class="paso" data-cfg="frontal">
+  <div class="txt">
+    <h3>Frontal bajo de la repisa</h3>
+    <ul class="usa"><li>FRONTAL_BAJO</li><li class="h">Cola fría</li></ul>
+    <ol>
+      <li>Presenta el FRONTAL_BAJO desde el lado del paciente, con el rebaje del borde superior hacia arriba.</li>
+      <li>Empújalo hasta que calce en tres lugares: los dientes de la base, la lengüeta del piso del nicho en el rebaje y una lengüeta en cada lateral.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="paso" data-cfg="tapa">
+  <div class="txt">
+    <h3>Tapa superior</h3>
+    <ul class="usa"><li>TAPA</li><li class="h">Cola fría</li></ul>
+    <ol>
+      <li>Orienta la TAPA con sus 2 ranuras hacia el lado del operador.</li>
+      <li>Bájala desde arriba: las ranuras entran en las lengüetas del marco y los dientes calzan con el frente y con los laterales.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="paso" data-cfg="rampas">
+  <div class="txt">
+    <h3>Rampas de la repisa</h3>
+    <ul class="usa"><li>2 × RAMPA</li><li class="h">Cola fría</li></ul>
+    <ol>
+      <li>Las 2 rampas son iguales. Apoya cada una desde afuera, a un lado del nicho.</li>
+      <li>Sus lengüetas entran en los rebajes de la pared del nicho y del lateral. El borde de abajo descansa sobre el frontal bajo y el de arriba topa con el frente.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="paso" data-cfg="patas">
+  <div class="txt">
+    <h3>Prensar, secar y pegar las patas</h3>
+    <ul class="usa"><li>7 × PATA</li><li class="h">Cinta, elásticos, escuadra</li></ul>
+    <ol>
+      <li>Rodea la carcasa con cinta o elásticos y limpia la cola que rebalsó, sobre todo en el vano de la puerta.</li>
+      <li>Mide las dos diagonales del vano de la puerta: deben ser iguales. Presenta la PUERTA sin tornillos para confirmar que entra.</li>
+      <li>Deja secar al menos 2 horas; mejor toda la noche.</li>
+      <li>Da vuelta la carcasa y pega las 7 patas bajo la base: 4 en las esquinas (centro a 25 mm de cada borde), 1 al medio del borde del operador y 2 en el borde del paciente, a 110 mm del centro.</li>
+    </ol>
+    <div class="aviso">No tapes los 4 agujeros de la Orange Pi ni las ranuras de ventilación de la base.</div>
+  </div>
+</article>
+
+<!-- ============================ ETAPA C ============================ -->
+<h2 id="etapaC">Etapa C · Electrónica interior</h2>
+<p class="sub">Con la carcasa seca. Todo entra por el vano de la puerta. En las imágenes se ocultan la tapa y un lateral para ver el interior.</p>
+
+<article class="paso" data-cfg="pi">
+  <div class="txt">
+    <h3>Orange Pi con el shield</h3>
+    <ul class="usa"><li>Orange Pi 5 Max</li><li>Placa shield</li><li class="h">4 separadores 20 mm H-H</li><li class="h">4 separadores 10 mm M-H</li><li class="h">4 golillas</li><li class="h">4 × M3 × 6</li><li class="h">4 × M3 × 10</li></ul>
+    <ol>
+      <li>Arma la pila en la mesa. Pasa el macho de cada separador de 10 mm por un agujero de la Pi, desde arriba, y enróscalo en un separador de 20 mm que queda debajo.</li>
+      <li>Pon una golilla sobre cada separador de 10 mm, calza el shield en el conector de 40 pines y fíjalo con los 4 tornillos M3 × 6.</li>
+      <li>Mete la pila por el vano de la puerta, pásala sobre el travesaño del marco y deslízala por la base hasta quedar bajo el nicho. El conector de 40 pines va hacia el paciente y los puertos USB y Ethernet, hacia la derecha.</li>
+      <li>Acuesta la carcasa sobre un lateral y pon los 4 tornillos M3 × 10 desde abajo de la base.</li>
+      <li>Mira por la ventana ovalada: el MAX30102 debe verse centrado, a unos 11 mm del extremo del fondo.</li>
+    </ol>
+    <div class="aviso">Las cabezas de los tornillos del shield deben medir menos de 3 mm de alto. Si los agujeros de la Pi son de 2,7 mm, usa M2,5 con los mismos largos. Si el sensor queda muy hundido, agrega golillas bajo los separadores de 20 mm (hay 3 mm de holgura).</div>
+  </div>
+</article>
+
+<article class="paso" data-cfg="temp">
+  <div class="txt">
+    <h3>Sensor de temperatura</h3>
+    <ul class="usa"><li>Placa MLX90632</li><li class="h">2 × M3 × 16</li><li class="h">4 tuercas M3</li></ul>
+    <ol>
+      <li>Pasa los 2 tornillos desde afuera del frente, por los agujeros de arriba.</li>
+      <li>Por dentro, aprieta una tuerca en cada tornillo contra el MDF: hace de separador.</li>
+      <li>Pon la placa con el sensor mirando hacia la ventana de 12 mm y el conector JST hacia arriba, y fíjala con las otras 2 tuercas.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="paso" data-cfg="usb">
+  <div class="txt">
+    <h3>Placa USB y conector C8</h3>
+    <ul class="usa"><li>Placa USB con sus 2 acoples en L</li><li>Conector C8</li><li class="h">2 × M3 × 12</li><li class="h">2 tuercas M3</li><li class="h">Epóxico o silicona caliente</li></ul>
+    <ol>
+      <li><b>Placa USB (lateral derecho):</b> por dentro, asoma los 2 conectores USB por la ranura. Fija cada acople en L con un tornillo M3 × 12 desde afuera y su tuerca por dentro, en los 2 agujeros bajo la ranura.</li>
+      <li><b>Conector C8 (lateral izquierdo):</b> suelda o crimpa sus cables antes de montarlo. Insértalo desde afuera en el calado y fíjalo con sus tornillos, o con epóxico o silicona caliente si es de clip.</li>
+    </ol>
+    <div class="aviso">Los conectores de clip están hechos para chapa de 1 a 3 mm y no enganchan en 5,5 mm de MDF: por eso van pegados. Si tus acoples en L son más gruesos que 3 mm, usa M3 × 16.</div>
+  </div>
+</article>
+
+<article class="paso" data-cfg="fuentes">
+  <div class="txt">
+    <h3>Fuentes y cableado de 220 V</h3>
+    <ul class="usa"><li>Fuente de 55 mm</li><li>Fuente de 50 mm</li><li class="h">Amarras plásticas</li><li class="h">Conectores WAGO</li></ul>
+    <ol>
+      <li>Apoya la fuente de 55 mm en las cunas de la izquierda y la de 50 mm en las de la derecha.</li>
+      <li>En cada cuna, pasa una amarra por las ranuras de los 2 brazos, por encima de la fuente, y aprieta.</li>
+      <li>Une la entrada de 220 V de ambas fuentes con los cables del C8 usando conectores WAGO cerrados, cerca del lateral izquierdo.</li>
+      <li>Ordena los cables y sujétalos con amarras a los pares de ranuras de la base. Las salidas de baja tensión quedan sueltas hasta el paso 17.</li>
+    </ol>
+    <div class="aviso rojo"><b>220 V:</b> trabaja siempre desenchufado. Usa cable con doble aislación hasta las fuentes, deja una amarra como descarga de tracción junto al C8 y no tapes las ranuras de ventilación: el MDF es combustible.</div>
+  </div>
+</article>
+
+<!-- ============================ ETAPA D ============================ -->
+<h2 id="etapaD">Etapa D · Pantalla y cierre</h2>
+<p class="sub">El módulo de la pantalla se arma sobre la mesa y entra completo en la carcasa.</p>
+
+<article class="paso" data-cfg="modulo">
+  <div class="txt">
+    <h3>Módulo de la pantalla</h3>
+    <ul class="usa"><li>PUERTA con bloques</li><li>PLACA_TRASERA</li><li>Pantalla LCD</li><li>Driver HDMI y botonera</li><li class="h">3 separadores 10 mm H-H</li><li class="h">3 × M3 × 10</li><li class="h">3 × M3 × 6</li><li class="h">4 × M3 × 16 con golilla</li><li class="h">Goma EVA</li></ul>
+    <ol>
+      <li><b>Driver en la placa trasera.</b> La ventana rectangular larga de la placa queda en la mitad de abajo. Fija 3 separadores con tornillos M3 × 10 puestos desde la cara que mirará al LCD: uno en el agujero redondo y uno en cada ranura. Monta el driver con 3 tornillos M3 × 6, con el conector del cable de pantalla hacia arriba y HDMI y alimentación hacia abajo. La cuarta esquina queda libre.</li>
+      <li>Pega trozos de goma EVA en la cara que mira al LCD, sin tapar la ventana ni las ranuras de los bloques.</li>
+      <li>Con la puerta boca abajo, coloca el LCD entre los bloques y conecta su cable plano.</li>
+      <li>Pasa el cable por la ventana de la placa trasera, apoya la placa sobre los bloques y fíjala con los 4 tornillos M3 × 16 con golilla. Aprieta solo hasta que el LCD no se mueva.</li>
+      <li>Conecta el cable al driver y sujeta la botonera con amarras en las 4 ranuras chicas de la esquina inferior.</li>
+    </ol>
+    <div class="aviso">La goma EVA debe apoyar en la parte metálica del respaldo del panel, no sobre la tira de electrónica de su borde inferior.</div>
+  </div>
+</article>
+
+<article class="paso" data-cfg="cierre">
+  <div class="txt">
+    <h3>Conexiones y cierre</h3>
+    <ul class="usa"><li>Módulo de la pantalla</li><li class="h">8 × M3 × 16</li></ul>
+    <ol>
+      <li>Antes de conectar, mide con el multímetro la tensión y la polaridad de cada fuente.</li>
+      <li>Conecta la alimentación de la Orange Pi y la del driver, el cable HDMI entre ambos, el cable de la placa USB y el JST del sensor de temperatura al shield.</li>
+      <li>Deja unos 25 cm de holgura en los cables que van al driver, para poder sacar la puerta sin tironearlos.</li>
+      <li>Presenta la puerta en el vano y pon los 8 tornillos M3 × 16, sin apretar de más: la tuerca tira contra el MDF.</li>
+    </ol>
+    <div class="aviso ok">Para abrir: saca los 8 tornillos y tira de las 2 medias lunas del borde superior.</div>
+  </div>
+</article>
+
+<h2 id="final">Revisión final antes de enchufar</h2>
+<div class="card">
+  <ul class="lista-chk">
+    <li>No hay cables de 220 V sueltos ni cobre a la vista; los WAGO están cerrados.</li>
+    <li>Las fuentes no se mueven dentro de sus cunas.</li>
+    <li>Las ranuras de ventilación de los laterales y de la base están despejadas.</li>
+    <li>El sensor MAX30102 se ve por la ventana del nicho y el MLX90632, por la ventana del frente.</li>
+    <li>La puerta cierra a ras y ningún cable queda apretado contra el marco.</li>
+    <li>Primer encendido con la puerta puesta y la mano lejos del interior.</li>
+  </ul>
+</div>
+<p style="color:var(--mut);font-size:13px;margin-top:22px">Generado con <code>generar_carcasa.py</code> a partir del mismo modelo que los DXF. El modelo completo, con cortes y transparencia, está en <code>visor_3D_carcasa.html</code>.</p>
+</main>
+
+<div id="ov" role="dialog" aria-modal="true" aria-label="Animación 3D del paso">
+  <div id="caja">
+    <div id="barra">
+      <button id="bPrev" aria-label="Paso anterior">◀</button>
+      <div id="ovt"></div>
+      <button id="bAnim">Pausar</button>
+      <button id="bNext" aria-label="Paso siguiente">▶</button>
+      <button id="bCerrar" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="wrap">
+      <canvas id="c"></canvas>
+      <div id="ayuda">Arrastrar: girar · Rueda o pellizco: zoom · Shift + arrastrar: mover</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const D = /*__DATOS__*/null;
+(function(){
+  const $ = id => document.getElementById(id);
+  function aviso(t){ const e=$('err'); e.style.display='block'; e.textContent=t; }
+  if(!D){ aviso('Esta es la plantilla. Ejecuta generar_carcasa.py para crear instructivo_armado.html.'); return; }
+
+  // ---------- tabla de piezas ----------
+  const PZ = [
+    ['LATERAL_IZQ','Lateral con un calado rectangular chico (conector C8). Va a la izquierda.'],
+    ['LATERAL_DER','Lateral con una ranura de 41 × 9 mm y 2 agujeros debajo (placa USB). Va a la derecha.'],
+    ['BASE','La pieza con más ranuras: 4 agujeros de la Orange Pi, ventilación, ranuras de cunas y de amarras.'],
+    ['TAPA','Rectángulo con solo 2 ranuras cerca de un borde.'],
+    ['FRENTE_PACIENTE','Panel grande con 3 agujeros arriba (sensor de temperatura) y 2 ranuras abajo.'],
+    ['FRONTAL_BAJO','Tira larga y baja, con dientes abajo y un rebaje al centro del borde superior.'],
+    ['PISO_NICHO','Cuadrado chico con una ventana ovalada para el dedo.'],
+    ['PARED_NICHO','Triángulos chicos con un canto dentado.'],
+    ['RAMPA','Rectángulos con 2 lengüetas en cada lado corto.'],
+    ['MARCO','Anillo grande con 8 agujeros y lengüetas en los 4 lados.'],
+    ['TACO','Rectángulos chicos con un hexágono. Se usan 8; 2 son repuesto.'],
+    ['PUERTA','Panel con la ventana de la pantalla, 8 agujeros y 2 medias lunas en el borde superior.'],
+    ['BLOQUE_A','Bloque con hexágono (aloja la tuerca).'],
+    ['BLOQUE_B','Bloque con agujero redondo.'],
+    ['TOPE','Tira corta sin agujeros.'],
+    ['PLACA_TRASERA','Panel con una ventana rectangular larga y varias ranuras.'],
+    ['CUNA_55','Pieza en U de 79 mm de ancho, para la fuente de 55 mm.'],
+    ['CUNA_50','Pieza en U de 74 mm de ancho, para la fuente de 50 mm.'],
+    ['PATA','Discos de 30 mm. Se usan 7; 1 es repuesto.']
+  ];
+  const porId = {}; D.lista.forEach(p=>porId[p.id]=p);
+  $('tpz').querySelector('tbody').innerHTML = PZ.filter(z=>porId[z[0]]).map(z=>{
+    const p = porId[z[0]];
+    return '<tr><td><code>'+p.id+'</code></td><td class="n">'+p.n+'</td><td class="n">'+p.dim.replace('x','×')+'</td><td>'+z[1]+'</td></tr>';
+  }).join('');
+
+  // ---------- configuracion de cada paso ----------
+  const C1 = ['BASE','CUNA_'];
+  const C2 = C1.concat(['MARCO','TACO_','LATERAL_']);
+  const NUC = ['FRENTE_PACIENTE','PARED_NICHO_','PISO_NICHO'];
+  const C3 = C2.concat(NUC);
+  const C4 = C3.concat(['FRONTAL_BAJO']);
+  const C5 = C4.concat(['TAPA']);
+  const C6 = C5.concat(['RAMPA_']);
+  const C7 = C6.concat(['PATA_']);
+  const MOD = ['PUERTA','BLOQUE_','TOPE_','PLACA_TRASERA','Pantalla','Driver','Conectores del driver'];
+  const PI = ['Orange Pi','Puertos','Placa shield','Sensor MAX','Separador'];
+  const TEMP = ['Placa sensor','Sensor MLX'];
+  const USB = ['Placa USB','Conectores USB','Conector de entrada'];
+  const FUE = ['Fuente'];
+  // mov = desplazamiento inicial [x, y, z, etapa]; la pieza viaja desde ahi hasta su lugar
+  const CFG = {
+    seco:   {ver:C7.concat(['PUERTA','BLOQUE_','TOPE_','PLACA_TRASERA']), nuevas:[], explota:115, f:1,
+             cam:{th:-2.25, ph:1.12, r:1800, t:[0,110,200]}},
+    tacos:  {ver:['MARCO'], nuevas:['TACO_'], mov:{'TACO_':[0,70,0]},
+             cam:{th:2.2, ph:1.2, r:1250, t:[0,25,204]}},
+    bloques:{ver:['PUERTA','Pantalla'], nuevas:['BLOQUE_','TOPE_'], mov:{'BLOQUE_A':[0,45,0,0],'TOPE_':[0,45,0,0],'BLOQUE_B':[0,90,0,1]},
+             cam:{th:2.2, ph:1.2, r:1250, t:[0,25,204]}},
+    nucleo: {ver:[], nuevas:NUC, mov:{'PARED_NICHO_':[0,70,0,0],'PISO_NICHO':[0,0,-70,1]},
+             cam:{th:0.95, ph:1.3, r:1050, t:[0,185,160]}},
+    base:   {ver:[], nuevas:C1, mov:{'CUNA_':[0,0,70]},
+             cam:{th:-2.2, ph:0.95, r:1150, t:[0,115,20]}},
+    caja:   {ver:C1, nuevas:['MARCO','TACO_','LATERAL_'], mov:{'MARCO':[0,0,90,0],'TACO_':[0,0,90,0],'LATERAL_IZQ':[-110,0,0,1],'LATERAL_DER':[110,0,0,1]}, fl:['MARCO','LATERAL_'],
+             cam:{th:-2.25, ph:1.12, r:1750, t:[0,115,200]}},
+    frente: {ver:C2, nuevas:NUC, mov:{'*':[0,130,0]},
+             cam:{th:0.95, ph:1.15, r:1750, t:[0,140,200]}},
+    frontal:{ver:C3, nuevas:['FRONTAL_BAJO'], mov:{'*':[0,90,0]},
+             cam:{th:0.95, ph:1.2, r:1350, t:[0,190,90]}},
+    tapa:   {ver:C4, nuevas:['TAPA'], mov:{'*':[0,0,100]},
+             cam:{th:-2.25, ph:1.0, r:1750, t:[0,115,230]}},
+    rampas: {ver:C5, nuevas:['RAMPA_'], mov:{'*':[0,60,60]},
+             cam:{th:0.95, ph:1.05, r:1350, t:[0,190,100]}},
+    patas:  {ver:C6, nuevas:['PATA_'], mov:{'*':[0,0,-80]}, sinGrilla:true,
+             cam:{th:-2.25, ph:2.05, r:1500, t:[0,115,130]}},
+    pi:     {ver:C7, ocultar:['TAPA','LATERAL_DER','RAMPA_2'], nuevas:PI, mov:{'*':[0,-230,30]}, f:0.5, fl:['Orange Pi'],
+             cam:{th:-0.8, ph:1.0, r:1300, t:[20,90,70]}},
+    temp:   {ver:C7.concat(PI), ocultar:['TAPA','LATERAL_DER'], nuevas:TEMP, mov:{'*':[0,-90,0]}, fl:['Placa sensor'],
+             cam:{th:-0.9, ph:1.1, r:1200, t:[0,90,290]}},
+    usb:    {ver:C7.concat(PI,TEMP), ocultar:['TAPA'], nuevas:USB, mov:{'*':[-70,0,0]}, fl:['Placa USB','Conector de entrada'],
+             cam:{th:-1.57, ph:0.62, r:1300, t:[0,110,40]}},
+    fuentes:{ver:C7.concat(PI,TEMP,USB), ocultar:['TAPA'], nuevas:FUE, mov:{'*':[0,0,110]},
+             cam:{th:-1.9, ph:0.8, r:1350, t:[0,100,50]}},
+    modulo: {ver:['PUERTA','BLOQUE_','TOPE_'], nuevas:['Pantalla','PLACA_TRASERA','Driver','Conectores del driver'],
+             mov:{'Pantalla':[0,60,0,0],'PLACA_TRASERA':[0,120,0,1],'Driver':[0,150,0,1],'Conectores del driver':[0,150,0,1]}, fl:['Pantalla','PLACA_TRASERA'],
+             cam:{th:2.5, ph:1.15, r:1400, t:[0,55,204]}},
+    cierre: {ver:C7.concat(PI,TEMP,USB,FUE), nuevas:MOD, mov:{'*':[0,-200,0]}, fl:['PUERTA'],
+             cam:{th:-2.25, ph:1.15, r:1850, t:[0,40,200]}}
+  };
+
+  // ---------- estructura de cada paso (numero, figura, casilla) ----------
+  const arts = Array.prototype.slice.call(document.querySelectorAll('article.paso'));
+  const orden = arts.map(a=>a.dataset.cfg);
+  let hechos = {};
+  try{ hechos = JSON.parse(localStorage.getItem('triage-armado-hechos')||'{}') || {}; }catch(e){ hechos = {}; }
+  arts.forEach((a,i)=>{
+    const k = a.dataset.cfg; a.id = 'paso'+(i+1);
+    const txt = a.querySelector('.txt');
+    const num = document.createElement('div'); num.className='num'; num.textContent='Paso '+(i+1); txt.insertBefore(num, txt.firstChild);
+    const fig = document.createElement('figure'); fig.className='fig';
+    fig.innerHTML = '<img alt="Vista 3D del paso '+(i+1)+': '+a.querySelector('h3').textContent+'">'+
+      '<figcaption><span class="ley"><i></i>se coloca en este paso &nbsp; <i class="fl"></i>dirección</span><button type="button">▶ Animación 3D</button></figcaption>';
+    a.insertBefore(fig, txt);
+    const lab = document.createElement('label'); lab.className='hecho';
+    lab.innerHTML = '<input type="checkbox"> Paso terminado'; txt.appendChild(lab);
+    const chk = lab.querySelector('input'); chk.checked = !!hechos[k]; a.classList.toggle('listo', chk.checked);
+    chk.addEventListener('change', ()=>{ hechos[k]=chk.checked; a.classList.toggle('listo', chk.checked);
+      try{ localStorage.setItem('triage-armado-hechos', JSON.stringify(hechos)); }catch(e){} });
+    fig.querySelector('img').addEventListener('click', ()=>abrir(i));
+    fig.querySelector('button').addEventListener('click', ()=>abrir(i));
+  });
+
+  if(typeof THREE === 'undefined'){
+    aviso('No se pudo cargar la librería 3D (three.js): las imágenes de los pasos necesitan conexión a internet la primera vez. Las instrucciones escritas están completas.');
+    document.querySelectorAll('.fig').forEach(f=>f.style.display='none');
+    window.abrirPaso = function(){};
+    return;
+  }
+
+  // ---------- escena ----------
+  const canvas = $('c'), wrap = $('wrap');
+  let renderer;
+  try{ renderer = new THREE.WebGLRenderer({canvas, antialias:true}); }
+  catch(e){ aviso('Este navegador no pudo iniciar los gráficos 3D. Las instrucciones escritas están completas.');
+            document.querySelectorAll('.fig').forEach(f=>f.style.display='none'); return; }
+  renderer.setClearColor(0xf3efe8, 1);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(30, 88/62, 20, 14000);
+  cam.up.set(0,0,1);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x8d8477, 0.95); hemi.position.set(0,0,1); scene.add(hemi);
+  const dl = new THREE.DirectionalLight(0xffffff, 0.55); dl.position.set(-400,-700,900); scene.add(dl);
+  const dl2 = new THREE.DirectionalLight(0xffffff, 0.3); dl2.position.set(500,600,300); scene.add(dl2);
+  const grid = new THREE.GridHelper(1600, 32, 0xc9c1b4, 0xddd6ca); grid.rotation.x = Math.PI/2; grid.position.set(0, D.dim.YF/2, -6); scene.add(grid);
+
+  const V3 = a=>new THREE.Vector3(a[0],a[1],a[2]);
+  const MDF = 0xdcc49c, NUEVO = 0xf28c28;
+  const edgeOld = new THREE.LineBasicMaterial({color:0x8a6a3c});
+  const edgeNew = new THREE.LineBasicMaterial({color:0x7a3a05});
+  const edgeComp = new THREE.LineBasicMaterial({color:0x111111, transparent:true, opacity:.4});
+  const IDENT = [[1,0,0],[0,1,0],[0,0,1]];
+  const items = [];
+  D.partes.forEach(p=>{
+    const sh = new THREE.Shape(p.pts.map(q=>new THREE.Vector2(q[0],q[1])));
+    p.holes.forEach(h=>sh.holes.push(new THREE.Path(h.map(q=>new THREE.Vector2(q[0],q[1])))));
+    const g = new THREE.ExtrudeGeometry(sh, {depth:p.t, bevelEnabled:false, curveSegments:8});
+    g.computeBoundingBox(); const bc = g.boundingBox.getCenter(new THREE.Vector3());
+    const m = new THREE.MeshLambertMaterial({color:MDF, side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1});
+    const mesh = new THREE.Mesh(g, m); mesh.matrixAutoUpdate = false;
+    const ed = new THREE.LineSegments(new THREE.EdgesGeometry(g, 28), edgeOld); ed.matrixAutoUpdate = false;
+    scene.add(mesh); scene.add(ed);
+    const c = V3(p.o).addScaledVector(V3(p.ax[0]), bc.x).addScaledVector(V3(p.ax[1]), bc.y).addScaledVector(V3(p.ax[2]), bc.z);
+    items.push({id:p.id, mdf:true, mesh, edges:ed, o:p.o, ax:p.ax, ex:p.ex, c, mv:null, et:0, fr:0});
+  });
+  D.comp.forEach(cc=>{
+    const g = new THREE.BoxGeometry(cc.s[0], cc.s[1], cc.s[2]);
+    const mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({color:cc.color})); mesh.matrixAutoUpdate = false;
+    const ed = new THREE.LineSegments(new THREE.EdgesGeometry(g), edgeComp); ed.matrixAutoUpdate = false;
+    scene.add(mesh); scene.add(ed);
+    items.push({id:cc.nombre, mdf:false, mesh, edges:ed, o:cc.c, ax:IDENT, ex:cc.ex||[0,0,0], c:V3(cc.c), mv:null, et:0, fr:0});
+  });
+
+  const tiene = (id, lista)=>!!lista && lista.some(k=>k==='*' || id.indexOf(k)===0);
+  let nEt = 1, hayMov = false;
+  function aplicar(cfg){
+    nEt = 1; hayMov = false; grid.visible = !cfg.sinGrilla;
+    items.forEach(it=>{
+      const nuevo = tiene(it.id, cfg.nuevas);
+      let vis = nuevo || tiene(it.id, cfg.ver);
+      if(tiene(it.id, cfg.ocultar)) vis = false;
+      it.mesh.visible = vis; it.edges.visible = vis; it.nuevo = nuevo;
+      let mv = null;
+      if(cfg.explota) mv = [it.ex[0]*cfg.explota, it.ex[1]*cfg.explota, it.ex[2]*cfg.explota, 0];
+      else if(nuevo && cfg.mov){ for(const k in cfg.mov){ if(k==='*' || it.id.indexOf(k)===0){ mv = cfg.mov[k]; break; } } }
+      it.mv = mv ? new THREE.Vector3(mv[0],mv[1],mv[2]) : null; it.et = (mv && mv[3]) || 0;
+      if(vis && it.mv && it.mv.lengthSq()>0){ hayMov = true; nEt = Math.max(nEt, it.et+1); }
+      if(it.mdf){ it.mesh.material.color.setHex(nuevo ? NUEVO : MDF); it.edges.material = nuevo ? edgeNew : edgeOld; }
+    });
+  }
+  function colocar(){
+    items.forEach(it=>{
+      const m = new THREE.Matrix4().makeBasis(V3(it.ax[0]), V3(it.ax[1]), V3(it.ax[2]));
+      const f = it.mv ? it.fr : 0;
+      m.setPosition(it.o[0]+(it.mv?it.mv.x*f:0), it.o[1]+(it.mv?it.mv.y*f:0), it.o[2]+(it.mv?it.mv.z*f:0));
+      it.mesh.matrix.copy(m); it.edges.matrix.copy(m);
+    });
+  }
+  const suave = x=>{ x = Math.min(1, Math.max(0, x)); return x*x*(3-2*x); };
+  function fraccion(f){ items.forEach(it=>{ it.fr = f; }); colocar(); }          // todas las piezas a la misma separacion
+  function progreso(p){ items.forEach(it=>{ it.fr = 1 - suave(p*nEt - it.et); }); colocar(); }   // 0 = separadas, 1 = armado
+
+  const orb = {th:-2.25, ph:1.15, r:1500, t:new THREE.Vector3(0,115,200)};
+  function camara(){
+    const s = Math.sin(orb.ph);
+    cam.position.set(orb.t.x+orb.r*s*Math.cos(orb.th), orb.t.y+orb.r*s*Math.sin(orb.th), orb.t.z+orb.r*Math.cos(orb.ph));
+    cam.lookAt(orb.t); sucio = true;
+  }
+  function vista(cfg){   // en pantallas angostas (celular vertical) se aleja la camara para que el modelo quepa a lo ancho
+    orb.th=cfg.cam.th; orb.ph=cfg.cam.ph; orb.r=cfg.cam.r*Math.min(2.6, Math.max(1, (88/62)/cam.aspect)); orb.t.set(cfg.cam.t[0],cfg.cam.t[1],cfg.cam.t[2]); camara(); }
+
+  // ---------- flechas (solo en las imagenes fijas) ----------
+  const matFl = new THREE.MeshBasicMaterial({color:0x1f6f8b, depthTest:false});
+  const UP = new THREE.Vector3(0,1,0);
+  function flecha(a, b){
+    const dir = new THREE.Vector3().subVectors(b, a), L = dir.length(); if(L < 12) return null;
+    dir.normalize(); const g = new THREE.Group(), hc = Math.min(20, L*0.45);
+    const cil = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, L-hc, 10), matFl); cil.position.y = (L-hc)/2;
+    const con = new THREE.Mesh(new THREE.ConeGeometry(6.5, hc, 14), matFl); con.position.y = L-hc/2;
+    cil.renderOrder = con.renderOrder = 10; g.add(cil); g.add(con);
+    g.position.copy(a); g.quaternion.setFromUnitVectors(UP, dir); return g;
+  }
+  function flechas(cfg, f){
+    const out = [], vistos = {};
+    if(cfg.explota) return out;
+    items.forEach(it=>{
+      if(!it.mesh.visible || !it.mv || it.mv.lengthSq()===0) return;
+      if(cfg.fl && !tiene(it.id, cfg.fl)) return;
+      const a = it.c.clone().addScaledVector(it.mv, f+0.22), b = it.c.clone().addScaledVector(it.mv, f-0.38);
+      const k = [a.x,a.y,a.z].map(v=>Math.round(v/8)).join(',');
+      if(vistos[k]) return; vistos[k] = 1;
+      const fl = flecha(a, b); if(fl){ scene.add(fl); out.push(fl); }
+    });
+    return out;
+  }
+
+  // ---------- imagenes fijas de cada paso ----------
+  let sucio = true;
+  renderer.setPixelRatio(1); renderer.setSize(880, 620, false); cam.aspect = 880/620; cam.updateProjectionMatrix();
+  arts.forEach(a=>{
+    const cfg = CFG[a.dataset.cfg]; if(!cfg) return;
+    const f = cfg.f === undefined ? 0.62 : cfg.f;
+    aplicar(cfg); fraccion(f); vista(cfg);
+    const fl = flechas(cfg, f);
+    renderer.render(scene, cam);
+    try{ a.querySelector('.fig img').src = canvas.toDataURL('image/jpeg', 0.86); }catch(e){}
+    fl.forEach(x=>scene.remove(x));
+  });
+
+  // ---------- visor animado ----------
+  const ov = $('ov');
+  let act = 0, abierto = false, anim = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches), t0 = 0;
+  function medir(){
+    const w = wrap.clientWidth || 800, h = wrap.clientHeight || 560;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+    renderer.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix(); sucio = true;
+  }
+  function mostrar(i){
+    act = (i + orden.length) % orden.length;
+    const cfg = CFG[orden[act]];
+    $('ovt').textContent = 'Paso '+(act+1)+' · '+arts[act].querySelector('h3').textContent;
+    aplicar(cfg); vista(cfg); t0 = performance.now();
+    if(!anim || !hayMov) progreso(1);
+    $('bAnim').textContent = anim ? 'Pausar' : 'Animar';
+    $('bAnim').disabled = !hayMov;
+    sucio = true;
+  }
+  function abrir(i){
+    ov.classList.add('abierto'); document.body.style.overflow = 'hidden'; abierto = true;
+    medir(); mostrar(i); requestAnimationFrame(ciclo); $('bCerrar').focus();
+  }
+  function cerrar(){
+    ov.classList.remove('abierto'); document.body.style.overflow = ''; abierto = false;
+    const a = arts[act]; if(a) a.scrollIntoView({block:'nearest'});
+  }
+  function ciclo(now){
+    if(!abierto) return;
+    if(anim && hayMov){
+      const dur = 1.3*nEt, total = 0.7 + dur + 1.7, tt = ((now - t0)/1000) % total;
+      progreso(tt < 0.7 ? 0 : (tt < 0.7+dur ? (tt-0.7)/dur : 1)); sucio = true;
+    }
+    if(sucio){ renderer.render(scene, cam); sucio = false; }
+    requestAnimationFrame(ciclo);
+  }
+  $('bPrev').addEventListener('click', ()=>mostrar(act-1));
+  $('bNext').addEventListener('click', ()=>mostrar(act+1));
+  $('bCerrar').addEventListener('click', cerrar);
+  $('bAnim').addEventListener('click', ()=>{ anim = !anim; t0 = performance.now(); if(!anim) progreso(1); $('bAnim').textContent = anim ? 'Pausar' : 'Animar'; sucio = true; });
+  ov.addEventListener('click', e=>{ if(e.target === ov) cerrar(); });
+  window.addEventListener('keydown', e=>{
+    if(!abierto) return;
+    if(e.key === 'Escape') cerrar(); else if(e.key === 'ArrowLeft') mostrar(act-1); else if(e.key === 'ArrowRight') mostrar(act+1);
+  });
+  window.addEventListener('resize', ()=>{ if(abierto) medir(); });
+
+  // ---------- camara orbital ----------
+  let drag = null; const pts = new Map(); let pinch0 = 0;
+  canvas.addEventListener('contextmenu', e=>e.preventDefault());
+  canvas.addEventListener('pointerdown', e=>{
+    canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    drag = {x:e.clientX, y:e.clientY, pan:(e.button===2||e.shiftKey)}; canvas.classList.add('drag');
+    if(pts.size===2){ const a=[...pts.values()]; pinch0 = Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y); }
+  });
+  canvas.addEventListener('pointermove', e=>{
+    if(!pts.has(e.pointerId) || !drag) return;
+    pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if(pts.size===2){
+      const a=[...pts.values()]; const dd=Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y);
+      if(pinch0>0 && dd>0){ orb.r = Math.min(5000, Math.max(250, orb.r*pinch0/dd)); pinch0 = dd; camara(); }
+      return;
+    }
+    const dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag.x=e.clientX; drag.y=e.clientY;
+    if(drag.pan){
+      const k = orb.r*0.0011; const right = new THREE.Vector3(), up = new THREE.Vector3();
+      cam.matrixWorld.extractBasis(right, up, new THREE.Vector3());
+      orb.t.addScaledVector(right, -dx*k).addScaledVector(up, dy*k);
+    } else {
+      orb.th -= dx*0.006; orb.ph = Math.min(Math.PI-0.02, Math.max(0.02, orb.ph - dy*0.006));
+    }
+    camara();
+  });
+  function soltar(e){ pts.delete(e.pointerId); if(pts.size<2) pinch0=0; if(pts.size===0){ drag=null; canvas.classList.remove('drag'); } }
+  canvas.addEventListener('pointerup', soltar); canvas.addEventListener('pointercancel', soltar);
+  canvas.addEventListener('wheel', e=>{ e.preventDefault(); orb.r = Math.min(5000, Math.max(250, orb.r*Math.exp(e.deltaY*0.0011))); camara(); }, {passive:false});
+
+  window.__inst = {CFG, orden, abrir, mostrar, orb, camara, items};
+})();
+</script>
+</body>
+</html>

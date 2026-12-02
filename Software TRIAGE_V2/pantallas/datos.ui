@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Datos</class>
+ <widget class="QWidget" name="Datos">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1366</width><height>768</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Datos del paciente</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#Datos { background-color: #F3F4F6; }
+QLabel { color: #1F2937; font-size: 22px; }
+QLabel#lbl_titulo { font-size: 36px; font-weight: bold; color: #1E3A8A; }
+QLabel#lbl_signos { font-size: 22px; color: #1E3A8A; background-color: #DBEAFE; border-radius: 12px; padding: 14px; }
+QLabel#lbl_dolor { font-size: 32px; font-weight: bold; color: #1D4ED8; }
+QLabel#lbl_error { font-size: 20px; font-weight: bold; color: #B91C1C; }
+QComboBox, QSpinBox { font-size: 22px; min-height: 44px; }
+QSlider:focus { border: 2px solid #F59E0B; }
+QSlider::groove:horizontal { height: 10px; background-color: #D1D5DB; border-radius: 5px; }
+QSlider::handle:horizontal { width: 30px; margin: -10px 0px; background-color: #1D4ED8; border-radius: 15px; }
+QPushButton { font-size: 22px; font-weight: bold; border-radius: 12px; padding: 14px 40px; }
+QPushButton#boton_calcular { color: white; background-color: #1D4ED8; border: 2px solid #1D4ED8; }
+QPushButton#boton_calcular:hover { background-color: #1E40AF; }
+QPushButton#boton_repetir { color: #374151; background-color: white; border: 2px solid #9CA3AF; }
+QPushButton#boton_repetir:hover { background-color: #E5E7EB; }
+QPushButton:focus { border: 2px solid #F59E0B; }</string>
+  </property>
+  <layout class="QVBoxLayout" name="layout_datos">
+   <property name="spacing"><number>18</number></property>
+   <property name="leftMargin"><number>50</number></property>
+   <property name="topMargin"><number>30</number></property>
+   <property name="rightMargin"><number>50</number></property>
+   <property name="bottomMargin"><number>30</number></property>
+   <item>
+    <widget class="QLabel" name="lbl_titulo">
+     <property name="text"><string>Datos del paciente</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lbl_signos">
+     <property name="text"><string>Signos medidos:  FC -- lpm  ·  SpO2 -- %  ·  FR -- rpm  ·  Temp -- °C</string></property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QGridLayout" name="layout_formulario" columnstretch="0,0,1">
+     <property name="horizontalSpacing"><number>30</number></property>
+     <property name="verticalSpacing"><number>16</number></property>
+     <item row="0" column="2">
+      <spacer name="espacio_formulario">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item row="0" column="0">
+      <widget class="QLabel" name="lbl_dolor_titulo">
+       <property name="text"><string>Dolor (0 = sin dolor, 10 = el peor)</string></property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <layout class="QHBoxLayout" name="layout_dolor">
+       <property name="spacing"><number>20</number></property>
+       <item>
+        <widget class="QSlider" name="slider_dolor">
+         <property name="minimumSize"><size><width>420</width><height>40</height></size></property>
+         <property name="maximum"><number>10</number></property>
+         <property name="pageStep"><number>1</number></property>
+         <property name="orientation"><enum>Qt::Horizontal</enum></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lbl_dolor">
+         <property name="minimumSize"><size><width>50</width><height>0</height></size></property>
+         <property name="text"><string>0</string></property>
+         <property name="alignment"><set>Qt::AlignCenter</set></property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="lbl_avpu_titulo">
+       <property name="text"><string>Nivel de conciencia (AVPU)</string></property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QComboBox" name="combo_avpu">
+       <property name="minimumSize"><size><width>420</width><height>0</height></size></property>
+       <item><property name="text"><string>— Elegir —</string></property></item>
+       <item><property name="text"><string>A · Alerta</string></property></item>
+       <item><property name="text"><string>V · Responde a la voz</string></property></item>
+       <item><property name="text"><string>P · Responde al dolor</string></property></item>
+       <item><property name="text"><string>U · No responde</string></property></item>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="lbl_edad_titulo">
+       <property name="text"><string>Edad (años)</string></property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="QSpinBox" name="spin_edad">
+       <property name="minimumSize"><size><width>420</width><height>0</height></size></property>
+       <property name="specialValueText"><string>— Escribir —</string></property>
+       <property name="minimum"><number>14</number></property>
+       <property name="maximum"><number>110</number></property>
+       <property name="value"><number>14</number></property>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QLabel" name="lbl_trauma_titulo">
+       <property name="text"><string>¿Consulta por trauma o lesión?</string></property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QComboBox" name="combo_trauma">
+       <property name="minimumSize"><size><width>420</width><height>0</height></size></property>
+       <item><property name="text"><string>— Elegir —</string></property></item>
+       <item><property name="text"><string>No</string></property></item>
+       <item><property name="text"><string>Sí</string></property></item>
+      </widget>
+     </item>
+     <item row="4" column="0">
+      <widget class="QLabel" name="lbl_ambulancia_titulo">
+       <property name="text"><string>¿Llegó en ambulancia?</string></property>
+      </widget>
+     </item>
+     <item row="4" column="1">
+      <widget class="QComboBox" name="combo_ambulancia">
+       <property name="minimumSize"><size><width>420</width><height>0</height></size></property>
+       <item><property name="text"><string>— Elegir —</string></property></item>
+       <item><property name="text"><string>No</string></property></item>
+       <item><property name="text"><string>Sí</string></property></item>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="lbl_error">
+     <property name="minimumSize"><size><width>0</width><height>30</height></size></property>
+     <property name="text"><string/></property>
+    </widget>
+   </item>
+   <item>
+    <spacer name="espacio_abajo">
+     <property name="orientation"><enum>Qt::Vertical</enum></property>
+     <property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property>
+    </spacer>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="layout_botones">
+     <item>
+      <widget class="QPushButton" name="boton_repetir">
+       <property name="text"><string>&amp;Medir de nuevo</string></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="espacio_botones">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="boton_calcular">
+       <property name="text"><string>&amp;Calcular categoría</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>slider_dolor</tabstop>
+  <tabstop>combo_avpu</tabstop>
+  <tabstop>spin_edad</tabstop>
+  <tabstop>combo_trauma</tabstop>
+  <tabstop>combo_ambulancia</tabstop>
+  <tabstop>boton_calcular</tabstop>
+  <tabstop>boton_repetir</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>
