@@ -5,7 +5,7 @@ Autor: Benjamin Alejandro Jara Escobar · Académico guía: Leonardo Moya Romero
 
 Prototipo funcional de **apoyo a la decisión** para la categorización de pacientes adultos en servicios de urgencia (C1 a C5). Un tótem de sobremesa mide signos vitales con sensores propios, recibe los datos clínicos del operador y sugiere una categoría explicando su razonamiento. **No reemplaza al profesional de salud: la decisión final es siempre clínica.**
 
-> ⚠️ Prototipo académico, **no certificado** como dispositivo médico. No debe usarse con pacientes reales.
+> ⚠️ Prototipo académico, **no certificado** como dispositivo médico. No debe usarse con pacientes reales sin verificacion.
 
 ## Cómo funciona
 
