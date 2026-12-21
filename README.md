@@ -27,18 +27,29 @@ Prototipo funcional de **apoyo a la decisión** para la categorización de pacie
 | FR con respiración guiada (10, 15 y 20 rpm) | error 0 rpm |
 | Consumo total del tótem | 7,6 – 8,0 W |
 
-El detalle completo, las limitaciones y la validación externa (NHAMCS, EE. UU.) están en el informe final.
+El detalle completo, las limitaciones y la validación externa (NHAMCS, EE. UU.) están en los informes.
+
+## Informes
+
+| Archivo | Contenido |
+|---|---|
+| `Informe Final - Sistema TRIAGE.pdf` | Informe de implementación y resultados (demostración de funcionamiento, diciembre de 2026) |
+| `Informe de Operación y Mantenimiento - Sistema TRIAGE.pdf` | Informe final con formato institucional: ingeniería conceptual, básica y de detalle, factibilidad, evaluación económica, resultados e índices de desempeño, **plan de operación, plan de mantenimiento y mejora continua** |
 
 ## Contenido del repositorio
 
 | Carpeta / archivo | Contenido |
 |---|---|
-| `Informe Final - Sistema TRIAGE.pdf` | Informe final del proyecto |
-| `Software TRIAGE_V2/` | Código final del tótem: interfaz (PySide6), medición de signos, IA, drivers I²C, pantallas Qt Designer, modelo entrenado y script de entrenamiento |
+| `Software TRIAGE_V2/` | Código del tótem: interfaz (PySide6), medición de signos, IA, drivers I²C, pantallas Qt Designer, modelo entrenado y script de entrenamiento |
 | `TRIAGE_V2 version final.7z` | El mismo software comprimido |
 | `Metricas entrenamiento IA/` | Documento de métricas del modelo, gráficos y scripts que los generan |
+| `Datos de pruebas/` | Grabaciones crudas del sensor de pulso (validación con oxímetro y respiración guiada) y tablas de resultados (ver su `LEEME.md`) |
+| `Placas finales (Proteus)/` | Proyectos de Proteus de las placas fabricadas (shield, sensor de temperatura y conectores USB) y capas para la transferencia de tóner |
 | `diseño carcasa/` | Generador paramétrico de la carcasa, planos DXF para corte láser, visor 3D e instructivo de armado (HTML) |
 | `Planos/` | Planos de placas, esquemas y carcasa del diseño (PDF y DWG) |
+| `Documentación/` | Presentación de la defensa (PDF), diagramas del sistema (Draw.io y PNG) y programa de mantenimiento (Excel) |
+
+El software corresponde a la versión V2 (30-11-2026). Las mejoras de interfaz posteriores (recuadro «¿Cómo se llegó a esta categoría?», botón «Tomar temperatura», avisos sonoros) se describen en el capítulo XII del informe de operación y mantenimiento; no modifican el cálculo de los signos vitales ni la inteligencia artificial.
 
 ## Ejecutar el software
 
