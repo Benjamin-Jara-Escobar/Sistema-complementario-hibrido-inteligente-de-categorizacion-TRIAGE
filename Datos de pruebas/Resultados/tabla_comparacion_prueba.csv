@@ -1,0 +1,5 @@
+﻿Sistema;Exactitud [%];Detección C1-C2 [%];Subtriage [%];Sobretriage [%];Kappa ponderado
+Enfermeros del estudio;87,0;83,7;9,8;3,1;0,83
+Modelo: más probable;63,4;34,7;20,1;16,5;0,48
+Modelo con matriz de costos;52,0;69,4;7,5;40,6;0,39
+Sistema híbrido;50,4;69,4;7,1;42,5;0,38

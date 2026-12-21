@@ -1,0 +1,483 @@
+{
+ "res": {
+  "fr10_20261124": {
+   "dur_s": 89,
+   "fc": 72,
+   "spo2": 100,
+   "fr": 10,
+   "buenos": 104,
+   "total": 105,
+   "t_primera_fr": 33
+  },
+  "fr15_20261124": {
+   "dur_s": 89,
+   "fc": 71,
+   "spo2": 99,
+   "fr": 15,
+   "buenos": 104,
+   "total": 104,
+   "t_primera_fr": 33
+  },
+  "fr20_20261124": {
+   "dur_s": 89,
+   "fc": 67,
+   "spo2": 100,
+   "fr": null,
+   "buenos": 92,
+   "total": 99,
+   "t_primera_fr": 34
+  },
+  "fr20b_20261124": {
+   "dur_s": 89,
+   "fc": 71,
+   "spo2": 100,
+   "fr": 20,
+   "buenos": 106,
+   "total": 106,
+   "t_primera_fr": 33
+  },
+  "espontanea_20261124": {
+   "dur_s": 89,
+   "fc": 70,
+   "spo2": 99,
+   "fr": 11,
+   "buenos": 96,
+   "total": 98,
+   "t_primera_fr": 36
+  },
+  "oximetro": {
+   "n_final": 36,
+   "fc_mae_final": 1.9166666666666667,
+   "fc_sesgo_final": -1.1944444444444444,
+   "fc_max_final": 6.0,
+   "spo2_mae_final": 1.4444444444444444,
+   "spo2_sesgo_final": 1.4444444444444444,
+   "spo2_max_final": 2.0,
+   "n_ant": 39,
+   "fc_mae_ant": 3.9128205128205105,
+   "spo2_mae_ant": 1.2256410256410244,
+   "spo2_sesgo_ant": 1.2256410256410244,
+   "t_primero_final": 20.0,
+   "fc_ref_rango": [
+    92.0,
+    116.0
+   ],
+   "spo2_ref_rango": [
+    97.0,
+    99.0
+   ]
+  }
+ },
+ "filas": [
+  {
+   "t": 10.0,
+   "fc_ref": 116.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 49.2,
+   "spo2_ant": 81.9,
+   "fc_fin": null,
+   "spo2_fin": null,
+   "buenos": 0
+  },
+  {
+   "t": 12.0,
+   "fc_ref": 112.0,
+   "spo2_ref": 97.0,
+   "fc_ant": 51.3,
+   "spo2_ant": 87.1,
+   "fc_fin": null,
+   "spo2_fin": null,
+   "buenos": 2
+  },
+  {
+   "t": 14.0,
+   "fc_ref": 110.0,
+   "spo2_ref": 97.0,
+   "fc_ant": 100.0,
+   "spo2_ant": 99.3,
+   "fc_fin": 103,
+   "spo2_fin": 99,
+   "buenos": 5
+  },
+  {
+   "t": 16.0,
+   "fc_ref": 110.0,
+   "spo2_ref": 97.0,
+   "fc_ant": 101.7,
+   "spo2_ant": 99.5,
+   "fc_fin": 103,
+   "spo2_fin": 100,
+   "buenos": 8
+  },
+  {
+   "t": 18.0,
+   "fc_ref": 110.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 101.7,
+   "spo2_ant": 99.5,
+   "fc_fin": 103,
+   "spo2_fin": 100,
+   "buenos": 12
+  },
+  {
+   "t": 20.0,
+   "fc_ref": 109.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 101.7,
+   "spo2_ant": 99.5,
+   "fc_fin": 103,
+   "spo2_fin": 100,
+   "buenos": 16
+  },
+  {
+   "t": 22.0,
+   "fc_ref": 107.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 101.7,
+   "spo2_ant": 99.5,
+   "fc_fin": 103,
+   "spo2_fin": 100,
+   "buenos": 20
+  },
+  {
+   "t": 24.0,
+   "fc_ref": 105.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 102.6,
+   "spo2_ant": 99.6,
+   "fc_fin": 103,
+   "spo2_fin": 100,
+   "buenos": 23
+  },
+  {
+   "t": 26.0,
+   "fc_ref": 103.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 103.4,
+   "spo2_ant": 99.6,
+   "fc_fin": 103,
+   "spo2_fin": 100,
+   "buenos": 27
+  },
+  {
+   "t": 28.0,
+   "fc_ref": 102.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 105.3,
+   "spo2_ant": 99.6,
+   "fc_fin": 103,
+   "spo2_fin": 100,
+   "buenos": 30
+  },
+  {
+   "t": 30.0,
+   "fc_ref": 103.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 105.3,
+   "spo2_ant": 99.6,
+   "fc_fin": 103,
+   "spo2_fin": 100,
+   "buenos": 34
+  },
+  {
+   "t": 32.0,
+   "fc_ref": 105.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 105.3,
+   "spo2_ant": 99.6,
+   "fc_fin": 103,
+   "spo2_fin": 100,
+   "buenos": 38
+  },
+  {
+   "t": 34.0,
+   "fc_ref": 106.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 104.4,
+   "spo2_ant": 99.7,
+   "fc_fin": 103,
+   "spo2_fin": 100,
+   "buenos": 41
+  },
+  {
+   "t": 36.0,
+   "fc_ref": 106.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 96.8,
+   "spo2_ant": 99.7,
+   "fc_fin": 103,
+   "spo2_fin": 100,
+   "buenos": 44
+  },
+  {
+   "t": 38.0,
+   "fc_ref": 105.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 96.8,
+   "spo2_ant": 99.7,
+   "fc_fin": 103,
+   "spo2_fin": 100,
+   "buenos": 47
+  },
+  {
+   "t": 40.0,
+   "fc_ref": 103.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 98.4,
+   "spo2_ant": 99.7,
+   "fc_fin": 102,
+   "spo2_fin": 100,
+   "buenos": 51
+  },
+  {
+   "t": 42.0,
+   "fc_ref": 102.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 98.4,
+   "spo2_ant": 99.7,
+   "fc_fin": 100,
+   "spo2_fin": 100,
+   "buenos": 54
+  },
+  {
+   "t": 44.0,
+   "fc_ref": 102.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 98.4,
+   "spo2_ant": 99.7,
+   "fc_fin": 98,
+   "spo2_fin": 100,
+   "buenos": 57
+  },
+  {
+   "t": 46.0,
+   "fc_ref": 97.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 95.2,
+   "spo2_ant": 99.8,
+   "fc_fin": 97,
+   "spo2_fin": 100,
+   "buenos": 60
+  },
+  {
+   "t": 48.0,
+   "fc_ref": 98.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 93.8,
+   "spo2_ant": 99.7,
+   "fc_fin": 97,
+   "spo2_fin": 100,
+   "buenos": 63
+  },
+  {
+   "t": 50.0,
+   "fc_ref": 99.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 96.8,
+   "spo2_ant": 99.7,
+   "fc_fin": 97,
+   "spo2_fin": 100,
+   "buenos": 67
+  },
+  {
+   "t": 52.0,
+   "fc_ref": 99.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 98.4,
+   "spo2_ant": 99.7,
+   "fc_fin": 98,
+   "spo2_fin": 100,
+   "buenos": 70
+  },
+  {
+   "t": 54.0,
+   "fc_ref": 99.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 102.6,
+   "spo2_ant": 99.7,
+   "fc_fin": 100,
+   "spo2_fin": 100,
+   "buenos": 73
+  },
+  {
+   "t": 56.0,
+   "fc_ref": 99.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 99.2,
+   "spo2_ant": 99.7,
+   "fc_fin": 100,
+   "spo2_fin": 100,
+   "buenos": 77
+  },
+  {
+   "t": 58.0,
+   "fc_ref": 98.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 96.8,
+   "spo2_ant": 99.7,
+   "fc_fin": 97,
+   "spo2_fin": 100,
+   "buenos": 80
+  },
+  {
+   "t": 60.0,
+   "fc_ref": 99.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 96.8,
+   "spo2_ant": 99.6,
+   "fc_fin": 97,
+   "spo2_fin": 100,
+   "buenos": 83
+  },
+  {
+   "t": 62.0,
+   "fc_ref": 100.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 93.8,
+   "spo2_ant": 99.6,
+   "fc_fin": 97,
+   "spo2_fin": 100,
+   "buenos": 86
+  },
+  {
+   "t": 64.0,
+   "fc_ref": 101.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 94.5,
+   "spo2_ant": 99.7,
+   "fc_fin": 97,
+   "spo2_fin": 100,
+   "buenos": 89
+  },
+  {
+   "t": 66.0,
+   "fc_ref": 100.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 96.8,
+   "spo2_ant": 99.8,
+   "fc_fin": 97,
+   "spo2_fin": 100,
+   "buenos": 93
+  },
+  {
+   "t": 68.0,
+   "fc_ref": 95.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 100.0,
+   "spo2_ant": 99.8,
+   "fc_fin": 97,
+   "spo2_fin": 100,
+   "buenos": 96
+  },
+  {
+   "t": 70.0,
+   "fc_ref": 94.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 100.0,
+   "spo2_ant": 99.8,
+   "fc_fin": 97,
+   "spo2_fin": 100,
+   "buenos": 99
+  },
+  {
+   "t": 72.0,
+   "fc_ref": 95.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 96.8,
+   "spo2_ant": 99.8,
+   "fc_fin": 97,
+   "spo2_fin": 100,
+   "buenos": 102
+  },
+  {
+   "t": 74.0,
+   "fc_ref": 96.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 96.8,
+   "spo2_ant": 99.8,
+   "fc_fin": 97,
+   "spo2_fin": 100,
+   "buenos": 106
+  },
+  {
+   "t": 76.0,
+   "fc_ref": 100.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 95.2,
+   "spo2_ant": 99.8,
+   "fc_fin": 97,
+   "spo2_fin": 100,
+   "buenos": 109
+  },
+  {
+   "t": 78.0,
+   "fc_ref": 100.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 95.2,
+   "spo2_ant": 99.8,
+   "fc_fin": 97,
+   "spo2_fin": 100,
+   "buenos": 112
+  },
+  {
+   "t": 80.0,
+   "fc_ref": 99.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 93.8,
+   "spo2_ant": 99.8,
+   "fc_fin": 97,
+   "spo2_fin": 100,
+   "buenos": 115
+  },
+  {
+   "t": 82.0,
+   "fc_ref": 97.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 92.3,
+   "spo2_ant": 99.8,
+   "fc_fin": 97,
+   "spo2_fin": 100,
+   "buenos": 118
+  },
+  {
+   "t": 84.0,
+   "fc_ref": 96.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 92.3,
+   "spo2_ant": 99.8,
+   "fc_fin": 94,
+   "spo2_fin": 100,
+   "buenos": 121
+  },
+  {
+   "t": 86.0,
+   "fc_ref": 94.0,
+   "spo2_ref": 98.0,
+   "fc_ant": 92.3,
+   "spo2_ant": 99.8,
+   "fc_fin": 94,
+   "spo2_fin": 100,
+   "buenos": 124
+  },
+  {
+   "t": 88.0,
+   "fc_ref": 94.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 91.6,
+   "spo2_ant": 99.8,
+   "fc_fin": 94,
+   "spo2_fin": 100,
+   "buenos": 127
+  },
+  {
+   "t": 90.0,
+   "fc_ref": 92.0,
+   "spo2_ref": 99.0,
+   "fc_ant": 90.9,
+   "spo2_ant": 99.8,
+   "fc_fin": 94,
+   "spo2_fin": 100,
+   "buenos": 130
+  }
+ ]
+}

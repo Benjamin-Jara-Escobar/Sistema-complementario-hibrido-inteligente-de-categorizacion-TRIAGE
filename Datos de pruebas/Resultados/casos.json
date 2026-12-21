@@ -1,0 +1,156 @@
+[
+ [
+  "Signos normales, dolor leve",
+  "C4-C5",
+  "C4",
+  "9 %",
+  13.3,
+  "C4",
+  "—",
+  true,
+  false
+ ],
+ [
+  "Esguince de tobillo (24 años)",
+  "C4",
+  "C4",
+  "0 %",
+  13.3,
+  "C4",
+  "—",
+  true,
+  false
+ ],
+ [
+  "Fiebre y taquicardia",
+  "≥ C3",
+  "C2",
+  "34 %",
+  50.0,
+  "C2",
+  "—",
+  true,
+  false
+ ],
+ [
+  "Hipoxemia y taquipnea",
+  "≥ C2",
+  "C2",
+  "56 %",
+  73.0,
+  "C2",
+  "—",
+  true,
+  false
+ ],
+ [
+  "Trauma, SpO2 82 % (22 años)",
+  "≥ C2",
+  "C4",
+  "8 %",
+  86.7,
+  "C2",
+  "Escalada a C2: signos vitales en zona de peligro",
+  true,
+  false
+ ],
+ [
+  "Trauma, FC 140 (22 años)",
+  "≥ C2",
+  "C4",
+  "2 %",
+  86.7,
+  "C2",
+  "Escalada a C2: signos vitales en zona de peligro",
+  true,
+  false
+ ],
+ [
+  "SpO2 86 % y FC 118 (40 años)",
+  "≥ C2",
+  "C3",
+  "12 %",
+  73.0,
+  "C2",
+  "Escalada a C2: signos vitales en zona de peligro",
+  true,
+  false
+ ],
+ [
+  "FR 32 aislada",
+  "≥ C2",
+  "C3",
+  "18 %",
+  86.7,
+  "C2",
+  "Escalada a C2: signos vitales en zona de peligro",
+  true,
+  false
+ ],
+ [
+  "Fiebre 40,2 °C",
+  "≥ C2",
+  "C2",
+  "22 %",
+  86.7,
+  "C2",
+  "—",
+  true,
+  false
+ ],
+ [
+  "Bradicardia FC 42",
+  "≥ C3",
+  "C2",
+  "29 %",
+  50.0,
+  "C2",
+  "—",
+  true,
+  false
+ ],
+ [
+  "Adulto mayor en ambulancia, dolor 6",
+  "≥ C3",
+  "C2",
+  "28 %",
+  13.3,
+  "C2",
+  "—",
+  true,
+  false
+ ],
+ [
+  "Responde solo al dolor (P)",
+  "C1-C2",
+  "C1",
+  "68 %",
+  35.5,
+  "C1",
+  "—",
+  true,
+  false
+ ],
+ [
+  "No responde (U)",
+  "C1",
+  "C1",
+  "87 %",
+  50.0,
+  "C1",
+  "—",
+  true,
+  false
+ ],
+ [
+  "Frente 35,5 °C sin corregir (persona sana)",
+  "C4 (sano)",
+  "C4",
+  "8 %",
+  50.0,
+  "C3",
+  "Escalada a C3: signos vitales alterados",
+  false,
+  false
+ ]
+]

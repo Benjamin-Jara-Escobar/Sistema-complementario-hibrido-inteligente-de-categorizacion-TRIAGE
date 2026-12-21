@@ -1,0 +1,15 @@
+﻿N°;Caso;Categoría esperada (ESI);Modelo;Riesgo difuso [0-100];Final (híbrido);Cumple
+1;Signos normales, dolor leve;C4-C5;C4;13,3;C4;Sí
+2;Esguince de tobillo (24 años);C4;C4;13,3;C4;Sí
+3;Fiebre y taquicardia;≥ C3;C2;50,0;C2;Sí
+4;Hipoxemia y taquipnea;≥ C2;C2;73,0;C2;Sí
+5;Trauma, SpO₂ 82 % (22 años);≥ C2;C4;86,7;C2;Sí
+6;Trauma, FC 140 (22 años);≥ C2;C4;86,7;C2;Sí
+7;SpO₂ 86 % y FC 118 (40 años);≥ C2;C3;73,0;C2;Sí
+8;FR 32 aislada;≥ C2;C3;86,7;C2;Sí
+9;Fiebre 40,2 °C;≥ C2;C2;86,7;C2;Sí
+10;Bradicardia, FC 42;≥ C3;C2;50,0;C2;Sí
+11;Adulto mayor, ambulancia, dolor 6;≥ C3;C2;13,3;C2;Sí
+12;Responde solo al dolor (P);C1-C2;C1;35,5;C1;Sí
+13;No responde (U);C1;C1;50,0;C1;Sí
+14;Frente 35,5 °C, persona sana;C4;C4;50,0;C3;No
